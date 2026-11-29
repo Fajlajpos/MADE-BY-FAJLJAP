@@ -49,6 +49,8 @@ export const home = {
     soundOff: 'Vypnout zvuk',
     play: 'Přehrát',
     pause: 'Pozastavit',
+    /** the film on YouTube (unlisted): its id from youtu.be/<id> */
+    youtube: 'teJBNIM8isA',
   },
 
   services: {

@@ -1,0 +1,100 @@
+'use client'
+
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import styles from './Reel.module.css'
+
+type Props = {
+  /** the YouTube video id (an unlisted video works) */
+  id: string
+  title: string
+  playLabel: string
+  /** something drawn over the poster (optional) */
+  button?: ReactNode
+  /** told whenever the film starts or stops, so the viewfinder can show REC / STBY */
+  onPlaying: (playing: boolean) => void
+  /** the viewfinder's timecode element, written straight from the player's clock */
+  timecode: React.RefObject<HTMLSpanElement | null>
+}
+
+const ORIGIN = 'https://www.youtube-nocookie.com'
+const tc = (t: number) => {
+  const p = (n: number) => String(Math.floor(n)).padStart(2, '0')
+  return `${p(t / 3600)}:${p((t / 60) % 60)}:${p(t % 60)}:${p((t % 1) * 25)}`
+}
+
+/**
+ * The film from YouTube on the camcorder's screen. Until it is clicked only the poster and the
+ * chrome play button are there — nothing from YouTube loads, no cookies (youtube-nocookie).
+ * Then the player starts in place, and its state and time drive the viewfinder (REC, timecode)
+ * through the player's own messages, without loading YouTube's API script.
+ */
+export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecode }: Props) {
+  const [started, setStarted] = useState(false)
+  const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
+  const frame = useRef<HTMLIFrameElement>(null)
+
+  useEffect(() => {
+    if (!started) return
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return
+      let data: { event?: string; info?: { playerState?: number; currentTime?: number } }
+      try {
+        data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data
+      } catch {
+        return
+      }
+      const info = data?.info
+      if (!info) return
+      if (typeof info.playerState === 'number') onPlaying(info.playerState === 1)
+      if (typeof info.currentTime === 'number' && timecode.current) timecode.current.textContent = tc(info.currentTime)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [started, onPlaying, timecode])
+
+  // ask the player to report its state and time back to this page
+  const listen = () => {
+    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'reel', channel: 'widget' }), ORIGIN)
+  }
+
+  if (!started) {
+    return (
+      <button type="button" className={styles.ytPoster} onClick={() => setStarted(true)} aria-label={`${playLabel}: ${title}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- YouTube's own still of the film */}
+        <img
+          src={poster}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          // older or short uploads have no maxres still: fall back to the always-present one
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth <= 120) setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
+          }}
+          onError={() => setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+        />
+        {button && <span className={styles.ytPlay}>{button}</span>}
+      </button>
+    )
+  }
+
+  const params = new URLSearchParams({
+    autoplay: '1',
+    playsinline: '1',
+    rel: '0',
+    modestbranding: '1',
+    iv_load_policy: '3',
+    enablejsapi: '1',
+    origin: window.location.origin,
+  })
+  return (
+    <iframe
+      ref={frame}
+      className={styles.ytFrame}
+      src={`${ORIGIN}/embed/${id}?${params}`}
+      title={title}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+      onLoad={listen}
+    />
+  )
+}

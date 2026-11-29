@@ -9,6 +9,7 @@ import { Slot3D } from '@/three/site/Slot3D'
 import shared from './home.module.css'
 import styles from './Reel.module.css'
 import { useChromeRim } from './ArchTitle'
+import { YouTubeScreen } from './YouTubeScreen'
 
 const PROCESS_SRC = '/brand/process.webp'
 
@@ -151,7 +152,15 @@ export function Reel() {
           <img className={styles.camBody} src="/brand/cam-body.webp" alt="" aria-hidden="true" width={651} height={1395} />
           <div className={styles.camPanel}>
             <div className={styles.frame} data-playing={playing || undefined}>
-              {media.video ? (
+              {reel.youtube ? (
+                <YouTubeScreen
+                  id={reel.youtube}
+                  title={media.alt}
+                  playLabel={reel.play}
+                  onPlaying={setPlaying}
+                  timecode={timecode}
+                />
+              ) : media.video ? (
                 <>
                   <video
                     ref={video}
