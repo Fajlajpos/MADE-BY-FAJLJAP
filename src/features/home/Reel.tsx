@@ -46,7 +46,10 @@ export function Reel() {
       raf = 0
       const vh = window.innerHeight
       const top = el.getBoundingClientRect().top
-      el.style.setProperty('--e', easeOut(clamp01((vh - top) / (vh * 0.8))).toFixed(4))
+      const e = easeOut(clamp01((vh - top) / (vh * 0.8)))
+      el.style.setProperty('--e', e.toFixed(4))
+      // fully open: the screen drops its 3D turn, so the film plays on a plain flat layer
+      el.toggleAttribute('data-open', e > 0.995)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure)

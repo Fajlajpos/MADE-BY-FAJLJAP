@@ -296,8 +296,8 @@
   transform-origin: 100% 50%;
   /* swings out toward the viewer from against the body, like a real flip-out screen */
   transform: rotateY(calc((1 - var(--e)) * 78deg));
-  transform-style: preserve-3d;
-  filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.85));
+  /* its own layer: turning it on scroll never repaints the film inside */
+  will-change: transform;
   pointer-events: auto;
 }
 
@@ -308,6 +308,9 @@
   height: 100%;
   max-width: none;
   pointer-events: none;
+  /* the shadow on the bezel picture only, not on the panel with the playing film in it, so
+     it is drawn once instead of on every frame of the video */
+  filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.85));
 }
 
 /* the film sits in the screen's hole, just under the bezel's edge */
@@ -491,4 +494,15 @@
 .ytBox {
   position: absolute;
   inset: 0;
+}
+
+/* once the screen is fully open there is nothing to turn: no 3D, no perspective, so the
+   YouTube film inside is composited flat and plays without stutter */
+.stage[data-open] .cam {
+  perspective: none;
+}
+
+.stage[data-open] .camPanel {
+  transform: none;
+  will-change: auto;
 }

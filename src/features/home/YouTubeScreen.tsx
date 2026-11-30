@@ -83,9 +83,15 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
     // on from the last one by itself, so it counts smoothly, frame by frame
     const clock = clockRef.current
     let raf = 0
+    let shown = ''
     const tick = (now: number) => {
       const t = clock.at + (clock.playing ? (now - clock.stamp) / 1000 : 0)
-      if (timecode.current) timecode.current.textContent = tc(t)
+      // write only when the frame number changes (25 a second), not on every screen refresh
+      const text = tc(t)
+      if (text !== shown && timecode.current) {
+        timecode.current.textContent = text
+        shown = text
+      }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
