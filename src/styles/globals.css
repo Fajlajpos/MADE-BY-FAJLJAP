@@ -343,8 +343,11 @@ body::before {
       linear-gradient(90deg, #000 0%, transparent 18%, transparent 82%, #000 100%);
   }
 
+  /* finer and quieter on a phone: smaller dots, closer together */
   body::after {
-    background-size: 11px 11px;
+    background-image: radial-gradient(circle, rgb(220 214 255 / 0.2) 0.45px, transparent 0.8px);
+    background-size: 8px 8px;
+    opacity: 0.45;
   }
 }
 
