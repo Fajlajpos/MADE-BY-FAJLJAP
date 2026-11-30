@@ -38,6 +38,8 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
   const frame = useRef<HTMLIFrameElement>(null)
   const box = useRef<HTMLDivElement>(null)
+  /** the film's clock: the last time the player reported, when, and whether it is running */
+  const clockRef = useRef({ at: 0, stamp: 0, playing: false })
 
   // starts on its own (muted, as browsers allow) once the camera is on screen, pauses when it
   // scrolls away and carries on when it comes back
@@ -68,12 +70,30 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
       }
       const info = data?.info
       if (!info) return
-      if (typeof info.playerState === 'number') onPlaying(info.playerState === 1)
-      if (typeof info.currentTime === 'number' && timecode.current)
-        timecode.current.textContent = tc(info.currentTime)
+      if (typeof info.playerState === 'number') {
+        clock.playing = info.playerState === 1
+        onPlaying(clock.playing)
+      }
+      if (typeof info.currentTime === 'number') {
+        clock.at = info.currentTime
+        clock.stamp = performance.now()
+      }
     }
+    // the player reports its time only a few times a second: between reports the timecode runs
+    // on from the last one by itself, so it counts smoothly, frame by frame
+    const clock = clockRef.current
+    let raf = 0
+    const tick = (now: number) => {
+      const t = clock.at + (clock.playing ? (now - clock.stamp) / 1000 : 0)
+      if (timecode.current) timecode.current.textContent = tc(t)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
     window.addEventListener('message', onMessage)
-    return () => window.removeEventListener('message', onMessage)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('message', onMessage)
+    }
   }, [started, onPlaying, timecode])
 
   const params = new URLSearchParams({
@@ -92,6 +112,9 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
   // one box the whole time (the observer keeps watching it), the poster or the player inside
   return (
     <div ref={box} className={styles.ytBox}>
+      {/* open the connections to YouTube early, so the player is up sooner */}
+      <link rel="preconnect" href={ORIGIN} />
+      <link rel="preconnect" href="https://i.ytimg.com" />
       {started ? (
         <iframe
           ref={frame}
@@ -101,7 +124,12 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           // ask the player to report its state and time back to this page
-          onLoad={() => send(frame.current, { event: 'listening', id: 'reel', channel: 'widget' })}
+          onLoad={() => {
+            send(frame.current, { event: 'listening', id: 'reel', channel: 'widget' })
+            // it starts by itself: run the viewfinder at once, the player's reports correct it
+            Object.assign(clockRef.current, { at: 0, stamp: performance.now(), playing: true })
+            onPlaying(true)
+          }}
         />
       ) : (
         <button
