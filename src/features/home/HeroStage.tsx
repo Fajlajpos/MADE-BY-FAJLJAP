@@ -3,10 +3,12 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '@/lib/dom'
+import { preload3D } from '@/three/preload'
 import { detectTier, type Tier } from '@/three/quality'
 import styles from './Hero.module.css'
 
 const HeroCanvas = dynamic(() => import('@/three/hero/HeroCanvas'), { ssr: false })
+preload3D(() => import('@/three/hero/HeroCanvas'))
 
 /**
  * Runs the chrome cluster behind the hero: decides whether this device gets 3D, loads the canvas
@@ -24,7 +26,7 @@ export function HeroStage() {
 
   useEffect(() => {
     let cancelled = false
-    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    queueMicrotask(() => {
       if (!cancelled) setTier(detectTier())
     })
     const section = root.current?.closest('section')

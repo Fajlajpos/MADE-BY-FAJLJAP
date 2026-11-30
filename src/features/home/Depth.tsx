@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useContent } from '@/content/client'
 import { prefersReducedMotion } from '@/lib/dom'
 import { typo } from '@/lib/typo/czech'
+import { preload3D } from '@/three/preload'
 import { detectTier, type Tier } from '@/three/quality'
 import styles from './Depth.module.css'
 
 const DepthCanvas = dynamic(() => import('@/three/depth/DepthCanvas'), { ssr: false })
+preload3D(() => import('@/three/depth/DepthCanvas'))
 
 /**
  * Between what I do and how it goes: a tall section that holds the screen while you scroll and

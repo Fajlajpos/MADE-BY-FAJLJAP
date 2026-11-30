@@ -2,12 +2,18 @@
 
 import dynamic from 'next/dynamic'
 import { useEffect, useState, type ReactNode } from 'react'
+import { preload3D } from '../preload'
 import { detectTier, type Tier } from '../quality'
 import type { ObjectKind } from './ChromeObject'
 import { ThreeContext } from './context'
 
 const SiteCanvas = dynamic(() => import('./SiteCanvas'), { ssr: false })
 const ObjectGallery = dynamic(() => import('./ObjectGallery'), { ssr: false })
+// fetch three.js while the page hydrates, not after
+preload3D(
+  () => import('./SiteCanvas'),
+  () => import('./Slot3DView'),
+)
 
 /** `?gallery=play,tag` in development: those objects alone over the page (see ObjectGallery). */
 function galleryKinds(): ObjectKind[] | null {
@@ -25,9 +31,10 @@ export function ThreeRoot({ children }: { children: ReactNode }) {
   const [tier, setTier] = useState<Tier | null>(null)
   const [gallery, setGallery] = useState<ObjectKind[] | null>(null)
   useEffect(() => {
-    // after fonts: the canvas measures text-sized slots
+    // no waiting for fonts: each View measures its slot every frame, so a late font swap is
+    // picked up on the next frame anyway
     let cancelled = false
-    void (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    queueMicrotask(() => {
       if (cancelled) return
       setTier(detectTier())
       setGallery(galleryKinds())
