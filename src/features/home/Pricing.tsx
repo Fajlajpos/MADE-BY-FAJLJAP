@@ -52,7 +52,7 @@ export async function Pricing() {
             {pricing.heading}
           </h2>
           {/* the liquid chrome PRICES title (public/brand/prices-v3.webp), lit by the cursor like the hero's */}
-          <div className={styles.titleArt} aria-hidden="true">
+          <div className={styles.titleArt} aria-hidden="true" data-cloud-perch="prices">
             <ChromeTitle src="/brand/prices-v3.webp" width={2000} height={528} />
           </div>
           <p className={shared.lead} data-reveal="" style={{ '--reveal-i': 1 } as CSSProperties}>

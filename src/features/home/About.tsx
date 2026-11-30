@@ -54,7 +54,7 @@ export async function About() {
         </div>
       </header>
 
-      <figure className={styles.walletWrap} data-reveal="">
+      <figure className={styles.walletWrap} data-reveal="" data-cloud-perch="wallet">
         {/* eslint-disable-next-line @next/next/no-img-element -- a cut-out photo */}
         <img className={styles.wallet} src="/photos/wallet-v3.webp" alt={typo(about.caption)} width={1903} height={1158} loading="lazy" />
         {/* an Instagram-style tag over my head on the photo */}

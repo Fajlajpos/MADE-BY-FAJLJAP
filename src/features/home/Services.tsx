@@ -15,7 +15,7 @@ export async function Services() {
   const { services } = home
   return (
     <section id="co-delam" className={shared.section} aria-labelledby="co-delam-title">
-      <header className={styles.head}>
+      <header className={styles.head} data-cloud-perch="services">
         <p className={`${shared.label} ${styles.label}`} data-reveal="">
           <b>{services.index}</b> {services.label}
         </p>
