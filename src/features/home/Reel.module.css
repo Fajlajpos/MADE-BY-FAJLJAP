@@ -506,3 +506,15 @@
   transform: none;
   will-change: auto;
 }
+
+/* phone: the camera big — the flip-out screen fills the width, the body runs off the right */
+@media (max-width: 767px) {
+  .cam {
+    width: 142vw;
+    margin: 0 0 0 calc(-1 * var(--margin));
+  }
+
+  .hud {
+    font-size: 0.62rem;
+  }
+}

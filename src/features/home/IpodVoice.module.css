@@ -658,3 +658,27 @@
 .ipod {
   transition: transform 500ms var(--ease-out), --mx 450ms var(--ease-out), --my 450ms var(--ease-out);
 }
+
+/* phone: the iPod bigger and centred, so its wheel is easy to press; the note right under it */
+@media (max-width: 767px) {
+  .stage {
+    justify-items: center;
+    padding: var(--space-4) 0 var(--space-9);
+  }
+
+  .ipod {
+    width: min(54vw, 15rem);
+  }
+
+  .hint {
+    left: 50%;
+    translate: -50% 0;
+    top: calc(100% + 0.75rem);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hintArrow {
+    display: none;
+  }
+}

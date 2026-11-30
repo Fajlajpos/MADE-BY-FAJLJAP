@@ -222,3 +222,14 @@
     padding-block: var(--space-8);
   }
 }
+
+/* phone: tighter rows, so the projects do not run on for screens */
+@media (max-width: 767px) {
+  .row {
+    padding-block: var(--space-6);
+  }
+
+  .project {
+    gap: var(--space-4);
+  }
+}

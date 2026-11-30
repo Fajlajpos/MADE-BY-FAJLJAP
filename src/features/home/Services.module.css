@@ -251,3 +251,32 @@
 .cta {
   margin: var(--space-6) 0 0;
 }
+
+/* phone: the cards side by side in a swipeable row that snaps card to card, instead of four
+   tall cards one under the other; the next card peeks in at the edge so it reads as a row */
+@media (max-width: 767px) {
+  .grid {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--margin));
+    padding: var(--space-2) var(--margin) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .grid::before {
+    display: none;
+  }
+}
