@@ -17,6 +17,11 @@ type Props = {
 }
 
 const ORIGIN = 'https://www.youtube-nocookie.com'
+/** A message to the YouTube player inside the frame. */
+const send = (frame: HTMLIFrameElement | null, msg: object) => {
+  frame?.contentWindow?.postMessage(JSON.stringify(msg), ORIGIN)
+}
+
 const tc = (t: number) => {
   const p = (n: number) => String(Math.floor(n)).padStart(2, '0')
   return `${p(t / 3600)}:${p((t / 60) % 60)}:${p(t % 60)}:${p((t % 1) * 25)}`
@@ -32,6 +37,24 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
   const [started, setStarted] = useState(false)
   const [poster, setPoster] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
   const frame = useRef<HTMLIFrameElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+
+  // starts on its own (muted, as browsers allow) once the camera is on screen, pauses when it
+  // scrolls away and carries on when it comes back
+  useEffect(() => {
+    const el = box.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const on = Boolean(entry?.isIntersecting)
+        if (on) setStarted(true)
+        send(frame.current, { event: 'command', func: on ? 'playVideo' : 'pauseVideo', args: [] })
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!started) return
@@ -46,55 +69,62 @@ export function YouTubeScreen({ id, title, playLabel, button, onPlaying, timecod
       const info = data?.info
       if (!info) return
       if (typeof info.playerState === 'number') onPlaying(info.playerState === 1)
-      if (typeof info.currentTime === 'number' && timecode.current) timecode.current.textContent = tc(info.currentTime)
+      if (typeof info.currentTime === 'number' && timecode.current)
+        timecode.current.textContent = tc(info.currentTime)
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
   }, [started, onPlaying, timecode])
 
-  // ask the player to report its state and time back to this page
-  const listen = () => {
-    frame.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'reel', channel: 'widget' }), ORIGIN)
-  }
-
-  if (!started) {
-    return (
-      <button type="button" className={styles.ytPoster} onClick={() => setStarted(true)} aria-label={`${playLabel}: ${title}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- YouTube's own still of the film */}
-        <img
-          src={poster}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          // older or short uploads have no maxres still: fall back to the always-present one
-          onLoad={(e) => {
-            if (e.currentTarget.naturalWidth <= 120) setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
-          }}
-          onError={() => setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
-        />
-        {button && <span className={styles.ytPlay}>{button}</span>}
-      </button>
-    )
-  }
-
   const params = new URLSearchParams({
     autoplay: '1',
+    // browsers only let a film start by itself without sound; the player's own button unmutes
+    mute: '1',
+    loop: '1',
+    playlist: id,
     playsinline: '1',
     rel: '0',
     modestbranding: '1',
     iv_load_policy: '3',
     enablejsapi: '1',
-    origin: window.location.origin,
   })
+
+  // one box the whole time (the observer keeps watching it), the poster or the player inside
   return (
-    <iframe
-      ref={frame}
-      className={styles.ytFrame}
-      src={`${ORIGIN}/embed/${id}?${params}`}
-      title={title}
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      allowFullScreen
-      onLoad={listen}
-    />
+    <div ref={box} className={styles.ytBox}>
+      {started ? (
+        <iframe
+          ref={frame}
+          className={styles.ytFrame}
+          src={`${ORIGIN}/embed/${id}?${params}&origin=${encodeURIComponent(window.location.origin)}`}
+          title={title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          // ask the player to report its state and time back to this page
+          onLoad={() => send(frame.current, { event: 'listening', id: 'reel', channel: 'widget' })}
+        />
+      ) : (
+        <button
+          type="button"
+          className={styles.ytPoster}
+          onClick={() => setStarted(true)}
+          aria-label={`${playLabel}: ${title}`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- YouTube's own still of the film */}
+          <img
+            src={poster}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            // older or short uploads have no maxres still: fall back to the always-present one
+            onLoad={(e) => {
+              if (e.currentTarget.naturalWidth <= 120) setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)
+            }}
+            onError={() => setPoster(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+          />
+          {button && <span className={styles.ytPlay}>{button}</span>}
+        </button>
+      )}
+    </div>
   )
 }
