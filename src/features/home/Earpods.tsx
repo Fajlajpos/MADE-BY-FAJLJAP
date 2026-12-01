@@ -34,13 +34,28 @@ const add = (a: Pt, x: number, y: number, z = 0): Pt => [a[0] + x, a[1] + y, (a[
  * the jack at the iPod's bottom, a loose tangle under it, up to a splitter beside the playlist,
  * then one branch to each bud — the buds perched on the playlist's top corners.
  */
+/**
+ * An element's box in page layout, ignoring CSS transforms. The player fades and slides in
+ * (data-reveal); measuring the drawn box mid-animation put the buds and cable in the wrong place,
+ * and nothing re-measured afterwards, so layout offsets are used instead.
+ */
+function box(el: HTMLElement) {
+  let left = 0
+  let top = 0
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) {
+    left += n.offsetLeft
+    top += n.offsetTop
+  }
+  return { left, top, width: el.offsetWidth, height: el.offsetHeight, right: left + el.offsetWidth }
+}
+
 function measure(player: HTMLElement): Layout | null {
   const ipod = player.querySelector<HTMLElement>('[data-ipod]')
   const panel = player.querySelector<HTMLElement>('[data-earbuds]')
   if (!ipod || !panel) return null
-  const o = player.getBoundingClientRect()
-  const I = ipod.getBoundingClientRect()
-  const P = panel.getBoundingClientRect()
+  const o = box(player)
+  const I = box(ipod)
+  const P = box(panel)
   // only when the playlist stands beside the iPod (wide screens)
   if (P.left < I.right) return null
 
@@ -142,9 +157,13 @@ export function Earpods() {
     const ro = new ResizeObserver(run)
     ro.observe(player)
     player.querySelectorAll('[data-ipod],[data-earbuds]').forEach((el) => ro.observe(el))
+    // late fonts or images can move things without resizing the observed boxes
+    window.addEventListener('load', run)
+    void document.fonts?.ready.then(run)
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
+      window.removeEventListener('load', run)
     }
   }, [])
 
