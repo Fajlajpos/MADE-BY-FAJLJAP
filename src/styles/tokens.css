@@ -40,6 +40,10 @@
   /* the cards' light on the black: a close orange halo and a wide violet bloom */
   --card-glow: -30px -10px 90px -10px rgb(140 220 255 / 0.18), 30px 20px 110px -10px rgb(255 150 220 / 0.18), 0 0 220px 10px rgb(170 140 255 / 0.18);
   --card-glow-hot: -30px -10px 100px -6px rgb(140 220 255 / 0.3), 30px 20px 120px -6px rgb(255 150 220 / 0.3), 0 0 260px 16px rgb(170 140 255 / 0.28);
+  /* me on the cloud, lit from within: a bright rim that hugs the outline … */
+  --cloud-glow: drop-shadow(0 0 4px rgb(255 255 255 / 0.4)) drop-shadow(0 0 16px rgb(236 242 255 / 0.22));
+  /* … and a soft round bloom in the dark behind it (clean cool white, no violet) */
+  --cloud-bloom: radial-gradient(closest-side, rgb(236 242 255 / 0.2), rgb(236 242 255 / 0.08) 45%, rgb(236 242 255 / 0.02) 75%, transparent);
   --accent: var(--c-accent);
   /* (older code asks for a second accent: it is the same orange) */
   --accent-2: var(--c-accent);

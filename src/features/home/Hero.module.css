@@ -246,7 +246,7 @@
 .photoImg {
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.6));
+  filter: var(--cloud-glow) drop-shadow(0 30px 40px rgb(0 0 0 / 0.6));
 }
 
 .photoStandIn {
@@ -391,7 +391,18 @@
   margin-top: clamp(-7rem, -7vw, -3rem);
 }
 
+/* the light the cloud gives off into the dark around it */
+.photo::before {
+  content: '';
+  position: absolute;
+  inset: -18% -12%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--cloud-bloom);
+}
+
 /* while the flying copy (CloudBuddy) is up, the hero's own photo makes room for it */
+:global(html[data-cloud-flying]) .photo::before,
 :global(html[data-cloud-flying]) .photo > * {
   visibility: hidden;
 }

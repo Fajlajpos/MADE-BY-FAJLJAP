@@ -169,7 +169,7 @@ export const home: typeof cs = {
           ],
           photos: [
             { src: '/photos/o-mne.webp', alt: 'Me', caption: 'Winter 2026' },
-            { src: '/photos/cloud-me-v5.webp', alt: 'Me on a chrome cloud', caption: 'When a site turns out well' },
+            { src: '/photos/cloud-me-v8.webp', alt: 'Me on a chrome cloud', caption: 'When a site turns out well' },
             { src: '/photos/ipod-cover.webp', alt: 'A forest', caption: 'Where ideas come' },
             { src: '', alt: '', caption: 'Another photo goes here' },
           ],

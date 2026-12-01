@@ -260,12 +260,14 @@ export function CloudBuddy() {
       aria-hidden="true"
       style={{ position: 'fixed', left: 0, top: 0, zIndex: 30, width: 0, opacity: 0, pointerEvents: 'none', willChange: 'transform, width, opacity' }}
     >
-      <div ref={tilt} style={{ transition: 'rotate 450ms cubic-bezier(0.22, 1, 0.36, 1)', transformOrigin: '50% 80%' }}>
+      <div ref={tilt} style={{ position: 'relative', isolation: 'isolate', transition: 'rotate 450ms cubic-bezier(0.22, 1, 0.36, 1)', transformOrigin: '50% 80%' }}>
+        {/* the light it gives off into the dark around it (as in the hero) */}
+        <span style={{ position: 'absolute', inset: '-18% -12%', zIndex: -1, background: 'var(--cloud-bloom)' }} />
         {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
         <img
-          src="/photos/cloud-me-v5.webp"
+          src="/photos/cloud-me-v8.webp"
           alt=""
-          style={{ display: 'block', width: '100%', height: 'auto', animation: 'cloudFloat 5s ease-in-out infinite' }}
+          style={{ display: 'block', width: '100%', height: 'auto', animation: 'cloudFloat 5s ease-in-out infinite', filter: 'var(--cloud-glow)' }}
         />
       </div>
     </div>

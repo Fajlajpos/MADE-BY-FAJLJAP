@@ -195,7 +195,7 @@ export const home = {
           // OVĚŘIT: popisky fotek; prázdné src = místo na další fotku
           photos: [
             { src: '/photos/o-mne.webp', alt: 'Já', caption: 'Zima 2026' },
-            { src: '/photos/cloud-me-v5.webp', alt: 'Já na chromovém mráčku', caption: 'Když se web povede' },
+            { src: '/photos/cloud-me-v8.webp', alt: 'Já na chromovém mráčku', caption: 'Když se web povede' },
             { src: '/photos/ipod-cover.webp', alt: 'Les', caption: 'Kde mě napadají věci' },
             { src: '', alt: '', caption: 'Sem přijde další fotka' },
           ],
