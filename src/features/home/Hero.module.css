@@ -57,7 +57,9 @@
 }
 
 .inner a,
-.inner button {
+.inner button,
+.inner p,
+.inner li {
   pointer-events: auto;
 }
 

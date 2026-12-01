@@ -15,7 +15,23 @@ export function Interactions() {
   useEffect(() => {
     const html = document.documentElement
     let t = 0
+    // while the mouse button is held (selecting text, dragging) the page must keep the pointer,
+    // or a selection that scrolls the page would break off
+    let held = false
+    const onDown = () => {
+      held = true
+      window.clearTimeout(t)
+      t = 0
+      html.removeAttribute('data-scrolling')
+    }
+    const onUp = () => {
+      held = false
+    }
+    window.addEventListener('pointerdown', onDown, { passive: true })
+    window.addEventListener('pointerup', onUp, { passive: true })
+    window.addEventListener('pointercancel', onUp, { passive: true })
     const onScroll = () => {
+      if (held) return
       if (!t) html.setAttribute('data-scrolling', '')
       else window.clearTimeout(t)
       t = window.setTimeout(() => {
@@ -26,6 +42,9 @@ export function Interactions() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onUp)
       window.clearTimeout(t)
       html.removeAttribute('data-scrolling')
     }

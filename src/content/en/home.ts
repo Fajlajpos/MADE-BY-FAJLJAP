@@ -7,17 +7,16 @@ import type { home as cs } from '../home'
  */
 export const home: typeof cs = {
   hero: {
-    tag: 'Web designer from Czechia',
+    tag: 'A web designer who builds it too',
     title: ['Hi,', 'I make websites', 'and online shops.'],
     intro:
-      "I'm FAJLAJP and I do everything myself. No salesperson, no agency, you write straight to me. I'll design your website or online shop and build it too, start to finish. I reply within two days, usually sooner.",
+      "I'm FAJLAJP and I make websites myself, from the first sketch to launch. No salesperson, no agency, no \"I'll pass this on to a colleague\". You write straight to me, and I'm the one who writes back.",
     arch: ['MADE BY', 'FAJLAJP'],
     notes: [
-      { k: 'Websites & shops', v: 'designed and built' },
-      { k: 'No agency', v: 'you write straight to me' },
-      { k: 'Reply', v: 'within two days' },
-    ],
-    ctaPrimary: 'Write to me',
+      { k: 'Websites & shops', v: 'from sketch to launch' },
+      { k: 'Best at night', v: 'but I read messages by day too' },
+      { k: 'Taking new projects', v: "if you're reading this, it's still true" },
+    ],    ctaPrimary: 'Write to me',
     ctaSecondary: 'What I do',
   },
 
@@ -89,12 +88,12 @@ export const home: typeof cs = {
     index: '03',
     label: 'How it works',
     heading: 'How it goes with me',
-    lead: "I'm not an agency, so nobody passes you around between people. You're talking to me the whole time, even when something gets stuck.",
+    lead: "From the first message to launch, you deal with one person. Me. Nobody transfers you anywhere and you never explain things twice.",
     steps: [
       {
         title: 'You write to me',
         time: 'within 2 days',
-        body: 'A few sentences about what you need is enough. I get back to you within two days, usually sooner.',
+        body: "A few sentences about what you need is enough, I'm not expecting an essay. I usually reply before you start wondering if it even arrived.",
         status: ['Reading your message…', 'Thinking how to do it…', 'Writing back…'],
         check: "Feel free to write at night. I'm up anyway.",
       },
@@ -142,14 +141,14 @@ export const home: typeof cs = {
     label: 'About',
     heading: "Who's at the desk",
     body: [
-      "I'm FAJLAJP and I make websites. There's nobody else on it, so everything you get from me, I made. Including the bugs, which I then fix myself too.",
-      "I work best in the evening and at night, when nobody calls. I still answer messages during the day, though. On top of that I'm making my first app and still learning something new on it all the time.",
+      "What I love about websites is the moment an idea in your head turns into something you can click. Everything you get from me, I made. Including the bugs, which I then fix myself too.",
+      "I work best in the evening and at night, when nobody calls and nobody wants anything. In the morning I answer messages over coffee. On top of that I'm making my first app and still learning something new on it all the time.",
     ],
     facts: [
-      { label: 'I work', value: 'alone, no agency' },
+      { label: 'I work', value: 'alone, no boss, no staff' },
       { label: 'Best at', value: 'evenings and nights' },
       { label: 'I make', value: 'websites and shops' },
-      { label: 'I reply', value: 'within two days' },
+      { label: 'I reply', value: 'faster than you think' },
     ],
     now: {
       label: 'Me in five tracks',
@@ -161,7 +160,7 @@ export const home: typeof cs = {
           slug: 'kdo-jsem',
           kind: 'photos',
           title: 'Who I am',
-          note: 'FAJLAJP. I make websites alone, no agency',
+          note: 'FAJLAJP. One person, the whole job',
           len: 'intro',
           story: [
             "I'm FAJLAJP and I make websites, shops and apps. Alone, no agency, no emails forwarded between five people.",
@@ -214,7 +213,7 @@ export const home: typeof cs = {
           slug: 'jak-pracuju',
           kind: 'day',
           title: 'How I work',
-          note: 'evenings at the desk, replies within two days',
+          note: 'evenings at the desk, mornings with coffee',
           len: 'every day',
           story: [
             'I work best in the evening and at night, when nobody calls. I still answer during the day, usually within two days.',

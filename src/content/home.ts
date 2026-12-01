@@ -21,20 +21,20 @@ export type Service = {
 
 export const home = {
   hero: {
-    tag: 'Webdesignér z Česka',
+    tag: 'Webdesignér, kterej to i postaví',
     // Short lines: the hero sets them huge, the last one in the accent ink.
     title: ['Ahoj,', 'dělám weby', 'a e-shopy.'],
     intro:
-      'Jsem FAJLAJP a všechno dělám sám. Žádnej obchodník, žádná agentura, píšeš rovnou mně. Web nebo e-shop ti navrhnu i postavím, prostě celý od začátku do konce. Ozvu se do dvou dnů, většinou dřív.',
+      'Jsem FAJLAJP a weby dělám sám, od prvního náčrtu až po spuštění. Žádnej obchodník, žádná agentura, žádný „předám to kolegovi“. Píšeš rovnou mně a odpovídám ti taky já.',
     /** The arched title over the photo. */
     arch: ['MADE BY', 'FAJLAJP'],
-    /** Short notes beside the photo. */
+    /** Short notes beside the photo (on a wide screen only the first and the last show). */
     notes: [
-      { k: 'Weby & e-shopy', v: 'navrhnu i postavím' },
-      { k: 'Bez agentury', v: 'píšeš rovnou mně' },
-      { k: 'Odpověď', v: 'do dvou dnů' },
-    ],
-    ctaPrimary: 'Napiš mi',
+      { k: 'Weby & e-shopy', v: 'od náčrtu po spuštění' },
+      { k: 'Nejlíp v noci', v: 'ale zprávy čtu i přes den' },
+      // OVĚŘIT: jestli zrovna bereš zakázky
+      { k: 'Beru nový projekty', v: 'jestli tohle čteš, pořád to platí' },
+    ],    ctaPrimary: 'Napiš mi',
     ctaSecondary: 'Co dělám',
   },
 
@@ -110,12 +110,12 @@ export const home = {
     index: '03',
     label: 'Jak to probíhá',
     heading: 'Jak to u mě chodí',
-    lead: 'Nejsem agentura, takže tě nikdo nepřehazuje mezi lidma. Celou dobu si píšeš se mnou, i když se něco zasekne.',
+    lead: 'Od první zprávy až po spuštění řešíš všechno s jedním člověkem. Se mnou. Nikdo tě nikam nepřepojuje a nemusíš nic vysvětlovat dvakrát.',
     steps: [
       {
         title: 'Napíšeš mi',
         time: 'do 2 dnů',
-        body: 'Stačí pár vět o tom, co potřebuješ. Ozvu se do dvou dnů, většinou dřív.',
+        body: 'Stačí pár vět o tom, co potřebuješ, slohovku fakt nečekám. Většinou se ozvu dřív, než začneš řešit, jestli ti to vůbec došlo.',
         status: ['Čtu tvoji zprávu…', 'Přemejšlím, jak na to…', 'Píšu ti odpověď…'],
         check: 'Klidně mi napiš i v noci. Stejně jsem vzhůru.',
       },
@@ -165,15 +165,15 @@ export const home = {
     label: 'O mně',
     heading: 'Kdo u stolu sedí',
     body: [
-      'Jsem FAJLAJP a dělám weby. Nikoho dalšího na to nemám, takže všechno, co ode mě dostaneš, jsem dělal já. Včetně chyb, který pak taky opravuju já.',
-      'Nejlíp se mi pracuje večer a v noci, kdy nikdo nevolá. Na zprávy ale odpovídám i přes den. K tomu teď dělám svoji první appku a furt se na ní něco učím.',
+      'Weby mě baví hlavně kvůli tomu momentu, kdy se z nápadu v hlavě stane něco, na co se dá kliknout. Všechno, co ode mě dostaneš, jsem dělal já. Včetně chyb, který pak taky opravuju já.',
+      'Nejlíp se mi pracuje večer a v noci, kdy nikdo nevolá a nikdo nic nechce. Ráno pak u kafe odpovídám na zprávy. K tomu dělám svoji první appku a furt se na ní něco učím.',
     ],
     facts: [
-      { label: 'Pracuju', value: 'sám, bez agentury' },
+      { label: 'Pracuju', value: 'sám, bez šéfa i podřízenejch' },
       // OVĚŘIT: kdy pracuje nejradši
       { label: 'Nejlíp mi to jde', value: 'večer a v noci' },
       { label: 'Dělám', value: 'weby a e-shopy' },
-      { label: 'Odpovídám', value: 'do dvou dnů' },
+      { label: 'Odpovídám', value: 'rychlejc, než čekáš' },
     ],
     /** My playlist: five things about me beside the iPod; each opens its chapter on /o-mne. OVĚŘIT: všechno přepiš vlastními slovy. */
     now: {
@@ -186,7 +186,7 @@ export const home = {
           slug: 'kdo-jsem',
           kind: 'photos',
           title: 'Kdo jsem',
-          note: 'FAJLAJP. Weby dělám sám, bez agentury',
+          note: 'FAJLAJP. Jeden člověk, celá práce',
           len: 'intro',
           story: [
             'Jsem FAJLAJP a dělám weby, e-shopy a appky. Sám, bez agentury a bez přeposílání mailů mezi pěti lidma.',
@@ -242,7 +242,7 @@ export const home = {
           slug: 'jak-pracuju',
           kind: 'day',
           title: 'Jak pracuju',
-          note: 'večer u stolu, odpovídám do dvou dnů',
+          note: 'večer u stolu, ráno u kafe',
           len: 'každej den',
           story: [
             'Nejlíp mi to jde večer a v noci, když nikdo nevolá. Na zprávy ale odpovídám i přes den, většinou do dvou dnů.',

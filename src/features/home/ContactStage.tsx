@@ -34,7 +34,7 @@ export function ContactStage() {
             </span>
           </div>
           <div className={styles.chatBody} data-lenis-prevent="">
-            <p className={styles.bubble}>Čau 👋 napiš mi, co potřebuješ. Odpovím do dvou dnů.</p>
+            <p className={styles.bubble}>Čau 👋 napiš mi, co potřebuješ. Klidně jen „chci web“, zbytek z tebe vytáhnu.</p>
             <div className={styles.card}>
               <ContactForm key={round} onSent={onSent} onAgain={onAgain} />
             </div>
