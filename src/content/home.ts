@@ -34,7 +34,13 @@ export const home = {
       { k: 'Nejlíp v noci', v: 'ale zprávy čtu i přes den' },
       // OVĚŘIT: jestli zrovna bereš zakázky
       { k: 'Beru nový projekty', v: 'jestli tohle čteš, pořád to platí' },
-    ],    ctaPrimary: 'Napiš mi',
+    ],    /** A message from me beside the cloud, typed out line by line. */
+    bubble: {
+      name: 'fajlajp',
+      typing: 'píše…',
+      lines: ['Čau, jo, to jsem já 👋', 'Klidně scrolluj, ukážu ti, co dělám.'],
+    },
+    ctaPrimary: 'Napiš mi',
     ctaSecondary: 'Co dělám',
   },
 
@@ -94,6 +100,8 @@ export const home = {
       },
     ] satisfies Service[],
     cta: 'Napiš, co potřebuješ',
+    /** the words inside the drawn previews */
+    mock: { buy: 'Do košíku', before: 'Před', after: 'Po' },
   },
 
   /** How working with me goes — for companies that want to know what happens and when. */

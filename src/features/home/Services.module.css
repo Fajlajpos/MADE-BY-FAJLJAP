@@ -1,4 +1,4 @@
-/* 02 Co dělám — the rows borrow 04 Práce's styles (Work.module.css); here only what is its own. */
+/* 02 Co dělám — each service as a preview of what you get in a chrome screen, then the words. */
 
 .head {
   display: grid;
@@ -16,224 +16,18 @@
   line-height: var(--lh-body);
 }
 
-/* what you get: short lines with a small chrome dot */
-.points {
-  display: grid;
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
+.cta {
+  margin: var(--space-7) 0 0;
 }
 
-.points li {
-  position: relative;
-  padding-left: 1.4rem;
-  font-size: var(--fs-small);
-  color: var(--fg);
-}
-
-.points li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--chrome);
-  box-shadow: inset 0 1px 0 #fff;
-}
-
-/* ── the cards: plain dark panels, side by side ─────────────── */
+/* ── the grid: one column, then two, then big–small / small–big ── */
 
 .grid {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-8) var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* light behind the glass, so the frost has something to blur: a slow holo + chrome glow */
-.grid::before {
-  content: '';
-  position: absolute;
-  inset: 10% 5%;
-  z-index: -1;
-  border-radius: 50%;
-  background:
-    radial-gradient(40% 60% at 25% 50%, rgb(200 184 255 / 0.22), transparent 70%),
-    radial-gradient(35% 55% at 75% 45%, rgb(160 220 255 / 0.18), transparent 70%),
-    radial-gradient(30% 50% at 50% 60%, rgb(255 255 255 / 0.1), transparent 70%);
-  filter: blur(40px);
-  animation: drift 18s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(6%) scale(1.08);
-  }
-}
-
-.card {
-  display: flex;
-}
-
-.inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  width: 100%;
-  overflow: hidden;
-  isolation: isolate;
-  padding: var(--space-6);
-  border-radius: var(--r-l);
-  /* matte liquid glass: smoky, frosted, the page blurred behind it */
-  background:
-    radial-gradient(120% 70% at 20% 0%, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0) 60%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  backdrop-filter: blur(22px) saturate(1.2);
-  /* the glass edge: brighter where the light hits the top, a soft lip at the bottom */
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.22),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    inset 0 -1px 0 rgb(255 255 255 / 0.05),
-    inset 0 -24px 40px -30px rgb(255 255 255 / 0.08),
-    0 30px 50px -30px rgb(0 0 0 / 0.9);
-  transition:
-    translate var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-}
-
-/* a soft liquid highlight bending along the top-left, like light inside thick glass */
-.inner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(60% 40% at 0% 0%, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 70%);
-  pointer-events: none;
-}
-
-/* a liquid-chrome hairline round the glass: bright where the light hits, fading at the sides */
-.inner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from 210deg,
-    rgb(255 255 255 / 0.05),
-    rgb(255 255 255 / 0.7) 12%,
-    rgb(200 184 255 / 0.5) 22%,
-    rgb(255 255 255 / 0.06) 40%,
-    rgb(255 255 255 / 0.04) 60%,
-    rgb(160 220 255 / 0.45) 78%,
-    rgb(255 255 255 / 0.05)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  opacity: 0.7;
-  transition: opacity var(--dur-base) var(--ease-out);
-  pointer-events: none;
-}
-
-.card:hover .inner::before {
-  opacity: 1;
-}
-
-/* the title turns to chrome under the pointer */
-.card:hover .title {
-  background: var(--chrome);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.card:hover .inner {
-  translate: 0 -3px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.32),
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    inset 0 -1px 0 rgb(255 255 255 / 0.08),
-    inset 0 -24px 40px -30px rgb(255 255 255 / 0.12),
-    0 30px 50px -30px rgb(0 0 0 / 0.9);
-}
-
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-.num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 3.2rem;
-  height: 2.2rem;
-  padding: 0 0.8rem;
-  border-radius: var(--r-control);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0) 50%),
-    var(--chrome);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.3);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--c-black);
-}
-
-.tag {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--r-control);
-  background: rgb(255 255 255 / 0.06);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
-  font-size: var(--fs-label);
-  color: var(--fg-muted);
-  white-space: nowrap;
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: var(--tracking-h);
-}
-
-.body {
-  margin: 0;
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  color: var(--fg-muted);
-}
-
-.points {
-  margin-top: auto;
-  padding-top: var(--space-4) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card:hover .inner {
-    translate: none;
-  }
-
-  .grid::before {
-    animation: none;
-  }
-
 }
 
 @media (min-width: 768px) {
@@ -242,41 +36,294 @@
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1100px) {
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-7);
+  }
+
+  .card:nth-child(4n + 1),
+  .card:nth-child(4n + 4) {
+    grid-column: span 7;
+  }
+
+  .card:nth-child(4n + 2),
+  .card:nth-child(4n + 3) {
+    grid-column: span 5;
   }
 }
 
-.cta {
-  margin: var(--space-6) 0 0;
+.card {
+  display: flex;
+  min-width: 0;
 }
 
-/* phone: the cards side by side in a swipeable row that snaps card to card, instead of four
-   tall cards one under the other; the next card peeks in at the edge so it reads as a row */
-@media (max-width: 767px) {
-  .grid {
-    display: flex;
-    gap: var(--space-3);
-    margin-inline: calc(-1 * var(--margin));
-    padding: var(--space-2) var(--margin) var(--space-4);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--margin);
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+.card > article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+/* ── the window: chrome title bar and frame, a black screen inside (the installer's look) ── */
+
+.win {
+  --metal: linear-gradient(180deg, #ffffff 0%, #dcdee3 42%, #7d8089 50%, #c4c6cc 70%, #f2f3f5 100%);
+  border: 6px solid transparent;
+  border-top-width: 0;
+  border-radius: var(--r-m);
+  background:
+    #0c0c10 padding-box,
+    var(--chrome) border-box;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.7),
+    0 40px 60px -40px rgb(0 0 0 / 0.95);
+  transition: translate var(--dur-base) var(--ease-out);
+}
+
+.titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.5rem;
+  margin: 0 -6px;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border-radius: var(--r-m) var(--r-m) 0 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.55) 100%),
+    var(--chrome);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.8);
+}
+
+.titleIcon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--holo);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+.titleText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--c-black);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* minimise / maximise / close: only the look of an old window */
+.winButtons {
+  display: flex;
+  gap: 5px;
+}
+
+.winButtons i {
+  width: 22px;
+  height: 16px;
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%),
+    #1a1a20;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.winButtons i:last-child {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 55%),
+    var(--holo);
+}
+
+.card:hover .win {
+  translate: 0 -4px;
+}
+
+.view {
+  position: relative;
+  height: clamp(15rem, 10rem + 12vw, 22rem);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0 0 calc(var(--r-m) - 6px) calc(var(--r-m) - 6px);
+  background: #050507;
+  box-shadow: inset 0 6px 18px rgb(0 0 0 / 0.9);
+}
+
+/* the light behind the preview: one colour of the holographic sheen per service */
+.view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 70% at 50% 100%, rgb(var(--glow) / 0.42), rgb(var(--glow) / 0) 70%),
+    radial-gradient(40% 50% at 15% 0%, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0) 70%);
+}
+
+/* the glass over it: one soft diagonal glare */
+.view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0.02) 35%, rgb(255 255 255 / 0) 36%);
+  pointer-events: none;
+}
+
+.card[data-kind='web'] {
+  --glow: 143 240 255;
+}
+
+.card[data-kind='shop'] {
+  --glow: 255 184 230;
+}
+
+.card[data-kind='redesign'] {
+  --glow: 255 242 184;
+}
+
+.card[data-kind='app'] {
+  --glow: 201 184 255;
+}
+
+/* the preview stands in the middle and runs off the bottom edge, like a product shot */
+.mock {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: min(86%, 34rem);
+  translate: -50% 0;
+  transition: translate var(--dur-slow) var(--ease-out);
+}
+
+.card[data-kind='app'] .mock {
+  top: 10%;
+  width: min(44%, 15rem);
+}
+
+.card:hover .mock {
+  translate: -50% -10px;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── the words ───────────────────────────────────────────────── */
+
+.text {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline: var(--space-2);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.8rem;
+  height: 2rem;
+  padding: 0 0.7rem;
+  border-radius: var(--r-control);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0) 50%),
+    var(--chrome);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-black);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-h);
+}
+
+.tag {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--r-control);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  font-size: var(--fs-label);
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.body {
+  margin: 0;
+  max-width: 40rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-muted);
+}
+
+/* what you get: short lines with a small chrome dot */
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.65rem;
+  border-radius: var(--r-control);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font-size: var(--fs-small);
+  color: var(--fg);
+}
+
+.points li::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--chrome);
+  box-shadow: inset 0 1px 0 #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win,
+  .mock {
+    transition: none;
   }
 
-  .grid::-webkit-scrollbar {
-    display: none;
+  .card:hover .mock {
+    translate: -50% 0;
   }
 
-  .card {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
-  }
-
-  .grid::before {
-    display: none;
+  .card:hover .win {
+    translate: none;
   }
 }

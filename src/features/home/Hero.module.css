@@ -413,3 +413,140 @@
 .photo {
   width: min(80%, 32rem);
 }
+
+/* ── my message beside the cloud (HeroBubble) ───── */
+.bubble {
+  position: absolute;
+  top: 6%;
+  left: 74%;
+  z-index: 2;
+  width: max-content;
+  max-width: 15.5rem;
+  padding: var(--space-3) var(--space-4) var(--space-3);
+  border-radius: 18px 18px 18px 6px;
+  background: var(--surface);
+  box-shadow: var(--surface-edge), var(--surface-drop), 0 0 40px rgb(236 242 255 / 0.08);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  translate: 0 8px;
+  transform-origin: 0 100%;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out);
+}
+
+.bubble[data-on] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* the tail, toward me */
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: #121215;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.bubbleHead {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.bubbleDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7a0;
+  box-shadow: 0 0 0 3px rgb(110 231 160 / 0.15);
+}
+
+.bubbleTime {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  font-weight: 400;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.bubbleLine {
+  margin: 0;
+  color: var(--fg-muted);
+  animation: bubbleLineIn var(--dur-base) var(--ease-out) both;
+}
+
+.bubbleLine + .bubbleLine {
+  margin-top: 2px;
+}
+
+@keyframes bubbleLineIn {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+.bubbleTyping {
+  display: flex;
+  gap: 4px;
+  margin: var(--space-1) 0 2px;
+}
+
+.bubbleTyping i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-subtle);
+  animation: bubbleType 1s ease-in-out infinite;
+}
+
+.bubbleTyping i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.bubbleTyping i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bubbleType {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -3px;
+  }
+}
+
+/* a phone: smaller, tucked over the photo's top right */
+@media (max-width: 639px) {
+  .bubble {
+    top: -4%;
+    left: auto;
+    right: -6%;
+    max-width: 11.5rem;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--fs-label);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubbleLine,
+  .bubbleTyping i {
+    animation: none;
+  }
+}

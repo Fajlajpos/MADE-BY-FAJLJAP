@@ -3,6 +3,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { content } from '@/content/server'
 import { typo } from '@/lib/typo/czech'
 import { ArchTitle } from './ArchTitle'
+import { HeroBubble } from './HeroBubble'
 import { HeroStage } from './HeroStage'
 import shared from './home.module.css'
 import styles from './Hero.module.css'
@@ -40,6 +41,7 @@ export async function Hero() {
                 <span>{ui.hero.photoSoon}</span>
               </div>
             )}
+            <HeroBubble name={hero.bubble.name} typing={hero.bubble.typing} lines={hero.bubble.lines.map((l) => typo(l))} />
           </div>
 
           <ul className={styles.notes} role="list">

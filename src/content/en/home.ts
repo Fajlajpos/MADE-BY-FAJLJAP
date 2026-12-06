@@ -16,7 +16,12 @@ export const home: typeof cs = {
       { k: 'Websites & shops', v: 'from sketch to launch' },
       { k: 'Best at night', v: 'but I read messages by day too' },
       { k: 'Taking new projects', v: "if you're reading this, it's still true" },
-    ],    ctaPrimary: 'Write to me',
+    ],    bubble: {
+      name: 'fajlajp',
+      typing: 'typing…',
+      lines: ["Hey, yep, that's me 👋", "Go on, scroll, I'll show you what I do."],
+    },
+    ctaPrimary: 'Write to me',
     ctaSecondary: 'What I do',
   },
 
@@ -74,6 +79,7 @@ export const home: typeof cs = {
       },
     ],
     cta: 'Tell me what you need',
+    mock: { buy: 'Add to cart', before: 'Before', after: 'After' },
   },
 
   depth: {
