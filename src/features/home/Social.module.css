@@ -396,6 +396,9 @@
 
 .grid {
   display: grid;
+  /* the posts fade out into the black screen towards the bottom, under the home bar */
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
   margin-inline: -0.85rem;
@@ -415,10 +418,9 @@
   left: 50%;
   z-index: 4;
   width: 36%;
-  height: 5px;
-  border-radius: 3px;
-  background: rgb(255 255 255 / 0.9);
-  box-shadow: 0 0 6px rgb(0 0 0 / 0.5);
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.45);
   transform: translateX(-50%);
 }
 
