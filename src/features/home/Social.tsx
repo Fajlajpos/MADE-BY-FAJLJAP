@@ -174,6 +174,8 @@ export async function Social() {
                 </span>
               ))}
             </span>
+            {/* the home indicator, the bar for the swipe gestures */}
+            <span className={styles.homeBar} aria-hidden="true" />
           </span>
           {/* the same real phone frame as in the contact, over the screen */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a frame overlay */}

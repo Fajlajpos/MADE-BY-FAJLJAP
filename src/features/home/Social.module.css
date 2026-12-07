@@ -408,6 +408,20 @@
   background: #111114;
 }
 
+/* the home indicator at the bottom of the screen, over the grid */
+.homeBar {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  z-index: 4;
+  width: 36%;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.5);
+  transform: translateX(-50%);
+}
+
 /* phone: the phone alone, a bit smaller */
 @media (max-width: 599px) {
   .phone {
