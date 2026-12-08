@@ -5,6 +5,7 @@ import type { Service } from '@/content/home'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
 import { ServiceMock, type ServiceMockKind } from './ServiceMock'
+import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Services.module.css'
 
@@ -33,6 +34,7 @@ export async function Services() {
   const { services } = home
   return (
     <section id="co-delam" className={shared.section} aria-labelledby="co-delam-title">
+      <Studio />
       <header className={styles.head} data-cloud-perch="services">
         <p className={shared.label} data-reveal="">
           <b>{services.index}</b> {services.label}
@@ -98,6 +100,11 @@ export async function Services() {
                     ))}
                   </ul>
                 </div>
+
+                {/* the tray's corner: straight to the form */}
+                <a className={styles.corner} href="#kontakt" aria-label={`${services.cta}: ${item.title}`}>
+                  <Arrow />
+                </a>
               </article>
             </li>
           )

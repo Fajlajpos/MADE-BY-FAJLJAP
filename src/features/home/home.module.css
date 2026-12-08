@@ -8,26 +8,59 @@
   padding: var(--section-pad) var(--margin) 0;
 }
 
-/* every section stands under its own soft studio light, falling from above its heading, so the
-   page reads as rooms in one dark space rather than a flat black sheet */
-.section::before {
-  /* off: the background is plain black; the cards and objects carry the light now */
-  display: none;
-  content: '';
+/* ── the studio (Studio.tsx) ─────────────────────────────────────
+   Every section from 02 on stands in the same dark room, lit from above: a wide soft light over
+   the heading, and a cone falling from it. It runs past the
+   section's top and bottom and fades out there, so neighbouring sections melt into each other
+   with no hard edge. The colour is the section's own (--sec-rgb, the same as the page's mood
+   light there), with a cool white core. */
+
+.studio {
+  --cool: 225 230 255;
   position: absolute;
-  /* starts above the section and runs the full width of the screen (not just the centred
-     column), so the light never shows a hard edge, even on a very wide monitor */
-  top: -18rem;
+  z-index: -1;
+  top: -14rem;
+  bottom: -12rem;
   left: 50%;
   width: 100vw;
   translate: -50% 0;
-  height: min(88rem, calc(100% + 18rem));
-  z-index: -1;
   pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 14rem, #000 calc(100% - 16rem), transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, #000 14rem, #000 calc(100% - 16rem), transparent 100%);
   background:
-    radial-gradient(min(42%, 40rem) 30rem at max(22%, calc(50% - 30rem)) 18rem, rgb(244 244 242 / 0.05), rgb(244 244 242 / 0) 75%),
-    radial-gradient(min(45%, 44rem) 34rem at min(80%, calc(50% + 30rem)) 22rem, rgb(var(--sec-rgb) / 0.16), rgb(var(--sec-rgb) / 0) 75%),
-    radial-gradient(min(40%, 40rem) 30rem at max(15%, calc(50% - 38rem)) 85%, rgb(var(--sec-rgb) / 0.09), rgb(var(--sec-rgb) / 0) 75%);
+    /* the softbox above the heading */
+    radial-gradient(min(60%, 56rem) 26rem at max(30%, calc(50% - 22rem)) 26rem, rgb(var(--cool) / 0.08), rgb(var(--cool) / 0) 72%),
+    /* the room's own colour, deep and low-key */
+    radial-gradient(min(70%, 70rem) 46rem at 62% 38rem, rgb(var(--sec-rgb) / 0.13), rgb(var(--sec-rgb) / 0) 72%),
+    radial-gradient(min(40%, 40rem) 30rem at 12% 80%, rgb(var(--sec-rgb) / 0.06), rgb(var(--sec-rgb) / 0) 70%);
+}
+
+/* the light itself: a wide cone from above, blurred so it has no edges */
+.beam {
+  position: absolute;
+  top: 8rem;
+  left: max(4%, calc(50% - 44rem));
+  width: min(92%, 88rem);
+  height: min(72%, 62rem);
+  background: conic-gradient(
+    from 180deg at 42% -8%,
+    rgb(var(--cool) / 0) 152deg,
+    rgb(var(--cool) / 0.06) 166deg,
+    rgb(var(--cool) / 0.09) 180deg,
+    rgb(var(--sec-rgb) / 0.06) 196deg,
+    rgb(var(--sec-rgb) / 0) 212deg
+  );
+  filter: blur(36px);
+  -webkit-mask: linear-gradient(180deg, #000 30%, transparent 100%);
+  mask: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+
+@media (max-width: 767px) {
+  .beam {
+    left: 0;
+    width: 100%;
+    height: min(45%, 30rem);
+  }
 }
 
 /* the colour of each section's light (the same moods as the page's base tone) */

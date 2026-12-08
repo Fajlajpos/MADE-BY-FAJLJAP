@@ -74,7 +74,7 @@ function Shop({ buy }: { buy: string }) {
         </div>
         <div className={styles.products}>
           {[0, 1, 2].map((n) => (
-            <div key={n} className={styles.product} style={{ ['--h' as string]: `${n * 40}deg` }}>
+            <div key={n} className={styles.product} style={{ ['--h' as string]: `${(n - 1) * 12}deg` }}>
               <span className={styles.pic} />
               <span className={styles.line} data-short="" />
               <span className={styles.price} />

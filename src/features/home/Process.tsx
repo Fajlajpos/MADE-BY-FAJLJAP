@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { content } from '@/content/server'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
+import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Process.module.css'
 import { Installer } from './Installer'
@@ -16,6 +17,7 @@ export async function Process() {
   const { process } = home
   return (
     <section id="jak-to-probiha" className={shared.section} aria-labelledby="proces-title">
+      <Studio />
       <header className={styles.head}>
         <p className={`${shared.label} ${styles.label}`} data-reveal="">
           <b>{process.index}</b> {process.label}

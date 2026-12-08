@@ -3,6 +3,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { content } from '@/content/server'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
+import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Work.module.css'
 
@@ -18,6 +19,7 @@ export async function Work() {
   const featured = projects.filter((p) => p.featured)
   return (
     <section id="prace" className={shared.section} aria-labelledby="prace-title">
+      <Studio />
       <header className={styles.head}>
         <p className={shared.label} data-reveal="">
           <b>{work.index}</b> {work.label}

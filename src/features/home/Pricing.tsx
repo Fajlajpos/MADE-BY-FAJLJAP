@@ -5,6 +5,7 @@ import { typo } from '@/lib/typo/czech'
 import { FaqList } from './FaqList'
 import { PriceNote } from './PriceNote'
 import { ChromeTitle } from './ArchTitle'
+import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Pricing.module.css'
 
@@ -42,6 +43,7 @@ export async function Pricing() {
   const { pricing } = home
   return (
     <section id="cenik" className={shared.section} aria-labelledby="cenik-title">
+      <Studio />
       <p className={shared.label} data-reveal="">
         <b>{pricing.index}</b> {pricing.label}
       </p>

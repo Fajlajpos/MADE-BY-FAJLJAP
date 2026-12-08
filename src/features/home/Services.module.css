@@ -58,11 +58,101 @@
   min-width: 0;
 }
 
+/* ── the card: one pane of dark liquid glass ─────────────────────
+   The whole card is a single glass panel (thin, smoky, the page's dot grid blurred through
+   it) with a hairline edge that is brighter where the light hits, and one big rounded corner
+   with the arrow to the form. The chrome window sits inside it with the same margin all round,
+   the words below it. */
+
 .card > article {
+  --view-h: clamp(15rem, 10rem + 12vw, 22rem);
+  --bar-h: 2.5rem;
+  /* the margin round the window: with the card radius 36px and the window 22px, the corners run parallel */
+  --pad: 14px;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
   width: 100%;
+  padding: var(--pad) var(--pad) var(--space-6);
+  border-radius: var(--r-l) var(--r-l) 56px var(--r-l);
+  background:
+    /* the screen's colour, a faint wash on the glass under the window */
+    radial-gradient(70% 40% at 50% 62%, rgb(var(--glow) / 0.07), rgb(var(--glow) / 0) 75%),
+    radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.012));
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 -20px 40px -30px rgb(255 255 255 / 0.06),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* the liquid edge: a hairline bright at the top left, fading, and a touch of colour in the big corner */
+.card > article::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 25%, rgb(255 255 255 / 0.03) 70%, rgb(var(--glow) / 0.35) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.65;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.card:hover > article::after {
+  opacity: 1;
+}
+
+.card:hover > article {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    inset 0 -20px 40px -30px rgb(255 255 255 / 0.08),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
+}
+
+/* the arrow in the big corner */
+.corner {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    translate var(--dur-fast) var(--ease-out);
+}
+
+.corner svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.corner:hover {
+  color: var(--c-black);
+  background: var(--chrome);
+  translate: 2px 0;
+}
+
+.corner:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 /* ── the window: chrome title bar and frame, a black screen inside (the installer's look) ── */
@@ -75,10 +165,11 @@
   background:
     #0c0c10 padding-box,
     var(--chrome) border-box;
+  position: relative;
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.7),
-    0 40px 60px -40px rgb(0 0 0 / 0.95);
-  transition: translate var(--dur-base) var(--ease-out);
+    0 2px 3px rgb(0 0 0 / 0.5),
+    0 18px 30px -16px rgb(0 0 0 / 0.85);
 }
 
 .titlebar {
@@ -86,7 +177,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 2.5rem;
+  min-height: var(--bar-h);
   margin: 0 -6px;
   padding: 0 var(--space-3) 0 var(--space-4);
   border-radius: var(--r-m) var(--r-m) 0 0;
@@ -143,13 +234,9 @@
     var(--holo);
 }
 
-.card:hover .win {
-  translate: 0 -4px;
-}
-
 .view {
   position: relative;
-  height: clamp(15rem, 10rem + 12vw, 22rem);
+  height: var(--view-h);
   overflow: hidden;
   isolation: isolate;
   border-radius: 0 0 calc(var(--r-m) - 6px) calc(var(--r-m) - 6px);
@@ -179,11 +266,13 @@
 }
 
 .card[data-kind='web'] {
-  --glow: 143 240 255;
+  /* the money green of the Web banknote */
+  --glow: 95 175 125;
 }
 
 .card[data-kind='shop'] {
-  --glow: 255 184 230;
+  /* the slate blue of the E-shop banknote */
+  --glow: 105 130 225;
 }
 
 .card[data-kind='redesign'] {
@@ -226,7 +315,8 @@
 .text {
   display: grid;
   gap: var(--space-3);
-  padding-inline: var(--space-2);
+  /* in line with the window inside; room on the right for the corner arrow */
+  padding: 0 var(--space-7) 0 var(--space-2);
 }
 
 .top {
@@ -314,16 +404,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .win,
-  .mock {
+  .mock,
+  .corner {
     transition: none;
   }
 
   .card:hover .mock {
     translate: -50% 0;
-  }
-
-  .card:hover .win {
-    translate: none;
   }
 }

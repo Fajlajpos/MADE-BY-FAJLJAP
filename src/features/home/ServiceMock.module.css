@@ -8,6 +8,15 @@
   user-select: none;
 }
 
+/* each service's sheen, in the colours of its banknote in Ceník (the rest keep the holo) */
+.mock[data-kind='web'] {
+  --sheen: linear-gradient(110deg, #e2f6ea 0%, #8fd3ae 26%, #3e7a5a 50%, #c3ebd4 72%, #5ea882 100%);
+}
+
+.mock[data-kind='shop'] {
+  --sheen: linear-gradient(110deg, #e3e9ff 0%, #9cb0f0 26%, #3b4a86 50%, #c9d4ff 72%, #6c83d4 100%);
+}
+
 /* ── shared pieces ───────────────────────────────────────────── */
 
 /* a line of text: a chrome bar */
@@ -32,7 +41,7 @@
   border-radius: 2cqw;
   background:
     radial-gradient(70% 60% at 30% 25%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 70%),
-    var(--holo);
+    var(--sheen, var(--holo));
 }
 
 /* the one button: a white pill, like the page's */
@@ -164,7 +173,7 @@
   width: 4.4cqw;
   height: 4.4cqw;
   border-radius: 50%;
-  background: var(--holo);
+  background: var(--sheen, var(--holo));
   font-size: 2.2cqw;
   font-style: normal;
   font-weight: 700;
@@ -187,7 +196,7 @@
   border-radius: 2cqw;
   background:
     radial-gradient(60% 50% at 35% 25%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 70%),
-    var(--holo);
+    var(--sheen, var(--holo));
   filter: hue-rotate(var(--h, 0deg));
 }
 
@@ -289,7 +298,7 @@
 .badge[data-new] {
   left: auto;
   right: 2.4cqw;
-  background: var(--holo);
+  background: var(--sheen, var(--holo));
   color: var(--c-black);
 }
 
@@ -365,7 +374,7 @@
   width: 10cqw;
   height: 10cqw;
   border-radius: 50%;
-  background: var(--holo);
+  background: var(--sheen, var(--holo));
 }
 
 .card {
@@ -373,7 +382,7 @@
   border-radius: 6cqw;
   background:
     radial-gradient(70% 60% at 30% 25%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 70%),
-    var(--holo);
+    var(--sheen, var(--holo));
 }
 
 .list {
