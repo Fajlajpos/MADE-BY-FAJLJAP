@@ -4,8 +4,8 @@ import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } fr
 import styles from './Installer.module.css'
 
 /**
- * 03 Jak to probíhá as a Y2K computer desktop where your website is installing. A chrome monitor;
- * inside it a desktop with his photo as the wallpaper: an icon for each step on the left, and on
+ * 03 Jak to probíhá as a Y2K computer desktop where your website is installing, in a black
+ * plastic monitor: the desktop with his photo as the wallpaper: an icon for each step on the left, and on
  * the right one compact window with the step that is running: its number, name and time, what
  * happens, a live status line and a progress bar that fills. Click an icon or a taskbar button
  * to open that step. At the bottom a taskbar with Start, a button per step and a clock. Finish on the
@@ -258,9 +258,12 @@ export function Installer({ steps, copy, finishHref }: Props) {
           </span>
         </div>
       </div>
-      {/* the monitor's chin with its power light */}
+      {/* the monitor's chin: a few buttons and the power light */}
       <span className={styles.chin} aria-hidden="true">
         <i />
+        <i />
+        <i />
+        <b />
       </span>
     </div>
   )

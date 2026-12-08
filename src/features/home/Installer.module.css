@@ -8,39 +8,73 @@
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
-  padding: clamp(12px, 1.6vw, 20px);
+  padding: clamp(16px, 2vw, 28px);
   padding-bottom: 0;
   --metal: linear-gradient(180deg, #ffffff 0%, #dcdee3 42%, #7d8089 50%, #c4c6cc 70%, #f2f3f5 100%);
   --o: 2.75rem;
-  /* the case: thick clear glass, the page blurred behind it */
-  border-radius: 34px;
+  /* the bezel: a thick slab of smoked liquid glass. The page behind is blurred and a little
+     brighter through it; light pools along the top edge and rolls round the corners. */
+  border-radius: 36px;
+  /* dark liquid glass, the same as the cards in 02: smoky, nearly clear, the page's dot grid
+     blurred through it, a faint light in the top-left corner */
   background:
-    radial-gradient(60% 40% at 10% 0%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.06));
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
-  backdrop-filter: blur(20px) saturate(1.4);
+    radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.012));
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.55),
-    inset 0 -1px 0 rgb(255 255 255 / 0.15),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    inset 0 0 30px rgb(255 255 255 / 0.06),
-    0 50px 80px -40px rgb(0 0 0 / 0.95);
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.07),
+    inset 0 -20px 40px -30px rgb(255 255 255 / 0.06),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
   transform-origin: 50% 30%;
 }
 
-/* the liquid rim of the case: bright where the light hits, bending round the corners */
+/* the liquid edge: a hairline bright at the top left, fading round the sides */
 .monitor::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 2;
   padding: 1px;
   border-radius: inherit;
-  background: conic-gradient(from 200deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.9) 10%, rgb(255 255 255 / 0.12) 26%, rgb(255 255 255 / 0.05) 50%, rgb(255 255 255 / 0.55) 64%, rgb(255 255 255 / 0.08) 80%, rgb(255 255 255 / 0.1));
+  background: linear-gradient(140deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 25%, rgb(255 255 255 / 0.03) 70%, rgb(255 255 255 / 0.2) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.8;
   pointer-events: none;
+}
+
+/* the chin: a row of small buttons and the power light */
+.chin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  height: clamp(30px, 3.4vw, 46px);
+  padding-inline: var(--space-4);
+}
+
+.chin i {
+  width: 18px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.06));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+.chin b {
+  width: 7px;
+  height: 7px;
+  margin-left: var(--space-2);
+  border-radius: 50%;
+  background: #7dffb0;
+  box-shadow:
+    0 0 6px rgb(125 255 176 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
 }
 
 /* it switches on: a quick zoom from a little smaller */
@@ -55,25 +89,6 @@
   scale: 0.95;
 }
 
-/* the chin under the screen, with a small green power light */
-.chin {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  height: clamp(22px, 2.6vw, 34px);
-  padding-right: var(--space-5);
-}
-
-.chin i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #7dffb0;
-  box-shadow:
-    0 0 6px rgb(125 255 176 / 0.9),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
-}
-
 /* the screen: sunk into the case, dark glass at the edges */
 .screen {
   position: relative;
@@ -81,12 +96,13 @@
   flex-direction: column;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 20px;
+  border-radius: 18px;
   background: #07080c;
   box-shadow:
     inset 0 0 0 1px rgb(0 0 0 / 0.9),
-    0 0 0 1px rgb(0 0 0 / 0.6),
-    0 0 0 2px rgb(255 255 255 / 0.12);
+    0 0 0 2px rgb(0 0 0 / 0.55),
+    0 0 0 3px rgb(255 255 255 / 0.14),
+    0 10px 30px -10px rgb(0 0 0 / 0.7);
 }
 
 /* one soft glare across the glass, over everything */
@@ -185,38 +201,56 @@
 }
 
 .icon:hover .iconTile {
-  filter: brightness(1.15);
+  translate: 0 -2px;
 }
 
-/* the icon: a chrome glyph standing on the desktop, as icons did, with a soft shadow */
+/* the icon: a rounded tile of clear glass, the photo blurred through it */
 .iconTile {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  color: #e9eaee;
-  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.9));
-  transition: filter var(--dur-fast) var(--ease-out);
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(80% 50% at 30% 0%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 8px 18px -8px rgb(0 0 0 / 0.8);
+  color: #fff;
+  transition:
+    translate var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
 }
 
 .iconTile svg {
-  width: 2.25rem;
-  height: 2.25rem;
-  fill: rgb(255 255 255 / 0.06);
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
   stroke: currentColor;
-  stroke-width: 1.4;
+  stroke-width: 1.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
 }
 
-/* the selected icon: dimmed a touch, its label inverted, like a selection on an old desktop */
+/* the open step: the glass lit from inside, its rim brighter */
 .icon[aria-current] .iconTile {
-  color: #fff;
-  filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.35)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.9));
-}
-
-.icon[data-done] .iconTile svg {
-  fill: rgb(255 255 255 / 0.14);
+  background:
+    radial-gradient(80% 50% at 30% 0%, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 -1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    0 0 18px rgb(255 255 255 / 0.16),
+    0 8px 18px -8px rgb(0 0 0 / 0.8);
 }
 
 .iconLabel {
@@ -230,11 +264,10 @@
 }
 
 .icon[aria-current] .iconLabel {
-  background: #e9eaee;
-  color: var(--c-black);
-  text-shadow: none;
-  outline: 1px dotted rgb(255 255 255 / 0.7);
-  outline-offset: 1px;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  border-radius: 99px;
+  padding-inline: 0.55rem;
 }
 
 /* ── the windows ─────────────────────────────────────────────── */
