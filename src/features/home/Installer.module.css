@@ -1,96 +1,354 @@
-/* 03 Jak to probíhá — the steps as an old-school setup wizard in liquid chrome (Installer.tsx). */
+/* 03 Jak to probíhá — a Y2K computer desktop where the website installs (Installer.tsx). */
 
-/* ── the window ──────────────────────────────────────────────── */
+/* ── the monitor ─────────────────────────────────────────────── */
 
-.win {
+.monitor {
   position: relative;
-  width: 100%;
-  max-width: 70rem;
-  margin-inline: auto;
-  /* one metal for everything inside: polished silver with a hard dark horizon */
-  --metal: linear-gradient(180deg, #ffffff 0%, #dcdee3 42%, #7d8089 50%, #c4c6cc 70%, #f2f3f5 100%);
-  /* the title bar's chrome runs on round the sides and the bottom, so the whole window is one metal case */
-  border: 7px solid transparent;
-  border-top-width: 0;
-  border-radius: var(--r-m);
-  background:
-    var(--surface) padding-box,
-    var(--chrome) border-box;
-  box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.75),
-    0 30px 60px -20px rgb(0 0 0 / 0.9);
-  /* no halo: a dark inner line inside the chrome and a deep drop under it */
-  box-shadow:
-    inset 0 0 0 1px rgb(0 0 0 / 0.7),
-    inset 0 2px 0 rgb(255 255 255 / 0.06),
-    0 40px 70px -40px rgb(0 0 0 / 0.95);
   isolation: isolate;
-  transform-origin: 50% 20%;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(12px, 1.6vw, 20px);
+  padding-bottom: 0;
+  --metal: linear-gradient(180deg, #ffffff 0%, #dcdee3 42%, #7d8089 50%, #c4c6cc 70%, #f2f3f5 100%);
+  --o: 2.75rem;
+  /* the case: thick clear glass, the page blurred behind it */
+  border-radius: 34px;
+  background:
+    radial-gradient(60% 40% at 10% 0%, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03) 60%, rgb(255 255 255 / 0.06));
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.15),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 0 30px rgb(255 255 255 / 0.06),
+    0 50px 80px -40px rgb(0 0 0 / 0.95);
+  transform-origin: 50% 30%;
 }
 
-/* it opens like an old app: a quick zoom from a little smaller */
-.win[data-reveal] {
+/* the liquid rim of the case: bright where the light hits, bending round the corners */
+.monitor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from 200deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.9) 10%, rgb(255 255 255 / 0.12) 26%, rgb(255 255 255 / 0.05) 50%, rgb(255 255 255 / 0.55) 64%, rgb(255 255 255 / 0.08) 80%, rgb(255 255 255 / 0.1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* it switches on: a quick zoom from a little smaller */
+.monitor[data-reveal] {
   transition:
     opacity var(--dur-slow) var(--ease-out),
     translate var(--dur-slow) var(--ease-out),
     scale var(--dur-slow) var(--ease-out);
 }
 
-:global(.js) .win[data-reveal]:not([data-in]) {
-  scale: 0.94;
+:global(.js) .monitor[data-reveal]:not([data-in]) {
+  scale: 0.95;
 }
 
-/* your own chrome frame render (Installer.tsx › FRAME_ART) */
-.frameArt {
+/* the chin under the screen, with a small green power light */
+.chin {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: clamp(22px, 2.6vw, 34px);
+  padding-right: var(--space-5);
+}
+
+.chin i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dffb0;
+  box-shadow:
+    0 0 6px rgb(125 255 176 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+/* the screen: sunk into the case, dark glass at the edges */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: #07080c;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 0 0 2px rgb(255 255 255 / 0.12);
+}
+
+/* one soft glare across the glass, over everything */
+.screen::after {
+  content: '';
   position: absolute;
-  inset: -5%;
-  z-index: 2;
-  width: 110%;
-  height: 110%;
-  object-fit: fill;
+  inset: 0;
+  z-index: 10;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0.02) 30%, rgb(255 255 255 / 0) 31%);
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 0.6);
   pointer-events: none;
 }
 
-/* ── title bar ───────────────────────────────────────────────── */
+/* the wallpaper: his photo, a close-up of his eye with the screen reflected in it, shown as it is */
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #0b0b0d;
+}
 
-.titlebar {
+.wallpaper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* the eye sits a little above the middle of the photo */
+  object-position: 46% 42%;
+}
+
+/* a vignette: only the edges fall off into dark, the middle stays as the photo is */
+.wallpaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 50% 45%, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.75) 100%);
+}
+
+/* ── the desktop: icons left, windows in the middle ──────────── */
+
+.desk {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+@media (min-width: 900px) {
+  .desk {
+    grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 30rem);
+    align-items: center;
+    min-height: 34rem;
+    padding: var(--space-6) var(--space-6) var(--space-6) var(--space-5);
+  }
+
+  .icons {
+    align-self: start;
+  }
+
+  .stack {
+    grid-column: 3;
+  }
+}
+
+/* ── desktop icons ───────────────────────────────────────────── */
+
+.icons {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .icons {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.icon:hover .iconTile {
+  filter: brightness(1.15);
+}
+
+/* the icon: a chrome glyph standing on the desktop, as icons did, with a soft shadow */
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: #e9eaee;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.9));
+  transition: filter var(--dur-fast) var(--ease-out);
+}
+
+.iconTile svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: rgb(255 255 255 / 0.06);
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the selected icon: dimmed a touch, its label inverted, like a selection on an old desktop */
+.icon[aria-current] .iconTile {
+  color: #fff;
+  filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.35)) drop-shadow(0 2px 3px rgb(0 0 0 / 0.9));
+}
+
+.icon[data-done] .iconTile svg {
+  fill: rgb(255 255 255 / 0.14);
+}
+
+.iconLabel {
+  max-width: 100%;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: var(--fs-label);
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+}
+
+.icon[aria-current] .iconLabel {
+  background: #e9eaee;
+  color: var(--c-black);
+  text-shadow: none;
+  outline: 1px dotted rgb(255 255 255 / 0.7);
+  outline-offset: 1px;
+}
+
+/* ── the windows ─────────────────────────────────────────────── */
+
+.stack {
   position: relative;
+  min-width: 0;
+}
+
+.icon:focus-visible,
+.task:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.barIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 6px;
+}
+
+.barIcon svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the running step's window: compact, on the right, so the photo shows beside it */
+.win {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  /* thick clear glass: the photo behind blurred, brightened and a little richer */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0.04) 40%, rgb(255 255 255 / 0.02) 100%),
+    rgb(14 14 18 / 0.38);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(0.85);
+  backdrop-filter: blur(24px) saturate(1.7) brightness(0.85);
+  box-shadow:
+    /* light caught in the top edge, a softer lip at the bottom */
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(255 255 255 / 0.12),
+    /* the glass's own thickness, a glow just inside the rim */
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 0 24px rgb(255 255 255 / 0.06),
+    0 30px 60px -20px rgb(0 0 0 / 0.85);
+}
+
+/* the liquid rim: a hairline that is bright where the light hits and bends round the corners */
+.win::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 200deg,
+    rgb(255 255 255 / 0.08),
+    rgb(255 255 255 / 0.85) 10%,
+    rgb(255 255 255 / 0.12) 26%,
+    rgb(255 255 255 / 0.05) 50%,
+    rgb(255 255 255 / 0.5) 64%,
+    rgb(255 255 255 / 0.06) 80%,
+    rgb(255 255 255 / 0.08)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* a soft specular bloom in the top-left corner, like light inside thick glass */
+.win::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(70% 45% at 8% 0%, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0) 70%),
+    radial-gradient(50% 35% at 100% 100%, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 70%);
+  pointer-events: none;
+}
+
+/* the titlebar: a lighter band of the same glass, its text white */
+.titlebar {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 3rem;
-  padding: 0 var(--space-3) 0 var(--space-5);
-  margin: 0 -7px;
-  border-radius: var(--r-m) var(--r-m) 0 0;
-  /* the titles' chrome: the same metal, the same lilac ground */
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.55) 100%),
-    var(--chrome);
+  min-height: var(--o);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.05));
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.35);
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    0 1px 0 rgb(0 0 0 / 0.25);
+  color: var(--fg);
 }
 
-/* a hairline of holographic sheen under the title bar */
-.titlebar::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: rgb(0 0 0 / 0.8);
-}
-
-.titleIcon {
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: var(--metal);
+.titlebar .barIcon {
+  background: rgb(255 255 255 / 0.12);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 0 10px rgb(255 255 255 / 0.5);
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12);
 }
 
 .titleText {
@@ -100,494 +358,452 @@
   overflow: hidden;
   font-size: var(--fs-small);
   font-weight: 600;
-  color: var(--c-black);
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-/* minimise / maximise / close: only the look of an old window, they do nothing */
+/* minimise / maximise / close as clear glass drops; close in bright silver */
 .winButtons {
   display: flex;
   gap: 6px;
 }
 
-.winButtons > span {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 22px;
-  border-radius: 7px;
+.winButtons i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%),
-    #1a1a20;
+    radial-gradient(70% 45% at 50% 22%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 70%),
+    rgb(255 255 255 / 0.12);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    0 1px 0 rgb(255 255 255 / 0.8);
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    inset 0 -2px 3px rgb(0 0 0 / 0.25);
 }
 
-/* close: the one coloured button, holographic */
-.winButtons > span:last-child {
+.winButtons i:last-child {
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 55%),
-    var(--metal);
+    radial-gradient(70% 45% at 50% 22%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%),
+    radial-gradient(circle at 50% 80%, #f4f5f7, #9a9ca4 60%, #5a5c64);
 }
 
-.winButtons > span:last-child svg {
-  stroke: var(--c-black);
-}
+/* ── the running step ────────────────────────────────────────── */
 
-.winButtons svg {
-  width: 10px;
-  height: 10px;
-  fill: none;
-  stroke: var(--fg-muted);
-  stroke-width: 1.4;
-}
-
-/* ── body: picture panel + the step ──────────────────────────── */
-
-.body {
+.content {
   display: grid;
-}
-
-.side {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  min-height: 7.5rem;
-  margin: var(--space-4) var(--space-4) 0;
-  padding: var(--space-4);
-  border-radius: var(--r-s);
-  overflow: hidden;
-  /* a black screen set into the window, a hairline of light on its rim */
-  background:
-    radial-gradient(90% 70% at 50% 110%, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 70%),
-    #050507;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.1),
-    inset 0 6px 18px rgb(0 0 0 / 0.9),
-    0 1px 0 rgb(255 255 255 / 0.08);
-}
-
-
-/* one diagonal glare across the metal */
-.side::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  background: linear-gradient(115deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0.06) 38%, rgb(255 255 255 / 0) 46%);
-  pointer-events: none;
-}
-
-.sideArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: fade-in var(--dur-base) var(--ease-out);
-}
-
-.sideNum {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-5);
-  z-index: 2;
-  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.6rem);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.55) 100%),
-    var(--chrome);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3);
   animation: rise-in var(--dur-base) var(--ease-out);
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: var(--space-5) var(--space-5) var(--space-4);
-}
-
-.stepOf {
-  margin: 0 0 var(--space-3);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--fg);
-}
-
-.panel {
-  animation: rise-in var(--dur-base) var(--ease-out);
-}
-
-.headRow {
+.head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-4);
 }
 
+/* the step's number: chrome, set big */
+.num {
+  flex: none;
+  font-size: clamp(2.4rem, 1.8rem + 1.6vw, 3.4rem);
+  font-weight: 500;
+  font-stretch: 88%;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.45) 100%),
+    var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headText {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.stepOf {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
 .title {
   margin: 0;
-  font-size: var(--fs-h3);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: var(--tracking-h);
 }
 
+/* how long it takes: a glossy dark pill */
 .time {
   flex: none;
   margin: 0;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02)),
-    rgb(20 20 26 / 0.9);
+  padding: 0.35rem 0.85rem;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.22),
-    0 4px 14px -6px rgb(255 255 255 / 0.4);
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 4px 10px -4px rgb(0 0 0 / 0.5);
   font-size: var(--fs-label);
-  font-weight: 500;
-  color: var(--fg-muted);
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .text {
-  max-width: 34rem;
-  margin: var(--space-4) 0 0;
-  font-size: var(--fs-body);
+  margin: 0;
+  max-width: 46rem;
+  font-size: var(--fs-small);
   line-height: var(--lh-body);
   color: var(--fg-muted);
 }
 
-/* the setup-wizard checkbox: a real one, checked by default */
+/* a checkbox from an old setup */
 .check {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
   min-height: 44px;
-  margin-top: var(--space-3);
   font-size: var(--fs-small);
-  color: var(--fg);
   cursor: pointer;
 }
 
 .check input {
   position: absolute;
-  width: 1px;
-  height: 1px;
   opacity: 0;
+  pointer-events: none;
 }
 
 .box {
   display: grid;
   flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 6px;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02)),
-    var(--bg-high);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    inset 0 0 0 1px var(--line-strong);
-  transition:
-    background var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
 
 .box svg {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   fill: none;
-  stroke: var(--c-black);
+  stroke: #e9eaee;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
-  scale: 0.6;
-  transition:
-    opacity var(--dur-fast) var(--ease-out),
-    scale var(--dur-fast) var(--ease-out);
-}
-
-.check input:checked + .box {
-  background: var(--metal);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.7),
-    0 0 12px rgb(255 255 255 / 0.45);
+  transition: opacity var(--dur-fast) var(--ease-out);
 }
 
 .check input:checked + .box svg {
   opacity: 1;
-  scale: 1;
-}
-
-.check:hover .box {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 0 0 1px var(--fg);
 }
 
 .check input:focus-visible + .box {
   outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-/* "Kopíruju soubory…" */
+/* what it's doing right now, and the bar filling as it goes */
+.progress {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
 .status {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin: auto 0 0;
-  padding-top: var(--space-5);
+  gap: 0.6rem;
+  margin: 0;
   font-size: var(--fs-small);
   color: var(--fg-subtle);
 }
 
 .status > span:last-child {
-  animation: fade-in var(--dur-base) var(--ease-out);
+  animation: rise-in var(--dur-base) var(--ease-out);
 }
 
+/* the old hourglass, as a spinning chrome ring */
 .spinner {
   flex: none;
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, #fff, #8d9098, rgb(255 255 255 / 0));
-  mask: radial-gradient(circle, transparent 4px, #000 4.5px);
-  animation: spin 900ms linear infinite;
+  border: 2px solid rgb(255 255 255 / 0.15);
+  border-top-color: #e9eaee;
+  animation: spin 0.9s linear infinite;
 }
 
-/* ── the progress bar, segments as long as the steps take ─────── */
-
-.barWrap {
-  padding: 0 var(--space-4);
-}
-
-.bar {
-  display: flex;
-  gap: 4px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 10px;
-  background: rgb(0 0 0 / 0.55);
-  box-shadow:
-    inset 0 2px 4px rgb(0 0 0 / 0.6),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06),
-    0 1px 0 rgb(255 255 255 / 0.08);
-}
-
-.seg {
+.track {
   position: relative;
-  flex-basis: 0;
-  min-width: 0;
-  border-radius: 5px;
-  background: rgb(255 255 255 / 0.05);
-  overflow: hidden;
+  height: 12px;
+  padding: 2px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 0.35);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.7),
+    0 1px 0 rgb(255 255 255 / 0.12);
 }
 
-/* the fill: holographic blocks, like an old installer bar */
-.seg::before {
+/* the fill: liquid silver, a bright line along its top, a shine sliding through it */
+.track i {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.2) 45%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(90deg, #8d9098, #f4f5f7 60%, #ffffff);
+  box-shadow: 0 0 10px rgb(255 255 255 / 0.35);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}
+
+.track i::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 55%),
-    var(--metal);
-  mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 13px);
-  /* cut, not scaled, so the blocks keep their size while it fills */
-  clip-path: inset(0 calc((1 - var(--fill, 0)) * 100%) 0 0);
-  transition: clip-path 600ms var(--ease-out);
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 0%, rgb(255 255 255 / 0.9) 50%, rgb(255 255 255 / 0) 100%);
+  width: 40%;
+  animation: shine 1.8s var(--ease-in-out) infinite;
 }
 
-
-.marks {
-  display: flex;
-  gap: 4px;
-  margin: 0;
-  padding: 0 4px;
-  list-style: none;
+@keyframes shine {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 320% 0;
+  }
 }
 
-.marks > li {
-  flex-basis: 0;
-  min-width: 0;
-}
-
-.mark {
-  display: grid;
-  justify-items: start;
-  gap: 0.1rem;
-  width: 100%;
-  min-height: 44px;
-  padding: var(--space-2) 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-size: var(--fs-label);
-  line-height: 1.25;
-  text-align: left;
-  color: var(--fg-subtle);
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-
-.mark b {
-  font-weight: 500;
-  color: var(--fg-muted);
-}
-
-.mark:hover,
-.mark[aria-current] {
-  color: var(--fg);
-}
-
-.mark[aria-current] b {
-  color: var(--fg);
-}
-
-/* ── footer: Back / Next / Finish ────────────────────────────── */
+/* ── window buttons ──────────────────────────────────────────── */
 
 .footer {
   display: flex;
-  align-items: center;
   justify-content: flex-end;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-  padding: var(--space-4);
-  border-top: 1px solid var(--line);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
   min-height: 44px;
   padding: 0 1.25rem;
   border: 0;
-  border-radius: var(--r-control);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02)),
-    rgb(20 20 26 / 0.9);
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.05));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
+  color: var(--fg);
   font: inherit;
   font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--fg);
+  font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
-    box-shadow var(--dur-fast) var(--ease-out),
-    translate var(--dur-fast) var(--ease-out),
+    filter var(--dur-fast) var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
 }
 
+.btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 .btn svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.btn:hover:not(:disabled) {
-  translate: 0 -1px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.4),
-    0 6px 18px -8px rgb(255 255 255 / 0.6);
-}
-
-.btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-/* Next / Finish: the holographic button */
 .primary {
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0) 52%),
     var(--metal);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.8),
-    inset 0 -1px 0 rgb(0 0 0 / 0.2),
-    0 6px 20px -8px rgb(255 255 255 / 0.7);
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 4px rgb(0 0 0 / 0.6);
   color: var(--c-black);
 }
 
-.primary:hover:not(:disabled) {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.9),
-    inset 0 -1px 0 rgb(0 0 0 / 0.2),
-    0 10px 28px -8px rgb(255 255 255 / 0.9);
-}
-
 .hint {
-  font-weight: 400;
-  color: rgb(8 8 10 / 0.75);
-}
-
-/* the big readout: how far the whole job is, in chrome */
-.pct {
-  margin: 0 auto 0 var(--space-2);
-  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: var(--tracking-display);
-  font-variant-numeric: tabular-nums;
-  background: var(--chrome);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  opacity: 0.7;
 }
 
-.pct > span {
-  display: inline-block;
-  animation: rise-in var(--dur-base) var(--ease-out);
-}
+/* ── taskbar ─────────────────────────────────────────────────── */
 
-/* the strip along the bottom edge, like every old program had */
-.statusbar {
+.taskbar {
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin: 0;
-  padding: var(--space-2) var(--space-4);
-  border-top: 1px solid rgb(0 0 0 / 0.7);
-  border-radius: 0 0 calc(var(--r-m) - 7px) calc(var(--r-m) - 7px);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.25rem;
+  padding: 0.4rem 0.5rem;
+  /* frosted dark glass with a bright top edge */
+  background: linear-gradient(180deg, rgb(38 39 44 / 0.94), rgb(14 14 17 / 0.97));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 -1px 0 rgb(0 0 0 / 0.6);
+}
+
+/* Start: a chrome pill with a silver disc */
+.start {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.4rem;
+  padding: 0 1rem 0 0.6rem;
+  border-radius: 99px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.65) 0%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0) 52%),
+    var(--metal);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(0 0 0 / 0.35);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--c-black);
+}
+
+.startLogo {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  /* a pressed disc: silver rings round a dark hole */
+  background:
+    radial-gradient(circle, #111 0 18%, rgb(0 0 0 / 0) 20%),
+    conic-gradient(from 30deg, #f4f5f7, #7d8089, #e6e7ea, #5a5c64, #f4f5f7);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.35);
+}
+
+.tasks {
+  display: flex;
+  flex: 1;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tasks::-webkit-scrollbar {
+  display: none;
+}
+
+/* a taskbar button: raised; the running one pressed in */
+.task {
+  display: inline-flex;
+  flex: 0 1 12rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.15),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--fs-label);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.task:hover {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  color: var(--fg);
+}
+
+.task[aria-current] {
+  background: rgb(0 0 0 / 0.45);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.7),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  color: var(--fg);
+}
+
+.taskIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+}
+
+.taskIcon svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.task[data-done] .taskIcon {
+  color: #fff;
+}
+
+.taskText {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the tray: an online light and the clock */
+.tray {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.4rem;
+  padding: 0 0.9rem;
+  border-radius: 8px;
   background: rgb(0 0 0 / 0.3);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
   font-size: var(--fs-label);
   font-variant-numeric: tabular-nums;
-  color: var(--fg-subtle);
+  color: var(--fg-muted);
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7dffb0;
+  box-shadow: 0 0 8px rgb(125 255 176 / 0.8);
 }
 
 /* ── motion ──────────────────────────────────────────────────── */
@@ -599,53 +815,46 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
 @keyframes spin {
   to {
     rotate: 1turn;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation: none;
+/* ── smaller screens ─────────────────────────────────────────── */
+
+/* no cascade on a phone: just the running window; the taskbar switches steps */
+@media (max-width: 699px) {
+  .start {
+    display: none;
   }
 
-  .panel,
-  .sideNum,
-  .sideArt,
+  .task {
+    flex: none;
+  }
+
+  .footer .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
   .status > span:last-child {
     animation: none;
   }
 
-  :global(.js) .win[data-reveal]:not([data-in]) {
-    scale: none;
-  }
-}
-
-/* ── tablet and up: the picture panel on the left ────────────── */
-@media (min-width: 768px) {
-  .body {
-    grid-template-columns: minmax(11rem, 30%) minmax(0, 1fr);
-    min-height: 20rem;
+  .spinner {
+    animation-duration: 3s;
   }
 
-  .side {
-    margin: var(--space-6) 0 var(--space-6) var(--space-6);
-    align-items: flex-end;
-    justify-content: flex-start;
+  .track i {
+    transition: none;
   }
 
-  .main {
-    padding: var(--space-6) var(--space-6) var(--space-4);
-  }
-
-  .barWrap {
-    padding: 0 var(--space-4);
+  .track i::after {
+    animation: none;
+    display: none;
   }
 }

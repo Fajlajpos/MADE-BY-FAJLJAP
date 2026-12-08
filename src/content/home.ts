@@ -148,15 +148,16 @@ export const home = {
         check: 'Po dokončení spustit web',
       },
     ],
-    /** The steps as an old-school setup wizard (Process.tsx › Installer). `{n}` / `{total}` are filled in. */
+    /** The steps as a Y2K desktop where your website installs, step by step (Process.tsx › Installer). `{n}` / `{total}` are filled in. */
     installer: {
-      window: 'Instalace webu – FAJLAJP',
+      window: 'Instalace',
       stepOf: 'Krok {n} ze {total}',
       bar: 'Průběh instalace',
       back: 'Zpět',
       next: 'Další',
       finish: 'Dokončit',
       finishHint: 'a napsat mi',
+      start: 'Start',
     },
   },
 

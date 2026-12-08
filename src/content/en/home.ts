@@ -124,13 +124,14 @@ export const home: typeof cs = {
       },
     ],
     installer: {
-      window: 'Website Setup – FAJLAJP',
+      window: 'Installing',
       stepOf: 'Step {n} of {total}',
       bar: 'Setup progress',
       back: 'Back',
       next: 'Next',
       finish: 'Finish',
       finishHint: 'and write to me',
+      start: 'Start',
     },
   },
 
