@@ -5,6 +5,7 @@ import { content } from '@/content/server'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
 import { Studio } from './Studio'
+import { SocialTilt } from './SocialTilt'
 import shared from './home.module.css'
 import styles from './Social.module.css'
 
@@ -123,7 +124,8 @@ export async function Social() {
         </p>
       </header>
 
-      <div className={styles.stage}>
+      <div className={styles.stage} data-tilt="">
+        <SocialTilt />
         {card(POSTS[0]!, 0, 'l', 2)}
         {card(POSTS[1]!, 1, 'l', 1)}
 

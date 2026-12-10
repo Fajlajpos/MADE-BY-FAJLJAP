@@ -107,13 +107,13 @@
 
   /* turned towards the phone, tucked a little behind it */
   .post[data-side='l'] {
-    transform: translateZ(var(--push)) rotateY(var(--turn));
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--push)) rotateY(var(--turn));
     transform-origin: 100% 50%;
     margin-right: var(--tuck);
   }
 
   .post[data-side='r'] {
-    transform: translateZ(var(--push)) rotateY(calc(-1 * var(--turn)));
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--push)) rotateY(calc(-1 * var(--turn)));
     transform-origin: 0% 50%;
     margin-left: var(--tuck);
   }
@@ -220,6 +220,8 @@
   flex: none;
   width: clamp(16rem, 20vw, 20rem);
   aspect-ratio: 388 / 800;
+  /* leans towards the cursor with the posts (SocialTilt) */
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   color: var(--fg);
   text-decoration: none;
   /* a real shadow under it, and its faint mirror image on the floor (Chrome, Safari) */
