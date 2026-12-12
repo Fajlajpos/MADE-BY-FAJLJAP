@@ -465,3 +465,255 @@
 .photo:nth-child(2n)::before {
   background-position: 70% 50%;
 }
+
+/* ── the intro (Kdo jsem) as my record ─────────────────────────────
+   The sleeve: my photo as the album cover, my name and the title printed on it, the PARENTAL
+   FAJLAJP label in the bottom right corner as on a real record; the vinyl peeks out of it and
+   slides further out under the pointer. Beside it the liner notes: the head, the story, the
+   facts as the notes on the back of a record, the small print. */
+
+.record {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .record {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(var(--space-8), 7vw, 8rem);
+  }
+}
+
+.sleeveWrap {
+  position: relative;
+  width: min(80%, 36rem);
+  margin: 0;
+  aspect-ratio: 1;
+}
+
+.sleeve {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #111;
+  box-shadow:
+    0 2px 2px rgb(0 0 0 / 0.5),
+    0 40px 70px -24px rgb(0 0 0 / 0.95);
+}
+
+.cover {
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+/* the sleeve as a real object: a glossy sheen, worn edges, a fine paper grain */
+.sleeve::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(125deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.03) 28%, rgb(255 255 255 / 0) 29%, rgb(255 255 255 / 0) 72%, rgb(255 255 255 / 0.05) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 0 0 30px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+
+.coverText {
+  position: absolute;
+  top: 5.5%;
+  left: 6%;
+  z-index: 2;
+  display: grid;
+  gap: 0.25rem;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+}
+
+.coverText b {
+  font-size: clamp(1.8rem, 1rem + 2.6vw, 3rem);
+  font-weight: 600;
+  font-stretch: 88%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.4) 100%),
+    var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.coverText span {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* the label: bottom right, printed flat on the sleeve */
+.advisory {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  z-index: 2;
+  width: 40%;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+/* the vinyl: black lacquer, fine grooves, two soft highlights, a chrome paper label */
+.vinyl {
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 94%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 30deg, rgb(255 255 255 / 0) 0deg, rgb(255 255 255 / 0.1) 30deg, rgb(255 255 255 / 0) 60deg, rgb(255 255 255 / 0) 180deg, rgb(255 255 255 / 0.08) 210deg, rgb(255 255 255 / 0) 240deg),
+    repeating-radial-gradient(circle, #0b0b0d 0 1.5px, #18181b 1.5px 3px),
+    #0b0b0d;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 20px 40px -16px rgb(0 0 0 / 0.9);
+  translate: 26% 0;
+  transition:
+    translate 900ms var(--ease-out),
+    rotate 900ms var(--ease-out);
+}
+
+.vinylLabel {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #0b0b0d 0 4.5%, rgb(0 0 0 / 0) 5%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 55%),
+    var(--chrome);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3);
+  color: var(--c-black);
+  text-align: center;
+}
+
+.vinylLabel b {
+  margin-bottom: 18%;
+  font-size: clamp(0.6rem, 0.4rem + 0.6vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.vinylLabel span {
+  margin-top: 18%;
+  font-size: clamp(0.5rem, 0.35rem + 0.4vw, 0.65rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.sleeveWrap:hover .vinyl {
+  translate: 42% 0;
+  rotate: 70deg;
+}
+
+/* ── the liner notes ── */
+
+.liner {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.notes {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--r-l) var(--r-l) 56px var(--r-l);
+  background:
+    radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
+}
+
+.notesHead {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.notesList {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.note {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.note dt {
+  font-size: var(--fs-small);
+  color: var(--fg-subtle);
+}
+
+.note dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: right;
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.credits {
+  margin: var(--space-2) 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--fg-subtle);
+}
+
+.moreHead {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl {
+    transition: none;
+  }
+
+  .sleeveWrap:hover .vinyl {
+    translate: 26% 0;
+    rotate: none;
+  }
+}

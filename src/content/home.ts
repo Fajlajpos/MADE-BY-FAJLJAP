@@ -302,6 +302,10 @@ export const home = {
         open: 'Pustit skladbu',
         empty: 'místo na fotku',
         instagram: 'Sleduj mě na Instagramu',
+        /** the small print on the intro's record (Kdo jsem) */
+        credits: '℗ 2026 FAJLAJP. Nahráno u stolu, většinou v noci. Všechno napsal, nahrál a opravil FAJLAJP.',
+        notes: 'Na obalu',
+        more: 'Další fotky',
         cta: 'Napiš mi',
       },
     },

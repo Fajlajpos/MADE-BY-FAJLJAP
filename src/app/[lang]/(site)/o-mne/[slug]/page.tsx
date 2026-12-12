@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Arrow } from '@/components/ui/Arrow'
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/o-mne/[slu
 
 /**
  * A track from the playlist beside the iPod, opened: every one is built differently —
- * photos of me, a timeline, what I'm on (as progress bars), my day, and what I do outside
+ * the intro (Kdo jsem) as my record: the sleeve with my photo and the PARENTAL FAJLAJP label,
+ * the vinyl peeking out, the liner notes beside it, more photos under it; a timeline, what I'm on (as progress bars), my day, and what I do outside
  * websites. At the bottom the previous / next track, like on the player.
  */
 export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[slug]'>) {
@@ -44,6 +46,8 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
   const photos: Photo[] = track.photos
   const items: Item[] = track.items
   const num = String(i + 1).padStart(2, '0')
+  const intro = track.kind === 'photos'
+  const cover = photos.find((ph) => ph.src)
 
   return (
     <article className={`${shared.section} ${styles.page}`} data-kind={track.kind} aria-labelledby="skladba-title">
@@ -52,7 +56,66 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
         {t.backList}
       </Link>
 
+      {/* the intro: my record. The sleeve on the left, the liner notes on the right */}
+      {intro && cover && (
+        <div className={styles.record}>
+          <figure className={styles.sleeveWrap}>
+            <span className={styles.vinyl} aria-hidden="true">
+              <span className={styles.vinylLabel}>
+                <b>FAJLAJP</b>
+                <span>{track.len}</span>
+              </span>
+            </span>
+            <span className={styles.sleeve}>
+              <Image className={styles.cover} src={cover.src} alt={cover.alt} fill priority sizes="(min-width: 1024px) 36rem, 86vw" />
+              <span className={styles.coverText} aria-hidden="true">
+                <b>FAJLAJP</b>
+                <span>{typo(track.title)}</span>
+              </span>
+              {/* the label, bottom right, printed on the sleeve as on a real record */}
+              <Image className={styles.advisory} src="/brand/parental-fajlajp.webp" alt="" width={2560} height={1600} sizes="(min-width: 1024px) 14rem, 34vw" />
+            </span>
+          </figure>
+
+          <div className={styles.liner}>
+            <p className={styles.meta}>
+              <span className={styles.eq} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              {t.chapter} {num} / {String(now.tracks.length).padStart(2, '0')} · {track.len}
+            </p>
+            <h1 id="skladba-title" className={`${shared.h2} ${styles.title}`}>
+              {typo(track.title)}
+            </h1>
+            <div className={styles.story}>
+              {track.story.map((p, k) => (
+                <p key={k} className={k === 0 ? styles.first : styles.text}>
+                  {typo(p)}
+                </p>
+              ))}
+            </div>
+
+            {/* the facts as the notes printed on the back of a record */}
+            <div className={styles.notes}>
+              <p className={styles.notesHead}>{t.notes}</p>
+              <dl className={styles.notesList}>
+                {items.map((it, k) => (
+                  <div key={k} className={styles.note}>
+                    <dt>{it.k}</dt>
+                    <dd>{typo(it.v)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={styles.credits}>{typo(t.credits)}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* the "now playing" head: track number, the bars, how long it plays */}
+      {!intro && (
       <header className={styles.head}>
         <p className={styles.meta}>
           <span className={styles.eq} aria-hidden="true">
@@ -73,11 +136,13 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
           ))}
         </div>
       </header>
+      )}
 
       {/* ── what the track is made of: different for each ── */}
+      {intro && photos.length > 1 && <h2 className={styles.moreHead}>{t.more}</h2>}
       {photos.length > 0 && (
         <ul className={styles.photos} role="list">
-          {photos.map((ph, k) => (
+          {(intro ? photos.filter((ph) => ph !== cover) : photos).map((ph, k) => (
             <li key={k} className={styles.photo} style={{ '--tilt': `${[-2, 1.5, -1, 2][k % 4]}deg` } as CSSProperties}>
               <div className={styles.frame}>
                 {ph.src ? (
@@ -93,7 +158,7 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
         </ul>
       )}
 
-      {track.kind === 'timeline' ? (
+      {intro ? null : track.kind === 'timeline' ? (
         <ol className={styles.timeline} role="list">
           {items.map((it, k) => (
             <li key={k} className={styles.step}>
