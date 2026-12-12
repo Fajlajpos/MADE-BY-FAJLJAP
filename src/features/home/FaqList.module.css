@@ -1,4 +1,5 @@
-/* Na co se lidi ptají — a small console: chrome question buttons + a black answer screen (FaqList.tsx). */
+/* Na co se lidi ptají — liquid glass in two parts with air between them: each question its own
+   glass capsule on the left, the answer a big glass card on the right (FaqList.tsx). */
 
 .faq {
   margin-top: var(--space-9);
@@ -13,12 +14,23 @@
   margin-bottom: var(--space-6);
 }
 
+/* ── layout: two separate parts ──────────────────────────────── */
+
 .console {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
+  /* one recipe for the glass: see-through (only a light blur, so the page shows through), like the posts in "Sleduj mě": dark and quiet, a soft
+     light in the top-left corner, a fine bright top edge, a faint ring */
+  --glass-bg:
+    radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.008));
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
 }
 
-/* ── the questions: glossy chrome buttons ─────────────────────── */
+/* ── the questions: glass rows ───────────────────────────────── */
 
 .tabs {
   display: grid;
@@ -26,28 +38,27 @@
   align-content: start;
 }
 
+/* each question: its own capsule of liquid glass */
 .tab {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: var(--space-4);
-  min-height: 56px;
+  min-height: 60px;
   padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
   border: 0;
-  border-radius: var(--r-m);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.01)),
-    rgb(18 18 22 / 0.9);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  backdrop-filter: blur(3px) saturate(1.1);
+  box-shadow: var(--glass-shadow);
   font: inherit;
   text-align: left;
   color: var(--fg-muted);
   cursor: pointer;
   transition:
-    background var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
     color var(--dur-base) var(--ease-out),
     translate var(--dur-fast) var(--ease-out);
@@ -57,9 +68,9 @@
   color: var(--fg);
   translate: 4px 0;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
 }
 
 .tab:focus-visible {
@@ -67,20 +78,25 @@
   outline-offset: 3px;
 }
 
+/* the number: a small sunken glass dot */
 .tabNum {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgb(0 0 0 / 0.5);
+  background: rgb(0 0 0 / 0.3);
   box-shadow:
-    inset 0 1px 3px rgb(0 0 0 / 0.8),
+    inset 0 1px 3px rgb(0 0 0 / 0.6),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
     0 1px 0 rgb(255 255 255 / 0.08);
   font-size: var(--fs-label);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--fg-subtle);
+  transition:
+    background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
 }
 
 .tabText {
@@ -89,45 +105,47 @@
   line-height: 1.3;
 }
 
-/* the open question: the button turns to polished chrome */
+/* the open question: the glass lit from inside, its rim full, pulled a little out */
 .tab[aria-selected='true'] {
+  color: var(--fg);
+  translate: 8px 0;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0) 50%),
-    var(--chrome);
+    radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 60%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
   box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 10px 24px -14px rgb(255 255 255 / 0.5);
-  color: var(--c-black);
-  translate: 0 0;
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 30px 50px -30px rgb(0 0 0 / 0.9);
 }
 
 .tab[aria-selected='true'] .tabNum {
-  background: var(--c-black);
-  color: var(--fg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 50%),
+    var(--chrome);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.3);
+  color: var(--c-black);
 }
 
-/* ── the answer screen ───────────────────────────────────────── */
+/* ── the answer: its own big card of liquid glass ────────────── */
 
 .screen {
   position: relative;
   display: flex;
   flex-direction: column;
   min-height: 22rem;
-  padding: var(--space-5);
-  border-radius: var(--r-l);
+  padding: var(--space-6);
   overflow: hidden;
   isolation: isolate;
-  background:
-    radial-gradient(80% 60% at 100% 100%, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0) 70%),
-    #050507;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.1),
-    inset 0 8px 24px rgb(0 0 0 / 0.9),
-    0 30px 60px -30px rgb(0 0 0 / 0.9);
+  border-radius: var(--r-l) var(--r-l) 56px var(--r-l);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(3px) saturate(1.1);
+  backdrop-filter: blur(3px) saturate(1.1);
+  box-shadow: var(--glass-shadow);
 }
 
-/* the huge chrome number behind the answer */
+/* the huge chrome number behind the answer, as if pressed into the glass */
 .bigNum {
   position: absolute;
   right: -0.04em;
@@ -139,12 +157,12 @@
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(5 5 7 / 0.9) 100%),
+    linear-gradient(180deg, rgb(255 255 255 / 0) 50%, rgb(0 0 0 / 0.9) 100%),
     var(--chrome);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0.22;
+  opacity: 0.16;
   pointer-events: none;
   animation: num-in 600ms var(--ease-out);
 }
@@ -175,7 +193,7 @@
   line-height: 1.05;
   letter-spacing: var(--tracking-h);
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(200 184 255 / 0.45) 100%),
+    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / 0.35) 100%),
     var(--chrome);
   -webkit-background-clip: text;
   background-clip: text;
@@ -215,6 +233,8 @@
   animation: blink 1s steps(1) infinite;
 }
 
+/* ── back / next: glass pills, next in chrome ────────────────── */
+
 .nav {
   display: flex;
   justify-content: space-between;
@@ -231,13 +251,11 @@
   padding: 0 1.1rem;
   border: 0;
   border-radius: var(--r-control);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02)),
-    rgb(20 20 26 / 0.9);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.04));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.3),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
   font: inherit;
   font-size: var(--fs-small);
   font-weight: 500;
@@ -251,9 +269,9 @@
 .navBtn:hover {
   translate: 0 -1px;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -1px 0 rgb(0 0 0 / 0.5),
-    inset 0 0 0 1px rgb(255 255 255 / 0.25);
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 8px 18px -8px rgb(0 0 0 / 0.7);
 }
 
 .navBtn:focus-visible {
@@ -273,7 +291,7 @@
 
 .navNext {
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0) 50%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.6) 0%, rgb(255 255 255 / 0.1) 50%, rgb(255 255 255 / 0) 52%),
     var(--chrome);
   box-shadow:
     inset 0 1px 0 #fff,
@@ -285,7 +303,7 @@
   box-shadow:
     inset 0 1px 0 #fff,
     inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 8px 20px -10px rgb(255 255 255 / 0.6);
+    0 8px 20px -10px rgb(255 255 255 / 0.5);
 }
 
 @keyframes rise-in {
@@ -315,12 +333,14 @@
     animation: none;
   }
 
-  .tab:hover {
+  .navBtn:hover,
+  .tab:hover,
+  .tab[aria-selected='true'] {
     translate: none;
   }
 }
 
-/* phone and tablet: the screen first, the questions under it as its menu */
+/* phone and tablet: the answer first, the questions under it as its menu */
 @media (max-width: 1023px) {
   .screen {
     order: -1;
@@ -330,7 +350,7 @@
 @media (min-width: 1024px) {
   .console {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-5);
+    gap: var(--space-7);
   }
 
   .screen {
