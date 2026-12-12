@@ -32,6 +32,9 @@ const GRID: Pic[] = [
   { src: '/prices/eshop-1.webp', fit: 'contain' },
   { src: '/projects/cukrarnakapucin.webp' },
   { src: '/projects/karbyvisuals.webp' },
+  { src: '/projects/lindashop-karty.webp' },
+  { src: '/photos/profilovka.webp' },
+  { src: '/prices/web-1.webp', fit: 'contain' },
 ]
 /** The highlight circles, one picture each. */
 const HIGHLIGHTS: Pic[] = [
@@ -127,7 +130,6 @@ export async function Social() {
         {/* the phone */}
         <a className={styles.phone} href={IG} target="_blank" rel="noopener noreferrer" aria-label={s.cta} data-reveal="">
           <span className={styles.screen} aria-hidden="true">
-            <span className={styles.notch} />
             <span className={styles.statusbar}>
               <span>21:37</span>
               <span className={styles.signal}>
@@ -171,6 +173,9 @@ export async function Social() {
               ))}
             </span>
           </span>
+          {/* the same real phone frame as in the contact, over the screen */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- a frame overlay */}
+          <img className={styles.frame} src="/brand/phone-frame.webp" alt="" width={388} height={800} />
         </a>
 
         {card(POSTS[2]!, 2, 'r', 1)}

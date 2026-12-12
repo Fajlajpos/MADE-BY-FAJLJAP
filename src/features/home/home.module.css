@@ -55,7 +55,13 @@
   mask: linear-gradient(180deg, #000 30%, transparent 100%);
 }
 
+/* phone: the studio light stays, but neutral white, without the section's colour */
 @media (max-width: 767px) {
+  .studio {
+    --sec-rgb: var(--cool);
+    opacity: 0.7;
+  }
+
   .beam {
     left: 0;
     width: 100%;

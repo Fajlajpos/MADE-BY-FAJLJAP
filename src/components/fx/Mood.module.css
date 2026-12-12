@@ -73,6 +73,14 @@
   opacity: 1;
 }
 
+/* phone: no coloured lights at all, on a narrow screen they spread into big colour blobs;
+   only the grain stays */
+@media (max-width: 767px) {
+  .mood span {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mood span {
     transition: none;
