@@ -884,17 +884,77 @@
 
 /* no cascade on a phone: just the running window; the taskbar switches steps */
 @media (max-width: 699px) {
+  /* a thinner bezel, so the screen gets the width */
+  .monitor {
+    padding: 8px 8px 0;
+    border-radius: 24px;
+  }
+
+  .screen {
+    border-radius: 16px;
+  }
+
+  .chin {
+    height: 26px;
+  }
+
+  /* the eye shows above the window, the window sits at the bottom of the screen */
+  .desk {
+    gap: var(--space-4);
+    padding: clamp(8rem, 42vw, 12rem) var(--space-3) var(--space-3);
+  }
+
+  .wallpaper img {
+    object-position: 46% 30%;
+  }
+
+  .win {
+    border-radius: 18px;
+  }
+
+  .content {
+    padding: var(--space-4) var(--space-4) var(--space-2);
+  }
+
+  .headText {
+    min-width: 0;
+  }
+
   .start {
     display: none;
   }
 
+  /* the taskbar: only the running step keeps its name, the others are icons */
   .task {
     flex: none;
+    justify-content: center;
+    min-width: 2.75rem;
+    padding: 0 0.7rem;
+  }
+
+  .task:not([aria-current]) .taskText {
+    display: none;
+  }
+
+  .tray {
+    padding: 0 0.6rem;
+  }
+
+  .footer {
+    padding: var(--space-3);
   }
 
   .footer .btn {
     flex: 1;
     justify-content: center;
+    padding: 0 0.9rem;
+  }
+}
+
+/* on a narrow phone "Dokončit a napsat mi" would not fit beside Zpět */
+@media (max-width: 419px) {
+  .hint {
+    display: none;
   }
 }
 

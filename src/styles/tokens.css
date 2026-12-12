@@ -104,7 +104,7 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --space-10: 9rem;
-  --section-pad: clamp(6rem, 12vw, 12rem);
+  --section-pad: clamp(4.5rem, 12vw, 12rem);
 
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
   --margin: clamp(1.25rem, 0.6rem + 3vw, 4rem);

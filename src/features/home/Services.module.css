@@ -319,6 +319,18 @@
   padding: 0 var(--space-7) 0 var(--space-2);
 }
 
+/* on a phone: the words use the full width, the arrow gets its own room under them */
+@media (max-width: 599px) {
+  .card > article {
+    --view-h: 13.5rem;
+    padding-bottom: var(--space-8);
+  }
+
+  .text {
+    padding: 0 var(--space-2);
+  }
+}
+
 .top {
   display: flex;
   flex-wrap: wrap;

@@ -344,6 +344,38 @@
 @media (max-width: 1023px) {
   .screen {
     order: -1;
+    min-height: 0;
+  }
+}
+
+/* phone: tighter glass, the questions don't slide sideways (no room for it) */
+@media (max-width: 599px) {
+  .faq {
+    margin-top: var(--space-8);
+  }
+
+  .console {
+    gap: var(--space-4);
+  }
+
+  .screen {
+    padding: var(--space-5);
+    border-radius: 28px 28px 40px 28px;
+  }
+
+  .tab {
+    gap: var(--space-3);
+    padding-right: var(--space-4);
+    border-radius: 18px;
+  }
+
+  .tab:hover,
+  .tab[aria-selected='true'] {
+    translate: none;
+  }
+
+  .nav {
+    padding-top: var(--space-5);
   }
 }
 
