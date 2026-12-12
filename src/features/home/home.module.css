@@ -74,7 +74,8 @@
 }
 
 .section:global(#prace),
-.section:global(#cenik) {
+.section:global(#cenik),
+.section:global(#sleduj-me) {
   --sec-rgb: 140 90 255;
 }
 

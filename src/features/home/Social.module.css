@@ -1,0 +1,425 @@
+/* Sleduj mě — a phone with my profile, posts fanning out of it in perspective (Social.tsx). */
+
+.section {
+  --pv: 1600px;
+}
+
+/* ── head: centred over the phone ────────────────────────────── */
+
+.head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.h2 {
+  max-width: none;
+}
+
+.lead {
+  max-width: 32rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-8) 0 0;
+}
+
+/* ── the stage: posts | phone | posts, in one perspective ────── */
+
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: var(--pv);
+  perspective-origin: 50% 40%;
+}
+
+.img {
+  object-fit: cover;
+}
+
+.img[data-fit='contain'] {
+  object-fit: contain;
+  padding: 8%;
+}
+
+/* ── a post ──────────────────────────────────────────────────── */
+
+.post {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .post {
+    --turn: 22deg;
+    --push: -60px;
+    --tuck: -1.5rem;
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    flex: none;
+    width: clamp(12rem, 15vw, 16rem);
+    padding: 0.7rem 0.7rem 0.9rem;
+    border-radius: 18px;
+    /* dark glass, the same as the cards on the page */
+    background:
+      radial-gradient(90% 50% at 0% 0%, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 60%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      inset 0 0 0 1px rgb(255 255 255 / 0.08),
+      0 30px 50px -30px rgb(0 0 0 / 0.9);
+    color: var(--fg);
+    text-decoration: none;
+    transform-style: preserve-3d;
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      translate 900ms var(--ease-out),
+      scale 900ms var(--ease-out),
+      filter var(--dur-base) var(--ease-out);
+    transition-delay: calc(var(--reveal-i, 0) * 120ms);
+  }
+
+  /* the far ones turn more and sit further back */
+  .post[data-depth='2'] {
+    --turn: 34deg;
+    --push: -180px;
+    --tuck: -2.5rem;
+    filter: brightness(0.8);
+  }
+
+  /* turned towards the phone, tucked a little behind it */
+  .post[data-side='l'] {
+    transform: translateZ(var(--push)) rotateY(var(--turn));
+    transform-origin: 100% 50%;
+    margin-right: var(--tuck);
+  }
+
+  .post[data-side='r'] {
+    transform: translateZ(var(--push)) rotateY(calc(-1 * var(--turn)));
+    transform-origin: 0% 50%;
+    margin-left: var(--tuck);
+  }
+
+  .post[data-depth='1'] {
+    z-index: 1;
+  }
+
+  .post:hover {
+    filter: brightness(1.12);
+  }
+
+  /* before it is in view: still behind the phone, smaller */
+  :global(.js) .post[data-reveal]:not([data-in])[data-side='l'] {
+    translate: 60% 0;
+    scale: 0.85;
+  }
+
+  :global(.js) .post[data-reveal]:not([data-in])[data-side='r'] {
+    translate: -60% 0;
+    scale: 0.85;
+  }
+}
+
+.post:focus-visible,
+.phone:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.postHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.postHead b {
+  font-weight: 600;
+}
+
+.dots {
+  margin-left: auto;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--fg-subtle);
+}
+
+.avatarSm {
+  position: relative;
+  width: 1.6rem;
+  height: 1.6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.5);
+}
+
+.postPic {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0d0d10;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.actions {
+  display: flex;
+  gap: 0.65rem;
+  padding-inline: 0.1rem;
+}
+
+.actions svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.actions .save {
+  margin-left: auto;
+}
+
+.caption {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+.caption b {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* ── the phone ───────────────────────────────────────────────── */
+
+.phone {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: none;
+  width: clamp(16rem, 19vw, 19rem);
+  padding: 9px;
+  border-radius: 46px;
+  /* a dark chrome body: polished edge, black glass front */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0) 12%, rgb(255 255 255 / 0) 88%, rgb(255 255 255 / 0.2)),
+    linear-gradient(90deg, #3a3b42, #9a9ca4 6%, #2a2b30 14%, #1a1b20 50%, #2a2b30 86%, #9a9ca4 94%, #3a3b42);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.25),
+    inset 0 0 0 3px rgb(0 0 0 / 0.6),
+    0 40px 70px -30px rgb(0 0 0 / 0.95);
+  color: var(--fg);
+  text-decoration: none;
+  /* its faint mirror image on the floor (Chrome, Safari) */
+  -webkit-box-reflect: below 14px linear-gradient(transparent 80%, rgb(255 255 255 / 0.1));
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 0.6rem 0.85rem 0.9rem;
+  border-radius: 38px;
+  background:
+    radial-gradient(90% 40% at 50% 0%, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 70%),
+    #08080b;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.9);
+}
+
+/* the glass over the screen: one diagonal glare */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(120deg, rgb(255 255 255 / 0.08) 0%, rgb(255 255 255 / 0.02) 32%, rgb(255 255 255 / 0) 33%);
+  pointer-events: none;
+}
+
+.notch {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 30%;
+  height: 1.3rem;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #000;
+}
+
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.15rem 0.5rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.signal {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.6rem;
+}
+
+.signal i {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--fg);
+}
+
+.signal i:nth-child(1) {
+  height: 40%;
+}
+
+.signal i:nth-child(2) {
+  height: 70%;
+}
+
+.signal i:nth-child(3) {
+  height: 100%;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* the avatar in a chrome ring */
+.avatar {
+  position: relative;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #08080b,
+    0 0 0 4px #c4c6cc;
+}
+
+.who {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.who b {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.who span {
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+.bio {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.follow,
+.message {
+  display: grid;
+  place-items: center;
+  height: 1.9rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.follow {
+  background: var(--fg);
+  color: var(--c-black);
+}
+
+.message {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.highlights {
+  display: flex;
+  justify-content: space-between;
+}
+
+.highlight {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  font-size: 0.6rem;
+  color: var(--fg-muted);
+}
+
+.ring {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #08080b,
+    0 0 0 3.5px rgb(255 255 255 / 0.4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-inline: -0.85rem;
+  margin-bottom: -0.9rem;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #111114;
+}
+
+/* ── motion ──────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .post {
+    transition: none;
+  }
+
+  :global(.js) .post[data-reveal]:not([data-in])[data-side='l'],
+  :global(.js) .post[data-reveal]:not([data-in])[data-side='r'] {
+    translate: none;
+    scale: none;
+  }
+}

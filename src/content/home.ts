@@ -357,6 +357,23 @@ export const home = {
     ],
   },
 
+  /** The "follow me" band between the prices and the contact: a phone with my profile, posts fanning out of it. */
+  social: {
+    label: 'Instagram',
+    heading: 'Sleduj mě',
+    lead: 'Kromě webů točím vtipný a trochu drzý reklamy sám na sebe. Když chceš vidět, co zrovna dělám, je to tady.',
+    handle: 'fajlajpos',
+    name: 'FAJLAJP',
+    bio: 'Weby, e-shopy a reklamy sám na sebe. Nejlíp v noci.',
+    follow: 'Sledovat',
+    message: 'Zpráva',
+    // OVĚŘIT: názvy zvýrazněných příběhů na profilu
+    highlights: ['Reklamy', 'Weby', '3D', 'Zákulisí'],
+    // OVĚŘIT: popisky k příspěvkům (až budou opravdový fotky z IG)
+    captions: ['Noční směna. Zase.', 'Tohle jsem já, když web naběhne pod sekundu.', 'Moje bankovka. Platí jen u mě.', 'iPod, chrome edition.'],
+    cta: 'Sleduj mě na Instagramu',
+  },
+
   contact: {
     index: '07',
     label: 'Kontakt',

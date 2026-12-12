@@ -11,6 +11,7 @@ const MOODS: Record<string, Mood> = {
   prace: 'violet',
   'o-mne': 'ember',
   cenik: 'violet',
+  'sleduj-me': 'violet',
   kontakt: 'warm',
 }
 

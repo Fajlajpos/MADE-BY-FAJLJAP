@@ -310,6 +310,20 @@ export const home: typeof cs = {
     ],
   },
 
+  social: {
+    label: 'Instagram',
+    heading: 'Follow me',
+    lead: "Besides websites I shoot funny, slightly cheeky ads for myself. If you want to see what I'm up to, it's here.",
+    handle: 'fajlajpos',
+    name: 'FAJLAJP',
+    bio: 'Websites, online shops and ads for myself. Best at night.',
+    follow: 'Follow',
+    message: 'Message',
+    highlights: ['Ads', 'Websites', '3D', 'Backstage'],
+    captions: ['Night shift. Again.', 'Me when a site loads in under a second.', 'My own banknote. Only valid with me.', 'iPod, chrome edition.'],
+    cta: 'Follow me on Instagram',
+  },
+
   contact: {
     index: '07',
     label: 'Contact',

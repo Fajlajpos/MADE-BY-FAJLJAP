@@ -15,6 +15,9 @@ import styles from './Installer.module.css'
 /** The desktop's wallpaper: his photo, a close-up of his eye with the screen in it. Empty: plain dark. */
 const WALLPAPER = '/photos/desk-eye.webp'
 
+/** My Lego figure, standing in front of the computer's lower left corner. Empty: none. */
+const FIGURE = '/photos/lego-me.webp'
+
 export type InstallerStep = {
   title: string
   time: string
@@ -258,6 +261,10 @@ export function Installer({ steps, copy, finishHref }: Props) {
           </span>
         </div>
       </div>
+      {FIGURE && (
+        // eslint-disable-next-line @next/next/no-img-element -- a cut-out, standing in front of the monitor
+        <img className={styles.figure} src={FIGURE} alt="" aria-hidden="true" loading="lazy" decoding="async" width={1174} height={1964} />
+      )}
       {/* the monitor's chin: a few buttons and the power light */}
       <span className={styles.chin} aria-hidden="true">
         <i />

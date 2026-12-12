@@ -6,6 +6,7 @@ import { Pricing } from '@/features/home/Pricing'
 import { Process } from '@/features/home/Process'
 import { Reel } from '@/features/home/Reel'
 import { Services } from '@/features/home/Services'
+import { Social } from '@/features/home/Social'
 import { Work } from '@/features/home/Work'
 import { content } from '@/content/server'
 
@@ -27,6 +28,7 @@ export default function Home() {
       <Work />
       <About />
       <Pricing />
+      <Social />
       <Contact />
     </>
   )
