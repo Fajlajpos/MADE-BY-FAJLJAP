@@ -103,7 +103,8 @@
   letter-spacing: var(--tracking-display);
 }
 
-.note {
+/* the small print under the notes (its own name: .note is the banknote, PriceNote.tsx) */
+.fine {
   margin-top: var(--space-4);
   font-size: var(--fs-label);
   color: var(--fg-subtle);

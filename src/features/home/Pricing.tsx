@@ -86,7 +86,7 @@ export async function Pricing() {
           ))}
         </ul>
       </div>
-      <p className={styles.note}>{typo(pricing.note)}</p>
+      <p className={styles.fine}>{typo(pricing.note)}</p>
 
       <FaqList
         head={
