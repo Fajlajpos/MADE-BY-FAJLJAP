@@ -530,19 +530,12 @@ body::before {
   background-size: 160px 160px, 420px 420px;
   -webkit-mask-image: radial-gradient(farthest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 45%, transparent 82%);
   mask-image: radial-gradient(farthest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 45%, transparent 82%);
-  animation: cloudGrain 0.9s steps(6) infinite, cloudHaze 14s ease-in-out infinite alternate;
+  /* the haze drifts slowly (a transform: no repaint). The grain stays put: making it jump
+     repainted this whole big layer several times a second */
+  animation: cloudHaze 14s ease-in-out infinite alternate;
 }
 
-/* the grain jumps a few times a second (film grain); the haze drifts slowly */
-@keyframes cloudGrain {
-  0% {
-    background-position: 0 0, 0 0;
-  }
-  100% {
-    background-position: 97px 53px, 0 0;
-  }
-}
-
+/* the haze drifts slowly */
 @keyframes cloudHaze {
   0% {
     translate: -3% -2%;

@@ -22,7 +22,7 @@ const AVATAR = '/photos/profilovka.webp'
 const POSTS: Pic[] = [
   { src: '/photos/desk-eye.webp' },
   { src: '/photos/o-mne.webp' },
-  { src: '/prices/web-1.webp', fit: 'contain' },
+  { src: '/prices-sm/web-1.webp', fit: 'contain' },
   { src: '/photos/ipod-cover.webp' },
 ]
 /** The grid on the profile in the phone. */
@@ -30,12 +30,12 @@ const GRID: Pic[] = [
   { src: '/photos/ipod-cover.webp' },
   { src: '/photos/desk-eye.webp' },
   { src: '/photos/o-mne.webp' },
-  { src: '/prices/eshop-1.webp', fit: 'contain' },
+  { src: '/prices-sm/eshop-1.webp', fit: 'contain' },
   { src: '/projects/cukrarnakapucin.webp' },
   { src: '/projects/karbyvisuals.webp' },
   { src: '/projects/lindashop-karty.webp' },
   { src: '/photos/profilovka.webp' },
-  { src: '/prices/web-1.webp', fit: 'contain' },
+  { src: '/prices-sm/web-1.webp', fit: 'contain' },
 ]
 /** The highlight circles, one picture each. */
 const HIGHLIGHTS: Pic[] = [

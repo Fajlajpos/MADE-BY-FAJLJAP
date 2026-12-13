@@ -65,6 +65,9 @@ export function CloudBuddy() {
 
     let stops: Stop[] = []
     let aspect = 0.8
+    // drawn once at its largest size and only scaled from there (a transform, on the GPU):
+    // changing its width every frame made the browser repaint the photo and its glow filter
+    let base = 1
     const build = () => {
       const vw = window.innerWidth
       const vh = window.innerHeight
@@ -210,6 +213,7 @@ export function CloudBuddy() {
         prev = p
       }
       stops.sort((a, b) => a.y - b.y)
+      base = Math.max(1, ...stops.map((s) => s.w))
     }
 
     // the things its light catches on: each gets a thin rim (.cloud-rim) lit on the side that
@@ -333,8 +337,8 @@ export function CloudBuddy() {
       const boxes = lightOn ? rims.map((r) => r.host.getBoundingClientRect()) : []
 
       // ── writes ──
-      put(el, 'width', `${w.toFixed(1)}px`)
-      put(el, 'transform', `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`)
+      put(el, 'width', `${base.toFixed(0)}px`)
+      put(el, 'transform', `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0) scale(${(w / base).toFixed(4)})`)
       put(el, 'opacity', o.toFixed(3))
 
       // lean into the flight, back level when it stops
@@ -342,7 +346,8 @@ export function CloudBuddy() {
       put(tilt.current, 'rotate', `${lean.toFixed(2)}deg`)
 
       // the glow round it: stronger and a little bigger when you come near (always round)
-      put(light.current, '--level', I.toFixed(3))
+      // (opacity itself, not a CSS variable: no style recalculation every frame)
+      put(light.current, 'opacity', I.toFixed(3))
       put(light.current, 'transform', `scale(${grow.toFixed(3)})`)
 
       // its light falling on the page round it, the same
@@ -426,7 +431,7 @@ export function CloudBuddy() {
     <div
       ref={ref}
       aria-hidden="true"
-      style={{ position: 'fixed', left: 0, top: 0, zIndex: 30, width: 0, opacity: 0, pointerEvents: 'none', willChange: 'transform, width, opacity' }}
+      style={{ position: 'fixed', left: 0, top: 0, zIndex: 30, width: 0, opacity: 0, pointerEvents: 'none', transformOrigin: '0 0', willChange: 'transform, opacity' }}
     >
       <div ref={tilt} style={{ position: 'relative', isolation: 'isolate', transformOrigin: '50% 80%' }}>
         {/* the light it gives off into the dark around it (as in the hero) */}
@@ -435,7 +440,7 @@ export function CloudBuddy() {
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
         <img
-          src="/photos/cloud-me-v8.webp"
+          src="/photos/cloud-me-v8-1400.webp"
           alt=""
           style={{ display: 'block', width: '100%', height: 'auto', animation: 'cloudFloat 5s ease-in-out infinite', filter: 'var(--cloud-glow)' }}
         />

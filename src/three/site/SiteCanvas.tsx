@@ -35,9 +35,9 @@ export default function SiteCanvas({ tier }: { tier: Exclude<Tier, 'none'> }) {
       // phones have 2–3× screens: at 1 the chrome looked pixelated there
       dpr={tier === 'high' ? [1, 2] : [1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping }}
-      // a soft warm halo around every object, following its shape (the canvas is transparent)
-      // (only on desktop: phone browsers render a filtered full-screen canvas at a lower resolution)
-      style={{ position: 'fixed', inset: 0, zIndex: 50, pointerEvents: 'none', filter: tier === 'high' ? 'drop-shadow(0 0 30px rgb(255 255 255 / 0.18)) drop-shadow(0 0 70px rgb(255 255 255 / 0.12))' : undefined }}
+      // no CSS filter here: a drop-shadow on a full-screen canvas that redraws every frame made
+      // the browser blur the whole screen twice a frame — the main cause of the page stuttering
+      style={{ position: 'fixed', inset: 0, zIndex: 50, pointerEvents: 'none' }}
       eventPrefix="client"
     >
       <KitProvider>

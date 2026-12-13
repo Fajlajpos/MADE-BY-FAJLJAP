@@ -6,7 +6,7 @@ import styles from './Pricing.module.css'
 const FRAME_MS = 110
 
 /**
- * A banknote with my face for a price (public/prices/<id>-1…5.webp: flat, then crumpling into a
+ * A banknote with my face for a price (public/prices-sm/<id>-1…5.webp, made from the full-size public/prices/ (1000px wide): flat, then crumpling into a
  * ball). A click crumples it frame by frame; another click smooths it out again. All frames are
  * stacked and only one shows, so nothing reloads mid-animation. Reduced motion: it jumps.
  */
@@ -80,7 +80,7 @@ export function PriceNote({ id, frames = 5, label, service }: { id: string; fram
         // eslint-disable-next-line @next/next/no-img-element -- frames of one animation, stacked
         <img
           key={i}
-          src={`/prices/${id}-${i + 1}.webp`}
+          src={`/prices-sm/${id}-${i + 1}.webp`}
           alt=""
           width={1300}
           height={724}
@@ -91,7 +91,7 @@ export function PriceNote({ id, frames = 5, label, service }: { id: string; fram
       ))}
       <span
         className={styles.noteSheen}
-        style={{ WebkitMaskImage: `url(/prices/${id}-1.webp)`, maskImage: `url(/prices/${id}-1.webp)` }}
+        style={{ WebkitMaskImage: `url(/prices-sm/${id}-1.webp)`, maskImage: `url(/prices-sm/${id}-1.webp)` }}
         data-gone={frame > 1 || undefined}
         aria-hidden="true"
       />
