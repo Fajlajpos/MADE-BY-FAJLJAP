@@ -47,6 +47,30 @@ select {
   cursor: pointer;
 }
 
+/* touch: a tap acts at once (no wait for a double-tap zoom), and the grey flash some phones
+   paint over a tapped element is off — every control has its own pressed look */
+a,
+button,
+[role='button'],
+label,
+summary,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* with the flash gone, a finger still needs to see its tap land: a quick dim while pressed */
+@media (hover: none) {
+  a:active,
+  button:active:not(:disabled),
+  [role='button']:active,
+  summary:active {
+    filter: brightness(0.82);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;

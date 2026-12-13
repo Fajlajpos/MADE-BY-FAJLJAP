@@ -35,6 +35,7 @@ export const home: typeof cs = {
     soundOff: 'Sound off',
     play: 'Play',
     pause: 'Pause',
+    fullscreen: 'Full screen',
     youtube: 'teJBNIM8isA',
   },
 

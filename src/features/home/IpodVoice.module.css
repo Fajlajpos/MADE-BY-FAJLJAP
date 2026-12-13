@@ -635,8 +635,9 @@
   }
 }
 
-/* wide: the iPod lies still, plugged into the earphones' cable (Earpods) */
-@media (min-width: 1024px) {
+/* wide: the iPod lies still, plugged into the earphones' cable (Earpods); on a touch screen it
+   lies still too — a player that drifts under the thumb is hard to press */
+@media (min-width: 1024px), (pointer: coarse) {
   .ipod {
     animation: none;
   }
@@ -666,8 +667,9 @@
     padding: var(--space-4) 0 var(--space-9);
   }
 
+  /* big enough that the wheel's keys are thumb-sized (the ball ~50 px, each side ~45 px) */
   .ipod {
-    width: min(54vw, 15rem);
+    width: min(74vw, 19rem);
   }
 
   .hint {

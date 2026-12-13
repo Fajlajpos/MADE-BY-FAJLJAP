@@ -1230,6 +1230,13 @@ a.channel:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* the address itself is a thumb-sized target, not just its line of text */
+.channel .mail {
+  display: inline-block;
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
+}
+
 .channel .mail:hover,
 .channel:hover .chValue {
   background: var(--chrome);

@@ -29,6 +29,10 @@
 }
 
 .mail {
+  /* a thumb-sized target: taller than its line, without moving the text */
+  display: inline-block;
+  padding-block: 0.6rem;
+  margin-block: -0.6rem;
   font-size: var(--fs-body);
   font-weight: 500;
   text-decoration: underline;

@@ -75,7 +75,11 @@
   flex-direction: column;
   gap: 2px;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  /* sideways nothing; up and down it hands the swipe on to the page once it reaches its end,
+     so a thumb scrolling down the page over the chat never gets stuck in it */
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 1.25rem 0.75rem 1rem;
 }
@@ -84,13 +88,14 @@
   display: grid;
   justify-items: center;
   gap: 0.2rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
   text-align: center;
 }
 
+/* a smaller profile head than Instagram's, so all the first answers fit without scrolling */
 .intro img {
-  width: 88px;
-  height: 88px;
+  width: 72px;
+  height: 72px;
   margin-bottom: 0.5rem;
   border-radius: 50%;
   object-fit: cover;

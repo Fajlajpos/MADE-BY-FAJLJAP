@@ -924,12 +924,26 @@
     display: none;
   }
 
-  /* the taskbar: only the running step keeps its name, the others are icons */
+  /* the taskbar: only the running step keeps its name, the others are icons. All four always
+     fit side by side (no hidden sideways scroll), each a full thumb-sized button. */
+  .taskbar {
+    padding: 0.4rem;
+  }
+
+  .tasks {
+    overflow: visible;
+  }
+
   .task {
-    flex: none;
+    flex: 1 1 0;
     justify-content: center;
     min-width: 2.75rem;
-    padding: 0 0.7rem;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .task[aria-current] {
+    flex: 3 1 auto;
   }
 
   .task:not([aria-current]) .taskText {
@@ -937,7 +951,13 @@
   }
 
   .tray {
+    height: 2.75rem;
     padding: 0 0.6rem;
+  }
+
+  /* the checkbox row: the whole line is the target */
+  .check {
+    min-height: 44px;
   }
 
   .footer {
@@ -955,6 +975,15 @@
 @media (max-width: 419px) {
   .hint {
     display: none;
+  }
+
+  /* and the clock gives its room to the step buttons: only the online light stays */
+  .tray span {
+    display: none;
+  }
+
+  .tray {
+    padding: 0 0.85rem;
   }
 }
 

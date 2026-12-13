@@ -13,6 +13,9 @@ import { useEffect } from 'react'
  */
 export function Interactions() {
   useEffect(() => {
+    // touch screens have no resting cursor to flicker cards, and a tap that lands while a flick
+    // is still gliding must never be swallowed: the flag is for a mouse only
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const html = document.documentElement
     let t = 0
     // while the mouse button is held (selecting text, dragging) the page must keep the pointer,

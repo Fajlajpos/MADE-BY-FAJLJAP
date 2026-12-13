@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useContent } from '@/content/client'
+import { scrollToTarget } from '@/three/scroll'
 import styles from './FaqList.module.css'
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
@@ -17,6 +18,7 @@ export function FaqList({ head, faq }: { head: ReactNode; faq: { q: string; a: s
   const [active, setActive] = useState(0)
   const [typed, setTyped] = useState<number | null>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const screen = useRef<HTMLDivElement>(null)
   const total = faq.length
   const current = faq[active]!
 
@@ -82,7 +84,16 @@ export function FaqList({ head, faq }: { head: ReactNode; faq: { q: string; a: s
               aria-controls={`faq-panel-${i}`}
               tabIndex={i === active ? 0 : -1}
               className={styles.tab}
-              onClick={() => go(i)}
+              onClick={() => {
+                go(i)
+                // on a phone the answer sits above the questions: a tap far down the list would
+                // change it out of sight, so the page glides up to it
+                const el = screen.current
+                if (!el) return
+                const top = el.getBoundingClientRect().top
+                const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) * 16 || 72
+                if (top < header) scrollToTarget(window.scrollY + top - header - 12)
+              }}
             >
               <span className={styles.tabNum} aria-hidden="true">
                 {no(i)}
@@ -92,7 +103,7 @@ export function FaqList({ head, faq }: { head: ReactNode; faq: { q: string; a: s
           ))}
         </div>
 
-        <div className={styles.screen}>
+        <div ref={screen} className={styles.screen}>
           <span key={`n${active}`} className={styles.bigNum} aria-hidden="true">
             {no(active)}
           </span>

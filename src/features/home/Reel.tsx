@@ -9,7 +9,7 @@ import { Slot3D } from '@/three/site/Slot3D'
 import shared from './home.module.css'
 import styles from './Reel.module.css'
 import { useChromeRim } from './ArchTitle'
-import { YouTubeScreen } from './YouTubeScreen'
+import { YouTubeScreen, type YouTubeApi } from './YouTubeScreen'
 
 const PROCESS_SRC = '/brand/process.webp'
 
@@ -33,6 +33,8 @@ export function Reel() {
   const userPaused = useRef(false)
   const [playing, setPlaying] = useState(false)
   const [muted, setMuted] = useState(true)
+  const yt = useRef<YouTubeApi>(null)
+  const [ytMuted, setYtMuted] = useState(true)
   const processRef = useRef<HTMLDivElement>(null)
   const processRim = useRef<HTMLCanvasElement>(null)
   useChromeRim(processRef, processRim, PROCESS_SRC, 1.6)
@@ -162,6 +164,7 @@ export function Reel() {
                   playLabel={reel.play}
                   onPlaying={setPlaying}
                   timecode={timecode}
+                  api={yt}
                 />
               ) : media.video ? (
                 <>
@@ -216,6 +219,43 @@ export function Reel() {
             <img className={styles.camPanelImg} src="/brand/cam-panel.webp" alt="" aria-hidden="true" width={1557} height={1395} />
           </div>
         </div>
+
+        {/* on a phone the film's own controls are tiny inside the camera: big buttons under it */}
+        {reel.youtube && (
+          <div className={`${styles.controls} ${styles.ytControls}`}>
+            <button type="button" className={styles.pill} onClick={() => yt.current?.toggle()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
+                {playing ? <path d="M8 5v14M16 5v14" /> : <path d="M7 4.5v15l12-7.5z" />}
+              </svg>
+              {playing ? reel.pause : reel.play}
+            </button>
+            <button
+              type="button"
+              className={styles.pill}
+              aria-pressed={!ytMuted}
+              onClick={() => {
+                yt.current?.setMuted(!ytMuted)
+                setYtMuted(!ytMuted)
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
+                <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+                {ytMuted ? (
+                  <path d="M16 9.5l5 5M21 9.5l-5 5" />
+                ) : (
+                  <path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" />
+                )}
+              </svg>
+              {ytMuted ? reel.soundOn : reel.soundOff}
+            </button>
+            <button type="button" className={styles.pill} onClick={() => yt.current?.fullscreen()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.icon}>
+                <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+              </svg>
+              {reel.fullscreen}
+            </button>
+          </div>
+        )}
 
         {media.video && (
           <div className={styles.controls}>
