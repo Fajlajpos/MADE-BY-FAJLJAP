@@ -55,6 +55,7 @@ export async function Services() {
               key={item.id}
               id={`sluzba-${item.id}`}
               className={styles.card}
+              data-cloud-lit=""
               data-kind={MOCK[item.id]}
               data-reveal=""
               style={{ '--reveal-i': i % 2 } as CSSProperties}

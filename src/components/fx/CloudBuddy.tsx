@@ -15,6 +15,13 @@ type Stop = { y: number; x: number; top: number; w: number; page?: boolean; o?: 
 /** how strong its light is while it still sits in the hero (it comes up in full as you scroll) */
 const HERO_LEVEL = 0.15
 
+/** the light it throws onto the page around it is painted at this size, then moved and scaled */
+const SPILL = 1000
+
+/** its shadow, painted at this size and scaled the same way */
+const SHADOW_W = 400
+const SHADOW_H = 100
+
 type Way ='left' | 'right' | 'poof' | 'direct'
 
 type Perch = {
@@ -47,6 +54,8 @@ export function CloudBuddy() {
   const ref = useRef<HTMLDivElement>(null)
   const tilt = useRef<HTMLDivElement>(null)
   const light = useRef<HTMLSpanElement>(null)
+  const spill = useRef<HTMLDivElement>(null)
+  const shadow = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
@@ -55,6 +64,7 @@ export function CloudBuddy() {
     document.documentElement.dataset.cloudFlying = ''
 
     let stops: Stop[] = []
+    let aspect = 0.8
     const build = () => {
       const vw = window.innerWidth
       const vh = window.innerHeight
@@ -62,7 +72,7 @@ export function CloudBuddy() {
       const narrow = vw < 768
       const edge = narrow ? 12 : 24
       const img = el.querySelector('img')
-      const aspect = img?.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.8
+      aspect = img?.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.8
       const rect = (q: string) => {
         const e = [...document.querySelectorAll<HTMLElement>(q)].find((n) => n.offsetWidth > 0)
         if (!e) return null
@@ -202,51 +212,188 @@ export function CloudBuddy() {
       stops.sort((a, b) => a.y - b.y)
     }
 
+    // the things its light catches on: each gets a thin rim (.cloud-rim) lit on the side that
+    // faces the cloud. Looked up again on every measure (the chat can mount later)
+    let rims: { host: HTMLElement; rim: HTMLElement; lit: boolean }[] = []
+    const findRims = () => {
+      rims = [...document.querySelectorAll<HTMLElement>('[data-cloud-lit]')].map((host) => {
+        let rim = host.querySelector<HTMLElement>(':scope > .cloud-rim')
+        if (!rim) {
+          rim = document.createElement('span')
+          rim.className = 'cloud-rim'
+          rim.setAttribute('aria-hidden', 'true')
+          if (getComputedStyle(host).position === 'static') host.style.position = 'relative'
+          host.appendChild(rim)
+        }
+        return { host, rim, lit: true }
+      })
+    }
+
+    // writes only what changed, so a still frame costs (almost) nothing
+    const last = new WeakMap<HTMLElement, Record<string, string>>()
+    const put = (node: HTMLElement | null, key: string, value: string) => {
+      if (!node) return
+      let m = last.get(node)
+      if (!m) last.set(node, (m = {}))
+      if (m[key] === value) return
+      m[key] = value
+      if (key.startsWith('--')) node.style.setProperty(key, value)
+      else (node.style as unknown as Record<string, string>)[key] = value
+    }
+
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t
     const ease = (t: number) => t * t * (3 - 2 * t)
+    const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
+
+    // the pointer, for the cloud to notice you
+    let mx = -9999
+    let my = -9999
+    let tap = 0
+    const onPointer = (e: PointerEvent) => {
+      mx = e.clientX
+      my = e.clientY
+    }
+    let cx = 0
+    let cy = 0
+    let cw = 0
+    const onDown = (e: PointerEvent) => {
+      onPointer(e)
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) < cw * 0.9) tap = 1
+    }
+
+    // state that eases from frame to frame
     let raf = 0
-    let lastX = 0
-    let still = 0
-    const update = () => {
-      raf = 0
+    let lastCx = Number.NaN
+    let lastCy = 0
+    let vx = 0
+    let vy = 0
+    let lean = 0
+    let hover = 0
+    let shade = 0
+    let dip = 0
+    const t0 = performance.now()
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame)
+      const time = (now - t0) / 1000
+
+      // ── where it is (from the scroll, as before) ──
       const y = window.scrollY
       let i = 0
       while (i < stops.length - 1 && stops[i + 1]!.y <= y) i++
       const a = stops[i]!
       const b = stops[Math.min(i + 1, stops.length - 1)]!
-      const t = b === a ? 0 : ease(Math.min(1, Math.max(0, (y - a.y) / (b.y - a.y))))
+      const t = b === a ? 0 : ease(clamp((y - a.y) / (b.y - a.y)))
       const aTop = a.page ? a.top - y : a.top
       const bTop = b.page ? b.top - y : b.top
       const x = lerp(a.x, b.x, t)
       const top = lerp(aTop, bTop, t)
       const w = lerp(a.w, b.w, t)
       const o = lerp(a.o ?? 1, b.o ?? 1, t)
-      el.style.width = `${w.toFixed(1)}px`
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`
-      el.style.opacity = o.toFixed(3)
+      const h = w * aspect
+      cx = x + w / 2
+      cy = top + h / 2
+      cw = w
+      // sitting on something (between the two stops of one perch), not flying
+      // (or at its last seat, the phone, where it stays)
+      const seated = a === b ? !!a.page : !!(a.page && b.page && a.x === b.x && a.top === b.top && a.w === b.w)
+
+      // ── how it moves: speed and direction, smoothed ──
+      if (Number.isNaN(lastCx)) lastCx = cx
+      const dx = cx - lastCx
+      const dy = cy - lastCy
+      lastCx = cx
+      lastCy = cy
+      // a jump (resize, a link to an anchor) is not a flight
+      const jump = Math.abs(dx) > 400 || Math.abs(dy) > 400
+      vx = lerp(vx, jump ? 0 : dx, 0.18)
+      vy = lerp(vy, jump ? 0 : dy, 0.18)
+      const speed = Math.hypot(vx, vy)
+
+      // ── you near it: it lights up a little (a tap on it: a quick flash) ──
+      const near = clamp(1 - Math.hypot(mx - cx, my - cy) / (w * 1.1))
+      hover = lerp(hover, ease(near), 0.07)
+      tap *= 0.93
+
+      // ── a living light, never quite regular: three slow waves that never line up, and now
+      //    and then a tiny dip, like a filament ──
+      if (dip < 0.02 && Math.random() < 0.004) dip = 0.6 + Math.random() * 0.4
+      dip *= 0.88
+      const flicker = 0.045 * Math.sin(time * 1.7) + 0.03 * Math.sin(time * 3.13 + 1.3) + 0.02 * Math.sin(time * 7.7 + 0.4) - 0.1 * dip
+
       // the light: barely there in the hero, comes up in full over the first ~40% of a screen
-      const k = ease(Math.min(1, y / (window.innerHeight * 0.4)))
-      light.current?.style.setProperty('--level', lerp(HERO_LEVEL, 1, k).toFixed(3))
-      // lean into the flight, then settle back when the scroll stops
-      const dx = x - lastX
-      lastX = x
-      if (tilt.current) tilt.current.style.rotate = `${Math.max(-12, Math.min(12, dx * 0.5)).toFixed(2)}deg`
-      window.clearTimeout(still)
-      still = window.setTimeout(() => {
-        if (tilt.current) tilt.current.style.rotate = '0deg'
-      }, 140)
+      const level = lerp(HERO_LEVEL, 1, ease(clamp(y / (window.innerHeight * 0.4))))
+      const glow = clamp(0.86 + flicker + 0.14 * hover + 0.25 * tap)
+      const grow = 1 + 0.1 * hover + 0.15 * tap
+      const I = level * glow
+
+      // ── read every rim's box before writing anything (no layout thrash) ──
+      const reach = w * 1.8
+      const lightOn = o * I > 0.01
+      const boxes = lightOn ? rims.map((r) => r.host.getBoundingClientRect()) : []
+
+      // ── writes ──
+      put(el, 'width', `${w.toFixed(1)}px`)
+      put(el, 'transform', `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`)
+      put(el, 'opacity', o.toFixed(3))
+
+      // lean into the flight, back level when it stops
+      lean = lerp(lean, clamp(vx * 0.6, -12, 12), 0.15)
+      put(tilt.current, 'rotate', `${lean.toFixed(2)}deg`)
+
+      // the glow round it: stronger and a little bigger when you come near (always round)
+      put(light.current, '--level', I.toFixed(3))
+      put(light.current, 'transform', `scale(${grow.toFixed(3)})`)
+
+      // its light falling on the page round it, the same
+      const s = Math.max(0.001, (w * 1.6 * grow) / (SPILL / 2))
+      put(
+        spill.current,
+        'transform',
+        `translate3d(${(cx - SPILL / 2).toFixed(1)}px, ${(cy - SPILL / 2).toFixed(1)}px, 0) scale(${s.toFixed(4)})`,
+      )
+      put(spill.current, 'opacity', (o * I).toFixed(3))
+
+      // its shadow on what it sits on: close and dark when seated, gone while it flies
+      shade = lerp(shade, seated ? 1 - clamp(speed / 6) : 0, 0.1)
+      put(
+        shadow.current,
+        'transform',
+        `translate3d(${(cx - SHADOW_W / 2).toFixed(1)}px, ${(top + h * 0.86 - SHADOW_H / 2).toFixed(1)}px, 0) scale(${((w * 0.9) / SHADOW_W).toFixed(4)}, ${((w * 0.2) / SHADOW_H).toFixed(4)})`,
+      )
+      put(shadow.current, 'opacity', (o * shade * 0.85).toFixed(3))
+
+      // the rims: lit on the side facing the cloud, the nearer the stronger
+      rims.forEach((r, n) => {
+        const box = boxes[n]
+        let f = 0
+        if (box) {
+          const nx = clamp(cx, box.left, box.right)
+          const ny = clamp(cy, box.top, box.bottom)
+          f = clamp(1 - Math.hypot(cx - nx, cy - ny) / reach) ** 2 * o * I
+        }
+        if (f < 0.005) {
+          if (r.lit) put(r.rim, 'opacity', '0')
+          r.lit = false
+          return
+        }
+        r.lit = true
+        put(r.rim, 'opacity', f.toFixed(3))
+        put(r.rim, '--rim-x', `${(cx - box!.left).toFixed(0)}px`)
+        put(r.rim, '--rim-y', `${(cy - box!.top).toFixed(0)}px`)
+        put(r.rim, '--rim-r', `${(w * 1.4).toFixed(0)}px`)
+      })
     }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
+
     const onResize = () => {
       build()
-      onScroll()
+      findRims()
     }
-    build()
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    onResize()
+    raf = requestAnimationFrame(frame)
     window.addEventListener('resize', onResize)
+    window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('pointerdown', onDown, { passive: true })
     // the page settles (fonts, images, the camera opening): measure again
     const t1 = window.setTimeout(onResize, 1200)
     const t2 = window.setTimeout(onResize, 4000)
@@ -254,20 +401,34 @@ export function CloudBuddy() {
       cancelAnimationFrame(raf)
       window.clearTimeout(t1)
       window.clearTimeout(t2)
-      window.clearTimeout(still)
-      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('pointerdown', onDown)
+      rims.forEach((r) => r.rim.remove())
       delete document.documentElement.dataset.cloudFlying
     }
   }, [])
 
   return (
+    <>
+    {/* its light falling on the page: whatever is near the cloud (cards, chrome, type) brightens
+        and pulses with it; the black stays black (blend: overlay), just under the cloud itself */}
+    <div
+      ref={spill}
+      aria-hidden="true"
+      className="cloud-spill"
+      style={{ width: SPILL, height: SPILL, opacity: 0 }}
+    >
+      <span />
+    </div>
+    {/* its soft shadow on whatever it sits on */}
+    <div ref={shadow} aria-hidden="true" className="cloud-shadow" style={{ width: SHADOW_W, height: SHADOW_H, opacity: 0 }} />
     <div
       ref={ref}
       aria-hidden="true"
       style={{ position: 'fixed', left: 0, top: 0, zIndex: 30, width: 0, opacity: 0, pointerEvents: 'none', willChange: 'transform, width, opacity' }}
     >
-      <div ref={tilt} style={{ position: 'relative', isolation: 'isolate', transition: 'rotate 450ms cubic-bezier(0.22, 1, 0.36, 1)', transformOrigin: '50% 80%' }}>
+      <div ref={tilt} style={{ position: 'relative', isolation: 'isolate', transformOrigin: '50% 80%' }}>
         {/* the light it gives off into the dark around it (as in the hero) */}
         <span ref={light} className="cloud-light-level" style={{ ['--level' as string]: HERO_LEVEL }}>
           <span className="cloud-light" />
@@ -280,5 +441,6 @@ export function CloudBuddy() {
         />
       </div>
     </div>
+    </>
   )
 }

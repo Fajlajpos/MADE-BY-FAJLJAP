@@ -388,6 +388,95 @@ body::before {
 /* The light me on the cloud gives off (hero + the flying copy): set inside the photo's box, far
    wider than it, behind it. A close core + a wide haze (--cloud-bloom), a fine grain only where
    the light is (so the long fall-off never bands into rings), and a slow breath. */
+/* The cloud's light falling on the page (CloudBuddy moves, scales and fades it): just under the
+   cloud, over everything else. Blend overlay: what is lit brightens (cards, chrome, type), the
+   black stays black — so things near the cloud look lit by it, not fogged. Pulses with the glow
+   (the same 6s breath and 3.7s core pulse as .cloud-light). */
+.cloud-spill {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 29;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  will-change: transform, opacity;
+}
+
+.cloud-spill > span,
+.cloud-spill > span::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.cloud-spill > span {
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.5) 0%,
+    rgb(255 255 255 / 0.4) 25%,
+    rgb(255 255 255 / 0.24) 45%,
+    rgb(255 255 255 / 0.11) 65%,
+    rgb(255 255 255 / 0.035) 85%,
+    transparent 100%
+  );
+  animation: cloudSpillBreathe 6s ease-in-out infinite;
+}
+
+/* the quicker core pulse, closer in: what sits right by the cloud flickers the most */
+.cloud-spill > span::after {
+  content: '';
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.12) 40%, transparent 70%);
+  animation: cloudPulse 3.7s ease-in-out infinite;
+}
+
+@keyframes cloudSpillBreathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-spill {
+    display: none;
+  }
+}
+
+/* Its soft contact shadow on whatever it sits on (CloudBuddy places, scales and fades it):
+   under the cloud and its light, over the page. */
+.cloud-shadow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 28;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.38) 45%, rgb(0 0 0 / 0.1) 75%, transparent);
+  will-change: transform, opacity;
+}
+
+/* The rim light on things near it (cards, the phone): a thin edge, bright only on the side that
+   faces the cloud — CloudBuddy adds the span and sets where the cloud is (--rim-x/-y, relative to
+   the thing) and how strong (opacity). Just the border ring is kept (the mask). */
+.cloud-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1.5px;
+  opacity: 0;
+  background:
+    radial-gradient(circle var(--rim-r, 200px) at var(--rim-x, 50%) var(--rim-y, 0), rgb(255 255 255 / 1), rgb(255 255 255 / 0.45) 35%, rgb(255 255 255 / 0.1) 65%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
 /* its holder: how strong the light is overall (--level, 0–1) — faint in the hero, full once
    you scroll (CloudBuddy sets it); kept apart from the breath, which animates .cloud-light */
 .cloud-light-level {
