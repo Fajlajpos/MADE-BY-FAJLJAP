@@ -393,18 +393,9 @@
   margin-top: clamp(-7rem, -7vw, -3rem);
 }
 
-/* the light the cloud gives off into the dark around it */
-.photo::before {
-  content: '';
-  position: absolute;
-  inset: -18% -12%;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--cloud-bloom);
-}
+/* (the light the cloud gives off: the global .cloud-light span inside .photo) */
 
 /* while the flying copy (CloudBuddy) is up, the hero's own photo makes room for it */
-:global(html[data-cloud-flying]) .photo::before,
 :global(html[data-cloud-flying]) .photo > * {
   visibility: hidden;
 }

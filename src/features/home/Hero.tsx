@@ -34,6 +34,10 @@ export async function Hero() {
           </h1>
 
           <div className={styles.photo} data-cloud-slot="">
+            {/* faint in the hero (the flying copy brings it up in full as you scroll) */}
+            <span className="cloud-light-level" style={{ ['--level' as string]: 0.15 }} aria-hidden="true">
+              <span className="cloud-light" />
+            </span>
             {sofa.src ? (
               <Image src={sofa.src} alt={sofa.alt} fill priority sizes="(min-width: 1024px) 50vw, 90vw" className={styles.photoImg} />
             ) : (

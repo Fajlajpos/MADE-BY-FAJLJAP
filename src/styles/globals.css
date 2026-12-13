@@ -384,3 +384,101 @@ body::before {
     transform: translateY(-10px);
   }
 }
+
+/* The light me on the cloud gives off (hero + the flying copy): set inside the photo's box, far
+   wider than it, behind it. A close core + a wide haze (--cloud-bloom), a fine grain only where
+   the light is (so the long fall-off never bands into rings), and a slow breath. */
+/* its holder: how strong the light is overall (--level, 0–1) — faint in the hero, full once
+   you scroll (CloudBuddy sets it); kept apart from the breath, which animates .cloud-light */
+.cloud-light-level {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--level, 1);
+}
+
+.cloud-light {
+  position: absolute;
+  inset: -55% -40%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--cloud-bloom);
+  animation: cloudBreathe 6s ease-in-out infinite;
+}
+
+/* a second, quicker pulse of the core on its own rhythm (3.7s against the 6s breath), so the two
+   never line up the same way twice and the light feels alive, not like a metronome */
+.cloud-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(40% 36% at 50% 52%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08) 55%, transparent);
+  animation: cloudPulse 3.7s ease-in-out infinite;
+}
+
+@keyframes cloudPulse {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.92);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.cloud-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* two textures in the light: a fine film grain that flickers, and a soft, slow cloudy
+     structure (like light through haze) so the glow is not a smooth airbrushed disc */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  background-size: 160px 160px, 420px 420px;
+  -webkit-mask-image: radial-gradient(farthest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 45%, transparent 82%);
+  mask-image: radial-gradient(farthest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 45%, transparent 82%);
+  animation: cloudGrain 0.9s steps(6) infinite, cloudHaze 14s ease-in-out infinite alternate;
+}
+
+/* the grain jumps a few times a second (film grain); the haze drifts slowly */
+@keyframes cloudGrain {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 97px 53px, 0 0;
+  }
+}
+
+@keyframes cloudHaze {
+  0% {
+    translate: -3% -2%;
+  }
+  100% {
+    translate: 3% 2%;
+  }
+}
+
+@keyframes cloudBreathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-light,
+  .cloud-light::before,
+  .cloud-light::after {
+    animation: none;
+  }
+}

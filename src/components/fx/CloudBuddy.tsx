@@ -12,7 +12,10 @@ type Stop = { y: number; x: number; top: number; w: number; page?: boolean; o?: 
  * How it leaves a perch or comes to one: along the left / right edge (half peeking in, so you
  * see it fly), shrinking / popping in place, or `direct` — a straight flight to the next seat.
  */
-type Way = 'left' | 'right' | 'poof' | 'direct'
+/** how strong its light is while it still sits in the hero (it comes up in full as you scroll) */
+const HERO_LEVEL = 0.15
+
+type Way ='left' | 'right' | 'poof' | 'direct'
 
 type Perch = {
   /** scroll position from which it sits there, and until which */
@@ -43,6 +46,7 @@ type Perch = {
 export function CloudBuddy() {
   const ref = useRef<HTMLDivElement>(null)
   const tilt = useRef<HTMLDivElement>(null)
+  const light = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const el = ref.current
@@ -220,6 +224,9 @@ export function CloudBuddy() {
       el.style.width = `${w.toFixed(1)}px`
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${top.toFixed(1)}px, 0)`
       el.style.opacity = o.toFixed(3)
+      // the light: barely there in the hero, comes up in full over the first ~40% of a screen
+      const k = ease(Math.min(1, y / (window.innerHeight * 0.4)))
+      light.current?.style.setProperty('--level', lerp(HERO_LEVEL, 1, k).toFixed(3))
       // lean into the flight, then settle back when the scroll stops
       const dx = x - lastX
       lastX = x
@@ -262,7 +269,9 @@ export function CloudBuddy() {
     >
       <div ref={tilt} style={{ position: 'relative', isolation: 'isolate', transition: 'rotate 450ms cubic-bezier(0.22, 1, 0.36, 1)', transformOrigin: '50% 80%' }}>
         {/* the light it gives off into the dark around it (as in the hero) */}
-        <span style={{ position: 'absolute', inset: '-18% -12%', zIndex: -1, background: 'var(--cloud-bloom)' }} />
+        <span ref={light} className="cloud-light-level" style={{ ['--level' as string]: HERO_LEVEL }}>
+          <span className="cloud-light" />
+        </span>
         {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
         <img
           src="/photos/cloud-me-v8.webp"
