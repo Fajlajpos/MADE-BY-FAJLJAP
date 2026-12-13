@@ -30,7 +30,7 @@ function Price({ value }: { value: string }) {
  * Your banknotes, in the order of the price list (Web, E-shop, Redesign, Úpravy): the id of the
  * frames in /public/prices/<id>-1…5.webp. Empty: a dashed slot until the note exists.
  */
-const NOTES = ['web', 'eshop', '', '']
+const NOTES = ['web', 'eshop', 'redesign', '']
 
 /** The inquiry form's option each note picks (index into contact.form.services: Web, E-shop, Redesign webu, Úprava webu). */
 const SERVICE_OF = [0, 1, 2, 3]
