@@ -58,91 +58,98 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
         {t.backList}
       </Link>
 
-      {/* the intro as my police record: an open case folder on the desk — the mugshot clipped
-          to the left sheet, the typed file on the right; my story under it */}
+      {/* the intro as my police record: the title and who I am beside the case folder, then my
+          statement with the one line worth quoting, then the investigator's note */}
       {rec && (
         <>
-          <header className={styles.caseHead}>
-            <p className={styles.meta}>
-              <span className={styles.eq} aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              {t.chapter} {num} / {String(now.tracks.length).padStart(2, '0')} · {track.len}
-            </p>
-            <h1 id="skladba-title" className={`${shared.h2} ${styles.title}`}>
-              {typo(track.title)}
-            </h1>
-          </header>
-
-          {/* the case folder, open on the desk: the mugshot and the evidence (one picture) */}
-          <figure className={styles.folderShot}>
-            <Image src={rec.folder.src} alt={rec.folder.alt} width={2332} height={1436} priority sizes="(min-width: 1024px) 960px, 96vw" />
-          </figure>
-
-          <div className={styles.caseStory}>
-            {track.story.map((p, k) => (
-              <p key={k} className={k === 0 ? styles.first : styles.text}>
-                {typo(p)}
+          <div className={styles.case}>
+            <header className={styles.caseIntro}>
+              <p className={styles.meta}>
+                <span className={styles.eq} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                {t.chapter} {num} / {String(now.tracks.length).padStart(2, '0')} · {rec.file}
               </p>
-            ))}
+              <h1 id="skladba-title" className={`${shared.h2} ${styles.title}`}>
+                {typo(track.title)}
+              </h1>
+              <p className={styles.caseLead}>{typo(track.story[0] ?? '')}</p>
+            </header>
+
+            <figure className={styles.folderShot}>
+              <Image src={rec.folder.src} alt={rec.folder.alt} width={2332} height={1436} priority sizes="(min-width: 1024px) 760px, 96vw" />
+            </figure>
           </div>
 
-          {/* the typed file, a sheet out of the folder */}
-          <div className={`${styles.paper} ${styles.paperFile}`}>
-            <p className={styles.fileNo}>{rec.file}</p>
+          <section className={styles.statement} aria-labelledby="vypoved">
+            <h2 id="vypoved" className={styles.caseLabel}>
+              {rec.statementHead}
+            </h2>
 
-            <section aria-labelledby="spis-udaje">
-              <h2 id="spis-udaje" className={styles.typedHead}>
-                {rec.factsHead}
-              </h2>
-              <dl className={styles.typedList}>
-                {rec.facts.map((it) => (
-                  <div key={it.k} className={styles.typedRow}>
-                    <dt>{it.k}:</dt>
-                    <dd>{typo(it.v)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+            {/* my statement as a real typed record: a sheet of paper, clipped, a coffee ring on
+                it, questions and answers typed out, my signature at the bottom */}
+            <div className={styles.sheet}>
+              <svg className={styles.paperClip} viewBox="0 0 30 90" aria-hidden="true">
+                <path d="M9 30 V10 a6 6 0 0 1 12 0 V70 a9 9 0 0 1 -18 0 V22" fill="none" stroke="url(#protocolClip)" strokeWidth="3" strokeLinecap="round" />
+                <defs>
+                  <linearGradient id="protocolClip" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#8b8e96" />
+                    <stop offset="0.5" stopColor="#f4f5f8" />
+                    <stop offset="1" stopColor="#6c6f77" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span className={styles.coffee} aria-hidden="true" />
 
-            <section aria-labelledby="spis-obvineni">
-              <h2 id="spis-obvineni" className={styles.typedHead}>
-                {rec.chargesHead}
-              </h2>
-              <ol className={styles.chargeList} role="list">
-                {rec.charges.map((c, k) => (
-                  <li key={k}>
-                    <span className={styles.para} aria-hidden="true">
-                      § {k + 1}
-                    </span>
-                    {typo(c)}
+              <header className={styles.sheetHead}>
+                <p className={styles.sheetTitle}>{rec.tape}</p>
+                <p className={styles.sheetMeta}>
+                  {rec.file} · 02:14
+                </p>
+              </header>
+
+              <ol className={styles.transcript} role="list">
+                {track.story.slice(1).map((p, k) => (
+                  <li key={k} className={styles.turn}>
+                    <p className={styles.ask}>
+                      <b>{rec.asker}:</b> {typo(rec.questions[k] ?? '')}
+                    </p>
+                    <p className={styles.answer}>
+                      <b>FAJLAJP:</b> {typo(p)}
+                    </p>
                   </li>
                 ))}
               </ol>
-            </section>
 
-            <section aria-labelledby="spis-znameni">
-              <h2 id="spis-znameni" className={styles.typedHead}>
-                {rec.marksHead}
-              </h2>
-              <dl className={styles.typedList}>
-                {rec.marks.map((it) => (
-                  <div key={it.k} className={styles.typedRow}>
-                    <dt>{it.k}:</dt>
-                    <dd>{typo(it.v)}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          </div>
+              <footer className={styles.signLine}>
+                <svg className={styles.signature} viewBox="0 0 220 70" aria-hidden="true">
+                  <path d="M6 48 C 20 10, 34 10, 30 46 S 44 60, 52 30 C 56 18, 62 52, 70 40 C 78 28, 84 46, 92 36 C 100 26, 104 50, 116 34 C 124 24, 132 46, 146 30 C 156 20, 160 40, 172 36 C 186 32, 196 30, 214 20" />
+                </svg>
+                <span>{rec.signature}</span>
+              </footer>
+            </div>
 
+            <figure className={styles.quote}>
+              <figcaption className={styles.caseLabel}>{rec.quoteHead}</figcaption>
+              <blockquote>
+                <p>{typo(rec.quote)}</p>
+              </blockquote>
+            </figure>
+          </section>
+
+          {/* the investigator's note: a smaller sheet, stamped */}
           <aside className={styles.verdict} aria-labelledby="spis-poznamka">
-            <h2 id="spis-poznamka" className={styles.typedHead}>
-              {rec.noteHead}
-            </h2>
-            <p className={styles.verdictText}>{typo(rec.note)}</p>
+            <div className={styles.noteSheet}>
+              <span className={styles.verdictStamp} aria-hidden="true">
+                {rec.verdictStamp}
+              </span>
+              <h2 id="spis-poznamka" className={styles.sheetTitle}>
+                {rec.noteHead}
+              </h2>
+              <p className={styles.noteText}>{typo(rec.note)}</p>
+            </div>
             <Link href={`${rootOf(lang)}#kontakt`} className={styles.cta}>
               {rec.cta}
               <Arrow className={styles.ctaIcon} />

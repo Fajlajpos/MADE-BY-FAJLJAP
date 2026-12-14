@@ -198,46 +198,30 @@ export const home = {
           title: 'Kdo jsem',
           note: 'FAJLAJP. Jeden člověk, celá práce',
           len: 'intro',
-          // OVĚŘIT: provizorní text, přepiš si ho vlastními slovy (hlavně to, co je o tobě)
+          // OVĚŘIT: provizorní text, přepiš si ho vlastními slovy (hlavně to, co je o tobě).
+          // První věta je úvod vedle složky (a ukazuje se i v přehledu na /o-mne), zbytek je výpověď.
           story: [
-            'Jmenuju se FAJLAJP. Teda v občance mám napsaný něco jinýho, ale tohle se líp pamatuje a hezčí se to píše do patičky webu.',
-            'K webům jsem se dostal tak, že jsem chtěl vědět, jak funguje jeden web, kterej se mi líbil. Tak jsem ho rozebral, rozbil a pak tři dny skládal zpátky. Od tý doby to dělám pořád, jen už to většinou skládám rovnou dobře.',
-            'Všechno dělám sám. Návrh, kód, texty i opravy ve dvě ráno. Nemám kolegu, na kterýho bych to hodil, takže když mi napíšeš, odpovídám ti já, a ne nějakej formulář s automatickou odpovědí.',
+            'Jmenuju se FAJLAJP a dělám weby. V občance mám napsaný něco jinýho, ale tohle se líp pamatuje.',
+            'K webům jsem se dostal ze zvědavosti. Chtěl jsem vědět, jak funguje jeden web, kterej se mi líbil, tak jsem ho rozebral, rozbil a tři dny skládal zpátky. Od tý doby mě to nepustilo.',
+            'Všechno dělám sám: návrh, kód, texty i opravy ve dvě ráno. Nemám kolegu, na kterýho bych to hodil, takže když mi napíšeš, odpovídám ti já, ne formulář s automatickou odpovědí.',
             'Nejlíp mi to jde večer, když je ticho a nikdo nic nechce. Přes den piju kafe, odpovídám na zprávy a tvářím se, že mám režim.',
-            'A ty brýle? Ty nosím kvůli monitoru. Aspoň to tak všem říkám.',
           ],
-          /** the intro as my police record: the mugshot, the file, what I'm "charged with" */
+          /** the intro as my police record: the case folder (one picture), my statement, the note */
           record: {
             folder: {
               src: '/photos/spis-v2.webp',
               alt: 'Otevřený policejní spis: vlevo FAJLAJP na fotce u výškové zdi s tabulkou „Nejlepší weby“ a razítkem „Na svobodě“, vpravo důkazní materiál, fotky notebooku u práce a účtenky v sáčku',
             },
             file: 'Spis č. N-0415',
-            stamp: 'Pořád na svobodě',
-            factsHead: 'Osobní údaje',
-            facts: [
-              { k: 'Přezdívka', v: 'FAJLAJP' },
-              { k: 'Výška', v: 'podle zdi kolem 6′1″, s vlasama' },
-              // OVĚŘIT: od kdy děláš weby (na tabulce je EST. 2020)
-              { k: 'Činný od', v: '2020' },
-              { k: 'Naposledy spatřen', v: 'u stolu, ve 2 ráno' },
-              { k: 'Stav', v: 'bere nový zakázky' },
-            ],
-            chargesHead: 'Obvinění',
-            charges: [
-              'Výroba webů, který dopadly líp, než klient čekal',
-              'Opakovaný ponocování s notebookem na klíně',
-              'Nadměrná spotřeba kafe (ve spojení s bodem 2)',
-              'Posouvání jednoho tlačítka o pixel doleva a zase zpátky',
-              'Odpovídání na zprávy rychlejc, než je zdrávo',
-            ],
-            marksHead: 'Zvláštní znamení',
-            marks: [
-              { k: 'Brýle', v: 'chromový, nesundává je ani v noci' },
-              { k: 'Vlasy', v: 'kudrnatý, hřeben nevlastní' },
-              { k: 'Na krku', v: 'řetízek' },
-              { k: 'Na ruce', v: 'hodinky, podle kterejch ví, že je zase pozdě' },
-            ],
+            statementHead: 'Výpověď podezřelýho',
+            /** the statement as a recorded interrogation: the tape's label, who speaks, the questions (one per paragraph after the first) */
+            tape: 'Protokol o výslechu',
+            signature: 'Podpis podezřelýho',
+            asker: 'Vyšetřovatel',
+            questions: ['Jak ses k tomu dostal?', 'Kdo ti s tím pomáhá?', 'A kdy na tom děláš?'],
+            quoteHead: 'Výrok, kterej si zapamatujeme',
+            verdictStamp: 'Doporučeno',
+            quote: 'A ty brýle? Ty nosím kvůli monitoru. Aspoň to tak všem říkám.',
             noteHead: 'Poznámka vyšetřovatele',
             note: 'Podezřelý je nebezpečně dobrej v tom, co dělá. Nekouše, na zprávy odpovídá a s klienty se baví normálně. Doporučujeme ozvat se mu dřív, než ho najde konkurence.',
             cta: 'Napsat podezřelýmu',
