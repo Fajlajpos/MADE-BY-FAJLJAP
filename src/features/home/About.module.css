@@ -152,6 +152,53 @@
   width: 100%;
 }
 
+/* the tag stays above the easter egg's invisible button */
+.walletWrap .igTag {
+  z-index: 2;
+}
+
+/* easter egg (EmptyWallet.tsx): a click shakes the wallet; the last few, harder */
+.walletWrap[data-shake] .wallet {
+  animation: walletShake 360ms ease-in-out;
+}
+
+.walletWrap[data-shake='hard'] .wallet {
+  animation: walletShakeHard 420ms ease-in-out;
+}
+
+@keyframes walletShake {
+  25% {
+    transform: translateX(-4px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateX(4px) rotate(0.6deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-0.3deg);
+  }
+}
+
+@keyframes walletShakeHard {
+  20% {
+    transform: translate(-9px, -6px) rotate(-1.6deg);
+  }
+  40% {
+    transform: translate(9px, 2px) rotate(1.6deg);
+  }
+  60% {
+    transform: translate(-6px, -3px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(3px, 0) rotate(0.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walletWrap[data-shake] .wallet {
+    animation: none;
+  }
+}
+
 /* the tag: a dark bubble with a little arrow pointing down at my head, like on Instagram */
 .igTag {
   position: absolute;

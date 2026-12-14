@@ -9,6 +9,7 @@ import shared from './home.module.css'
 import styles from './About.module.css'
 import { IpodVoice } from './IpodVoice'
 import { Earpods } from './Earpods'
+import { EmptyWallet } from './EmptyWallet'
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the typed note is off for now, kept for later
 /** The typed note beside the ID card. OVĚŘIT: přepiš si to vlastními slovy. */
@@ -59,6 +60,8 @@ export async function About() {
       <figure className={styles.walletWrap} data-reveal="" data-cloud-perch="wallet">
         {/* eslint-disable-next-line @next/next/no-img-element -- a cut-out photo */}
         <img className={styles.wallet} src="/photos/wallet-v3.webp" alt={typo(about.caption)} width={1903} height={1158} loading="lazy" />
+        {/* easter egg: shake it ten times */}
+        <EmptyWallet />
         {/* an Instagram-style tag over my head on the photo */}
         <a className={styles.igTag} href="https://www.instagram.com/fajlajpos/" target="_blank" rel="noopener noreferrer">
           @fajlajpos
