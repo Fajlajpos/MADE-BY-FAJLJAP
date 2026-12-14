@@ -76,87 +76,10 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
             </h1>
           </header>
 
-          <div className={styles.folder}>
-            <span className={styles.folderTab} aria-hidden="true">
-              FAJLAJP
-            </span>
-
-            {/* left: the mugshot, clipped on */}
-            <div className={`${styles.paper} ${styles.paperPhoto}`}>
-              <figure className={styles.mugPhoto}>
-                <Image src={rec.photo.src} alt={rec.photo.alt} fill priority sizes="(min-width: 1024px) 26rem, 80vw" className={styles.mugImg} />
-                <figcaption className={styles.mugTag}>{rec.file}</figcaption>
-              </figure>
-              <svg className={styles.clip} viewBox="0 0 30 90" aria-hidden="true">
-                <path
-                  d="M9 30 V10 a6 6 0 0 1 12 0 V70 a9 9 0 0 1 -18 0 V22"
-                  fill="none"
-                  stroke="url(#clipChrome)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <defs>
-                  <linearGradient id="clipChrome" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#8b8e96" />
-                    <stop offset="0.5" stopColor="#f4f5f8" />
-                    <stop offset="1" stopColor="#6c6f77" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <span className={styles.stamp} aria-hidden="true">
-                {rec.stamp}
-              </span>
-            </div>
-
-            {/* right: the typed file */}
-            <div className={`${styles.paper} ${styles.paperFile}`}>
-              <p className={styles.fileNo}>{rec.file}</p>
-
-              <section aria-labelledby="spis-udaje">
-                <h2 id="spis-udaje" className={styles.typedHead}>
-                  {rec.factsHead}
-                </h2>
-                <dl className={styles.typedList}>
-                  {rec.facts.map((it) => (
-                    <div key={it.k} className={styles.typedRow}>
-                      <dt>{it.k}:</dt>
-                      <dd>{typo(it.v)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-
-              <section aria-labelledby="spis-obvineni">
-                <h2 id="spis-obvineni" className={styles.typedHead}>
-                  {rec.chargesHead}
-                </h2>
-                <ol className={styles.chargeList} role="list">
-                  {rec.charges.map((c, k) => (
-                    <li key={k}>
-                      <span className={styles.para} aria-hidden="true">
-                        § {k + 1}
-                      </span>
-                      {typo(c)}
-                    </li>
-                  ))}
-                </ol>
-              </section>
-
-              <section aria-labelledby="spis-znameni">
-                <h2 id="spis-znameni" className={styles.typedHead}>
-                  {rec.marksHead}
-                </h2>
-                <dl className={styles.typedList}>
-                  {rec.marks.map((it) => (
-                    <div key={it.k} className={styles.typedRow}>
-                      <dt>{it.k}:</dt>
-                      <dd>{typo(it.v)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            </div>
-          </div>
+          {/* the case folder, open on the desk: the mugshot and the evidence (one picture) */}
+          <figure className={styles.folderShot}>
+            <Image src={rec.folder.src} alt={rec.folder.alt} width={2332} height={1436} priority sizes="(min-width: 1024px) 960px, 96vw" />
+          </figure>
 
           <div className={styles.caseStory}>
             {track.story.map((p, k) => (
@@ -164,6 +87,55 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
                 {typo(p)}
               </p>
             ))}
+          </div>
+
+          {/* the typed file, a sheet out of the folder */}
+          <div className={`${styles.paper} ${styles.paperFile}`}>
+            <p className={styles.fileNo}>{rec.file}</p>
+
+            <section aria-labelledby="spis-udaje">
+              <h2 id="spis-udaje" className={styles.typedHead}>
+                {rec.factsHead}
+              </h2>
+              <dl className={styles.typedList}>
+                {rec.facts.map((it) => (
+                  <div key={it.k} className={styles.typedRow}>
+                    <dt>{it.k}:</dt>
+                    <dd>{typo(it.v)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <section aria-labelledby="spis-obvineni">
+              <h2 id="spis-obvineni" className={styles.typedHead}>
+                {rec.chargesHead}
+              </h2>
+              <ol className={styles.chargeList} role="list">
+                {rec.charges.map((c, k) => (
+                  <li key={k}>
+                    <span className={styles.para} aria-hidden="true">
+                      § {k + 1}
+                    </span>
+                    {typo(c)}
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section aria-labelledby="spis-znameni">
+              <h2 id="spis-znameni" className={styles.typedHead}>
+                {rec.marksHead}
+              </h2>
+              <dl className={styles.typedList}>
+                {rec.marks.map((it) => (
+                  <div key={it.k} className={styles.typedRow}>
+                    <dt>{it.k}:</dt>
+                    <dd>{typo(it.v)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
 
           <aside className={styles.verdict} aria-labelledby="spis-poznamka">

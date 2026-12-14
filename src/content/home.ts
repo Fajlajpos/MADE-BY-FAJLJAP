@@ -208,7 +208,10 @@ export const home = {
           ],
           /** the intro as my police record: the mugshot, the file, what I'm "charged with" */
           record: {
-            photo: { src: '/photos/mugshot.webp', alt: 'FAJLAJP na policejní fotce s tabulkou „Nejlepší weby“' },
+            folder: {
+              src: '/photos/spis-v2.webp',
+              alt: 'Otevřený policejní spis: vlevo FAJLAJP na fotce u výškové zdi s tabulkou „Nejlepší weby“ a razítkem „Na svobodě“, vpravo důkazní materiál, fotky notebooku u práce a účtenky v sáčku',
+            },
             file: 'Spis č. N-0415',
             stamp: 'Pořád na svobodě',
             factsHead: 'Osobní údaje',

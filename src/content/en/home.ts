@@ -178,7 +178,10 @@ export const home: typeof cs = {
             "The glasses? I wear them because of the monitor. At least that's what I tell everyone.",
           ],
           record: {
-            photo: { src: '/photos/mugshot.webp', alt: 'FAJLAJP in a mugshot holding a board that says “Best websites”' },
+            folder: {
+              src: '/photos/spis-v2.webp',
+              alt: 'An open police case file: on the left FAJLAJP in a mugshot against a height chart, holding a board that says “Best websites”, stamped “At large”; on the right the evidence, photos of a laptop at work and receipts in a bag',
+            },
             file: 'File no. N-0415',
             stamp: 'Still at large',
             factsHead: 'Personal details',
