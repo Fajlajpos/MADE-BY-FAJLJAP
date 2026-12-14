@@ -1,6 +1,12 @@
 /* A track page: the "now playing" head, then what the track is made of (photos, a timeline,
    progress bars, my day or facts), then previous / next like on the player. */
 
+/* just clear of the fixed header, not a whole section's gap (doubled class: the shared
+   .section padding loads later and would win otherwise) */
+.page.page {
+  padding-top: calc(var(--header-h) + var(--space-3));
+}
+
 .page {
   display: grid;
   gap: var(--space-8);
@@ -1099,4 +1105,39 @@
   .noteSheet:hover {
     rotate: 0deg;
   }
+}
+
+/* the file's title line at the top: the number typed big, a red stamp, a rule under it */
+.fileTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: calc(var(--space-4) * -1);
+  padding-bottom: var(--space-5);
+  border-bottom: 1.5px solid rgb(255 255 255 / 0.14);
+}
+
+.fileTitleNo {
+  font-family: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  font-size: clamp(1.6rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.secretStamp {
+  padding: 0.3em 0.75em;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  font-family: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e0483f;
+  rotate: -6deg;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

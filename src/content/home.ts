@@ -221,6 +221,8 @@ export const home = {
             questions: ['Jak ses k tomu dostal?', 'Kdo ti s tím pomáhá?', 'A kdy na tom děláš?'],
             quoteHead: 'Výrok, kterej si zapamatujeme',
             verdictStamp: 'Doporučeno',
+            /** the red stamp on the file's title line, top of the page */
+            secret: 'Přísně tajné',
             quote: 'A ty brýle? Ty nosím kvůli monitoru. Aspoň to tak všem říkám.',
             noteHead: 'Poznámka vyšetřovatele',
             note: 'Podezřelý je nebezpečně dobrej v tom, co dělá. Nekouše, na zprávy odpovídá a s klienty se baví normálně. Doporučujeme ozvat se mu dřív, než ho najde konkurence.',

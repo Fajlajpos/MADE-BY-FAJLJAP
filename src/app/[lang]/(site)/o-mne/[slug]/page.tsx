@@ -53,7 +53,8 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
 
   return (
     <article className={`${shared.section} ${styles.page}`} data-kind={track.kind} aria-labelledby="skladba-title">
-      <Link href={base} className={styles.back}>
+      {/* back to the iPod and its playlist on the home page */}
+      <Link href={`${rootOf(lang)}#o-mne`} className={styles.back}>
         <Arrow className={styles.backIcon} />
         {t.backList}
       </Link>
@@ -62,6 +63,12 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
           statement with the one line worth quoting, then the investigator's note */}
       {rec && (
         <>
+          {/* the file's title line, like the cover of a case file: its number, stamped secret */}
+          <div className={styles.fileTitle} aria-hidden="true">
+            <span className={styles.fileTitleNo}>{rec.file}</span>
+            <span className={styles.secretStamp}>{rec.secret}</span>
+          </div>
+
           <div className={styles.case}>
             <header className={styles.caseIntro}>
               <p className={styles.meta}>

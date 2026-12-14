@@ -189,6 +189,8 @@ export const home: typeof cs = {
             questions: ['How did you get into this?', 'Who helps you with it?', 'And when do you work on it?'],
             quoteHead: "The line we'll remember",
             verdictStamp: 'Recommended',
+            /** the red stamp on the file's title line, top of the page */
+            secret: 'Top secret',
             quote: "The glasses? I wear them because of the monitor. At least that's what I tell everyone.",
             noteHead: "Investigator's note",
             note: "The suspect is dangerously good at what he does. Doesn't bite, answers messages and talks to clients like a normal person. We recommend getting in touch before the competition finds him.",
