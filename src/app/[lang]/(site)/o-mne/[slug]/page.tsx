@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Arrow } from '@/components/ui/Arrow'
-import { getContent, LANGS } from '@/content'
+import { getContent, LANGS, rootOf } from '@/content'
 import { content } from '@/content/server'
 import { typo } from '@/lib/typo/czech'
 import shared from '@/features/home/home.module.css'
@@ -47,7 +47,9 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
   const items: Item[] = track.items
   const num = String(i + 1).padStart(2, '0')
   const intro = track.kind === 'photos'
-  const cover = photos.find((ph) => ph.src)
+  // with a police record, the mugshot is the cover and every photo goes in the row under it
+  const rec = 'record' in track ? track.record : undefined
+  const cover = rec ? undefined : photos.find((ph) => ph.src)
 
   return (
     <article className={`${shared.section} ${styles.page}`} data-kind={track.kind} aria-labelledby="skladba-title">
@@ -56,8 +58,129 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
         {t.backList}
       </Link>
 
+      {/* the intro as my police record: an open case folder on the desk — the mugshot clipped
+          to the left sheet, the typed file on the right; my story under it */}
+      {rec && (
+        <>
+          <header className={styles.caseHead}>
+            <p className={styles.meta}>
+              <span className={styles.eq} aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
+              {t.chapter} {num} / {String(now.tracks.length).padStart(2, '0')} · {track.len}
+            </p>
+            <h1 id="skladba-title" className={`${shared.h2} ${styles.title}`}>
+              {typo(track.title)}
+            </h1>
+          </header>
+
+          <div className={styles.folder}>
+            <span className={styles.folderTab} aria-hidden="true">
+              FAJLAJP
+            </span>
+
+            {/* left: the mugshot, clipped on */}
+            <div className={`${styles.paper} ${styles.paperPhoto}`}>
+              <figure className={styles.mugPhoto}>
+                <Image src={rec.photo.src} alt={rec.photo.alt} fill priority sizes="(min-width: 1024px) 26rem, 80vw" className={styles.mugImg} />
+                <figcaption className={styles.mugTag}>{rec.file}</figcaption>
+              </figure>
+              <svg className={styles.clip} viewBox="0 0 30 90" aria-hidden="true">
+                <path
+                  d="M9 30 V10 a6 6 0 0 1 12 0 V70 a9 9 0 0 1 -18 0 V22"
+                  fill="none"
+                  stroke="url(#clipChrome)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <defs>
+                  <linearGradient id="clipChrome" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stopColor="#8b8e96" />
+                    <stop offset="0.5" stopColor="#f4f5f8" />
+                    <stop offset="1" stopColor="#6c6f77" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span className={styles.stamp} aria-hidden="true">
+                {rec.stamp}
+              </span>
+            </div>
+
+            {/* right: the typed file */}
+            <div className={`${styles.paper} ${styles.paperFile}`}>
+              <p className={styles.fileNo}>{rec.file}</p>
+
+              <section aria-labelledby="spis-udaje">
+                <h2 id="spis-udaje" className={styles.typedHead}>
+                  {rec.factsHead}
+                </h2>
+                <dl className={styles.typedList}>
+                  {rec.facts.map((it) => (
+                    <div key={it.k} className={styles.typedRow}>
+                      <dt>{it.k}:</dt>
+                      <dd>{typo(it.v)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+
+              <section aria-labelledby="spis-obvineni">
+                <h2 id="spis-obvineni" className={styles.typedHead}>
+                  {rec.chargesHead}
+                </h2>
+                <ol className={styles.chargeList} role="list">
+                  {rec.charges.map((c, k) => (
+                    <li key={k}>
+                      <span className={styles.para} aria-hidden="true">
+                        § {k + 1}
+                      </span>
+                      {typo(c)}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <section aria-labelledby="spis-znameni">
+                <h2 id="spis-znameni" className={styles.typedHead}>
+                  {rec.marksHead}
+                </h2>
+                <dl className={styles.typedList}>
+                  {rec.marks.map((it) => (
+                    <div key={it.k} className={styles.typedRow}>
+                      <dt>{it.k}:</dt>
+                      <dd>{typo(it.v)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            </div>
+          </div>
+
+          <div className={styles.caseStory}>
+            {track.story.map((p, k) => (
+              <p key={k} className={k === 0 ? styles.first : styles.text}>
+                {typo(p)}
+              </p>
+            ))}
+          </div>
+
+          <aside className={styles.verdict} aria-labelledby="spis-poznamka">
+            <h2 id="spis-poznamka" className={styles.typedHead}>
+              {rec.noteHead}
+            </h2>
+            <p className={styles.verdictText}>{typo(rec.note)}</p>
+            <Link href={`${rootOf(lang)}#kontakt`} className={styles.cta}>
+              {rec.cta}
+              <Arrow className={styles.ctaIcon} />
+            </Link>
+          </aside>
+        </>
+      )}
+
       {/* the intro: my record. The sleeve on the left, the liner notes on the right */}
-      {intro && cover && (
+      {intro && !rec && cover && (
         <div className={styles.record}>
           <figure className={styles.sleeveWrap}>
             <span className={styles.vinyl} aria-hidden="true">

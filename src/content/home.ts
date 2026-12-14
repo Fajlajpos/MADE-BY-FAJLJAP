@@ -198,10 +198,47 @@ export const home = {
           title: 'Kdo jsem',
           note: 'FAJLAJP. Jeden člověk, celá práce',
           len: 'intro',
+          // OVĚŘIT: provizorní text, přepiš si ho vlastními slovy (hlavně to, co je o tobě)
           story: [
-            'Jsem FAJLAJP a dělám weby, e-shopy a appky. Sám, bez agentury a bez přeposílání mailů mezi pěti lidma.',
-            'Všechno, co ode mě dostaneš, jsem udělal já. Takže vím, kde co je, a když se něco rozbije, vím, kam sáhnout.',
+            'Jmenuju se FAJLAJP. Teda v občance mám napsaný něco jinýho, ale tohle se líp pamatuje a hezčí se to píše do patičky webu.',
+            'K webům jsem se dostal tak, že jsem chtěl vědět, jak funguje jeden web, kterej se mi líbil. Tak jsem ho rozebral, rozbil a pak tři dny skládal zpátky. Od tý doby to dělám pořád, jen už to většinou skládám rovnou dobře.',
+            'Všechno dělám sám. Návrh, kód, texty i opravy ve dvě ráno. Nemám kolegu, na kterýho bych to hodil, takže když mi napíšeš, odpovídám ti já, a ne nějakej formulář s automatickou odpovědí.',
+            'Nejlíp mi to jde večer, když je ticho a nikdo nic nechce. Přes den piju kafe, odpovídám na zprávy a tvářím se, že mám režim.',
+            'A ty brýle? Ty nosím kvůli monitoru. Aspoň to tak všem říkám.',
           ],
+          /** the intro as my police record: the mugshot, the file, what I'm "charged with" */
+          record: {
+            photo: { src: '/photos/mugshot.webp', alt: 'FAJLAJP na policejní fotce s tabulkou „Nejlepší weby“' },
+            file: 'Spis č. N-0415',
+            stamp: 'Pořád na svobodě',
+            factsHead: 'Osobní údaje',
+            facts: [
+              { k: 'Přezdívka', v: 'FAJLAJP' },
+              { k: 'Výška', v: 'podle zdi kolem 6′1″, s vlasama' },
+              // OVĚŘIT: od kdy děláš weby (na tabulce je EST. 2020)
+              { k: 'Činný od', v: '2020' },
+              { k: 'Naposledy spatřen', v: 'u stolu, ve 2 ráno' },
+              { k: 'Stav', v: 'bere nový zakázky' },
+            ],
+            chargesHead: 'Obvinění',
+            charges: [
+              'Výroba webů, který dopadly líp, než klient čekal',
+              'Opakovaný ponocování s notebookem na klíně',
+              'Nadměrná spotřeba kafe (ve spojení s bodem 2)',
+              'Posouvání jednoho tlačítka o pixel doleva a zase zpátky',
+              'Odpovídání na zprávy rychlejc, než je zdrávo',
+            ],
+            marksHead: 'Zvláštní znamení',
+            marks: [
+              { k: 'Brýle', v: 'chromový, nesundává je ani v noci' },
+              { k: 'Vlasy', v: 'kudrnatý, hřeben nevlastní' },
+              { k: 'Na krku', v: 'řetízek' },
+              { k: 'Na ruce', v: 'hodinky, podle kterejch ví, že je zase pozdě' },
+            ],
+            noteHead: 'Poznámka vyšetřovatele',
+            note: 'Podezřelý je nebezpečně dobrej v tom, co dělá. Nekouše, na zprávy odpovídá a s klienty se baví normálně. Doporučujeme ozvat se mu dřív, než ho najde konkurence.',
+            cta: 'Napsat podezřelýmu',
+          },
           // OVĚŘIT: popisky fotek; prázdné src = místo na další fotku
           photos: [
             { src: '/photos/o-mne.webp', alt: 'Já', caption: 'Zima 2026' },

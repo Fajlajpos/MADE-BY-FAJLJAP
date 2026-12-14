@@ -1,6 +1,42 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
+
+/**
+ * Any page but the home page: no flight, it just sits small in the bottom-right corner, out of
+ * the way, glowing softly (no light thrown on the page, no shadow). Returns the cleanup.
+ */
+function park(el: HTMLElement, light: HTMLElement | null, spill: HTMLElement | null, shadow: HTMLElement | null) {
+  const place = () => {
+    const vw = window.innerWidth
+    const vh = window.innerHeight
+    const w = vw < 768 ? 84 : 120
+    const img = el.querySelector('img')
+    const aspect = img?.naturalWidth ? img.naturalHeight / img.naturalWidth : 0.8
+    el.style.width = `${w}px`
+    el.style.transform = `translate3d(${vw - w - (vw < 768 ? 12 : 24)}px, ${vh - w * aspect - (vw < 768 ? 12 : 20)}px, 0)`
+    el.style.opacity = '1'
+  }
+  place()
+  if (light) {
+    light.style.opacity = '0.55'
+    light.style.transform = ''
+  }
+  if (spill) spill.style.opacity = '0'
+  if (shadow) shadow.style.opacity = '0'
+  const tilt = el.firstElementChild as HTMLElement | null
+  if (tilt) tilt.style.rotate = '0deg'
+  window.addEventListener('resize', place)
+  // the photo may not be loaded yet: its real proportions, once it is
+  const img = el.querySelector('img')
+  img?.addEventListener('load', place)
+  return () => {
+    window.removeEventListener('resize', place)
+    img?.removeEventListener('load', place)
+    el.style.opacity = '0'
+  }
+}
 
 /**
  * A point of the flight. `page`: `top` is in page coordinates (it sits on something and scrolls
@@ -57,10 +93,17 @@ export function CloudBuddy() {
   const spill = useRef<HTMLDivElement>(null)
   const shadow = useRef<HTMLDivElement>(null)
 
+  // it lives in the site's layout, which stays when you move to another page: start over on
+  // every page (before, it kept flying to the home page's spots, right over the new page)
+  const pathname = usePathname()
+
   useEffect(() => {
     const el = ref.current
+    const spillEl = spill.current
+    const shadowEl = shadow.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const slot = document.querySelector<HTMLElement>('[data-cloud-slot]')
-    if (!el || !slot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!slot) return park(el, light.current, spill.current, shadow.current)
     document.documentElement.dataset.cloudFlying = ''
 
     let stops: Stop[] = []
@@ -411,8 +454,12 @@ export function CloudBuddy() {
       window.removeEventListener('pointerdown', onDown)
       rims.forEach((r) => r.rim.remove())
       delete document.documentElement.dataset.cloudFlying
+      // hand the next page a clean slate
+      el.style.opacity = '0'
+      if (spillEl) spillEl.style.opacity = '0'
+      if (shadowEl) shadowEl.style.opacity = '0'
     }
-  }, [])
+  }, [pathname])
 
   return (
     <>
