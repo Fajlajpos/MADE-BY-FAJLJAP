@@ -30,11 +30,15 @@
 
 .mail {
   /* a thumb-sized target: taller than its line, without moving the text */
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   padding-block: 0.6rem;
   margin-block: -0.6rem;
-  font-size: var(--fs-body);
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
   font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 0.25em;
@@ -45,16 +49,43 @@
   text-decoration-color: var(--fg);
 }
 
+.mailArrow {
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.mail:hover .mailArrow,
+.mail:focus-visible .mailArrow {
+  transform: translateX(4px);
+}
+
 .col {
   min-width: 0;
 }
 
 .colTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-bottom: var(--space-3);
   font-size: var(--fs-label);
   font-weight: 500;
   letter-spacing: var(--tracking-label);
   color: var(--fg-subtle);
+}
+
+/* a short chrome tick in front of each column title */
+.colTitle::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--fg-subtle), transparent);
 }
 
 .list {
@@ -70,8 +101,16 @@
   gap: var(--space-3);
   min-height: 44px;
   color: var(--fg-muted);
-  text-decoration: none;
-  transition: color var(--dur-fast) var(--ease-out);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-base) var(--ease-out);
+}
+
+.link:hover {
+  text-decoration-color: var(--line-strong);
 }
 
 .link:hover,
@@ -303,3 +342,5 @@
     drop-shadow(0 5px 6px rgb(0 0 0 / 0.45));
   pointer-events: none;
 }
+
+

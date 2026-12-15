@@ -24,7 +24,10 @@ export async function Footer() {
         <div className={styles.lead}>
           <p className={styles.statement}>{typo(t.statement)}</p>
           <a className={styles.mail} href={`mailto:${site.contact.email}`}>
-            {site.contact.email}
+            <span>{site.contact.email}</span>
+            <svg className={styles.mailArrow} viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
           </a>
         </div>
 
