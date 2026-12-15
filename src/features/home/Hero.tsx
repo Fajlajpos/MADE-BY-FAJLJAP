@@ -14,6 +14,32 @@ import styles from './Hero.module.css'
  * short notes on either side, the intro and the way on at the bottom. The chrome cluster stays
  * behind, at the sides.
  */
+/** The chrome sparkles round the title: [left %, top %, size px, delay s]. From the 7th on only on a wide screen. */
+const SPARKLES: [number, number, number, number][] = [
+  [16, 2, 22, 0],
+  [82, 10, 14, 1.2],
+  [8, 28, 10, 2.4],
+  [90, 26, 16, 3.6],
+  [48, -4, 12, 0.6],
+  [30, 46, 9, 3],
+  [70, 44, 11, 1.8],
+  [3, 8, 13, 4.2],
+  [96, 4, 9, 0.3],
+  [24, 20, 8, 2.1],
+  [62, 18, 10, 3.9],
+  [86, 52, 14, 1.5],
+  [12, 56, 12, 2.7],
+  [40, 8, 7, 4.5],
+  [54, 30, 9, 1.1],
+  [76, 2, 12, 2.9],
+  [20, 36, 10, 4],
+  [92, 40, 8, 0.9],
+  [5, 44, 9, 3.3],
+  [58, 6, 8, 2.2],
+  [34, 0, 11, 3.7],
+  [100, 18, 11, 1.7],
+]
+
 export async function Hero() {
   const { home, getSlot, ui } = await content()
   const { hero } = home
@@ -28,6 +54,13 @@ export async function Hero() {
         </div>
 
         <div className={styles.stage}>
+          {/* small chrome sparkles around the title, twinkling one after another */}
+          <span className={styles.sparkles} aria-hidden="true">
+            {SPARKLES.map(([x, y, s, d], i) => (
+              <i key={i} data-far={i >= 6 || undefined} style={{ left: `${x}%`, top: `${y}%`, ['--s' as string]: `${s}px`, animationDelay: `${d}s` }} />
+            ))}
+          </span>
+
           <h1 id="hero-title" className={styles.arch}>
             <span className="visually-hidden">{hero.arch.join(' ')} – {ui.hero.label}</span>
             <ArchTitle />
@@ -69,6 +102,8 @@ export async function Hero() {
               {hero.ctaSecondary}
             </a>
           </div>
+          {/* the way down: a thin line with a light running along it */}
+          <span className={styles.scrollCue} aria-hidden="true" />
         </div>
       </div>
     </section>

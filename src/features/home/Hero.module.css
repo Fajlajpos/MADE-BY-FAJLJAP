@@ -541,3 +541,117 @@
     animation: none;
   }
 }
+
+/* ── small details ───────────────────────────────── */
+
+/* the tag at the top: a small pill of glass with a green "available" light */
+.top p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem 0.45rem 0.75rem;
+  border-radius: 99px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.top p::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7dffb0;
+  box-shadow: 0 0 8px rgb(125 255 176 / 0.8);
+}
+
+/* chrome sparkles: four-pointed stars in the title's chrome, scattered round the arch */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sparkles i {
+  position: absolute;
+  width: var(--s, 18px);
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 12%, rgb(255 255 255 / 0) 40%),
+    linear-gradient(180deg, #ffffff 0%, #dcdee3 42%, #7d8089 50%, #c4c6cc 70%, #f2f3f5 100%);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  filter: drop-shadow(0 0 6px rgb(255 255 255 / 0.6));
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkles i {
+    animation: twinkle 4.8s ease-in-out infinite backwards;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    scale: 0.5;
+    rotate: 0deg;
+  }
+  50% {
+    opacity: 0.95;
+    scale: 1;
+    rotate: 45deg;
+  }
+}
+
+/* on a phone fewer of them, and smaller */
+@media (max-width: 759px) {
+  .sparkles i {
+    width: calc(var(--s) * 0.7);
+  }
+
+  .sparkles i[data-far] {
+    display: none;
+  }
+}
+
+/* the way down: a short vertical line, a light running down it */
+.scrollCue {
+  position: relative;
+  width: 1px;
+  height: 2.75rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0));
+}
+
+.scrollCue::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), #fff);
+  translate: 0 -100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scrollCue::after {
+    animation: cueRun 2.2s var(--ease-in-out) 1.5s infinite;
+  }
+}
+
+@keyframes cueRun {
+  to {
+    translate: 0 260%;
+  }
+}
+
+@media (max-width: 759px) {
+  .scrollCue {
+    height: 2rem;
+  }
+}
