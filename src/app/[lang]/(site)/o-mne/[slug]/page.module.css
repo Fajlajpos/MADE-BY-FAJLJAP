@@ -841,23 +841,20 @@
   border-top: 1px solid rgb(255 255 255 / 0.08);
 }
 
-/* paper: warm off-white with a fine fibre texture, lit from the top-left, a soft lift off the
-   desk and a shadow that deepens toward the bottom-right corner (it curls up a little there) */
+/* paper: a real photographed sheet, crumpled and smoothed out again (public/textures/*-paper.webp,
+   baked by scripts/bake-paper.cjs from ambientCG's Paper003, CC0): relit from the top-left so
+   its creases show, warmed and aged, its left and right sides torn. The torn sides are see-through,
+   so its shadow is a drop-shadow that follows them, not a box. */
 .sheet,
 .noteSheet {
-  --typewriter: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  --typewriter: var(--font-typewriter), 'Courier New', Courier, ui-monospace, monospace;
   position: relative;
   color: #23221f;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
-    radial-gradient(140% 90% at 0% 0%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 55%),
-    linear-gradient(180deg, #f4efe3, #ebe4d4);
-  box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.25),
-    0 6px 12px -4px rgb(0 0 0 / 0.5),
-    /* the bottom-right corner curls up a little: its shadow reaches further out */
-    18px 26px 24px -18px rgb(0 0 0 / 0.9),
-    0 40px 60px -30px rgb(0 0 0 / 0.95);
+  background: url('/textures/sheet-paper.webp') center / 100% 100% no-repeat;
+  filter:
+    drop-shadow(0 1px 1px rgb(0 0 0 / 0.35))
+    drop-shadow(0 10px 14px rgb(0 0 0 / 0.5))
+    drop-shadow(10px 30px 30px rgb(0 0 0 / 0.55));
 }
 
 .sheet {
@@ -867,37 +864,64 @@
   rotate: -0.6deg;
 }
 
-/* a paper clip over the top edge, slightly in front */
-.paperClip {
+/* the paper clip (PaperClip.tsx): over the top edge, its wire casting a small shadow on the
+   paper; its svg starts 30px above the sheet */
+.clip {
   position: absolute;
   left: 9%;
-  top: -18px;
+  top: -30px;
   z-index: 2;
-  width: 26px;
-  height: 78px;
-  filter: drop-shadow(1px 2px 1.5px rgb(0 0 0 / 0.4));
+  width: 40px;
+  height: 118px;
+  rotate: -4deg;
+  filter: drop-shadow(1.5px 3px 1.5px rgb(40 30 10 / 0.45));
 }
 
-/* a ring from a coffee mug, top-right: a faint brown edge, darker where the cup sat longest */
+.clipRight {
+  left: auto;
+  right: 12%;
+  rotate: 5deg;
+}
+
+.wireEdge,
+.wireSteel,
+.wireShine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the wire's dark outline */
+.wireEdge {
+  stroke: #4c4f57;
+  stroke-width: 3.6;
+}
+
+/* the steel: a cool grey, lighter than its edge */
+.wireSteel {
+  stroke: #b9bcc4;
+  stroke-width: 2.4;
+}
+
+/* the polish: a thin white line along the wire, off-centre toward the light */
+.wireShine {
+  stroke: #ffffff;
+  stroke-width: 0.8;
+  opacity: 0.85;
+  transform: translate(-0.6px, -0.3px);
+}
+
+/* a ring from a coffee mug, top-right: two uneven rims, darker on one side, a small drip */
 .coffee {
   position: absolute;
-  right: 6%;
-  top: 5%;
-  width: clamp(6rem, 16vw, 8.5rem);
+  right: 5%;
+  top: 3%;
+  width: clamp(7rem, 18vw, 9.5rem);
   aspect-ratio: 1;
-  border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(
-    closest-side,
-    transparent 78%,
-    rgb(140 90 40 / 0.1) 84%,
-    rgb(120 75 30 / 0.28) 92%,
-    rgb(140 90 40 / 0.12) 96%,
-    transparent 100%
-  );
-  -webkit-mask-image: conic-gradient(from 40deg, #000 0 70%, rgb(0 0 0 / 0.25) 80%, #000 92%);
-  mask-image: conic-gradient(from 40deg, #000 0 70%, rgb(0 0 0 / 0.25) 80%, #000 92%);
-  rotate: 20deg;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20200%20200%27%3E%3Cdefs%3E%3Cfilter%20id%3D%27w%27%20x%3D%27-20%25%27%20y%3D%27-20%25%27%20width%3D%27140%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.035%27%20numOctaves%3D%272%27%20seed%3D%279%27%2F%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20scale%3D%279%27%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%27.6%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27g%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.6%27%20numOctaves%3D%272%27%20seed%3D%273%27%2F%3E%3CfeColorMatrix%20values%3D%270%200%200%200%200%20%200%200%200%200%200%20%200%200%200%200%200%20%200%200%200%20-1.4%201.25%27%2F%3E%3CfeComposite%20in%3D%27SourceGraphic%27%20operator%3D%27in%27%2F%3E%3C%2Ffilter%3E%3ClinearGradient%20id%3D%27l%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27rgb(110%2C66%2C24)%27%20stop-opacity%3D%27.2%27%2F%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27rgb(110%2C66%2C24)%27%20stop-opacity%3D%27.55%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27rgb(96%2C56%2C18)%27%20stop-opacity%3D%27.7%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20filter%3D%27url(%23w)%27%3E%3Cg%20filter%3D%27url(%23g)%27%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2778%27%20fill%3D%27none%27%20stroke%3D%27url(%23l)%27%20stroke-width%3D%273.2%27%2F%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2774%27%20fill%3D%27none%27%20stroke%3D%27rgb(120%2C74%2C28)%27%20stroke-opacity%3D%27.12%27%20stroke-width%3D%277%27%2F%3E%3Ccircle%20cx%3D%27106%27%20cy%3D%2797%27%20r%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27rgb(110%2C66%2C24)%27%20stroke-opacity%3D%27.08%27%20stroke-width%3D%271.4%27%20stroke-dasharray%3D%27120%2060%20200%2080%27%2F%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27100%27%20r%3D%2770%27%20fill%3D%27rgb(140%2C92%2C40)%27%20fill-opacity%3D%27.04%27%2F%3E%3Cpath%20d%3D%27M168%20142%20q6%2010%202%2018%27%20fill%3D%27none%27%20stroke%3D%27rgb(110%2C66%2C24)%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  rotate: 24deg;
 }
 
 .sheetHead {
@@ -963,11 +987,11 @@
   text-transform: uppercase;
 }
 
-/* the signature: a line, my scribble in blue ballpoint over it, the label under it */
+/* the signature: my name signed in blue ballpoint over the line, the label under it */
 .signLine {
   display: grid;
   justify-items: end;
-  gap: 0.25rem;
+  gap: 0;
   margin-top: var(--space-8);
   font-family: var(--typewriter);
   font-size: 0.8125rem;
@@ -975,22 +999,21 @@
 }
 
 .signature {
-  width: 11rem;
-  height: auto;
-  margin-bottom: -1.4rem;
-  rotate: -4deg;
+  margin: 0 1.2rem -1.1rem 0;
+  font-family: var(--font-signature), 'Brush Script MT', cursive;
+  font-size: clamp(2.6rem, 6vw, 3.4rem);
+  line-height: 1;
+  color: #1f3a8a;
+  rotate: -6deg;
+  /* a ballpoint: the ink pools a little at the edges of each stroke */
+  text-shadow:
+    0 0 0.6px rgb(20 40 120 / 0.7),
+    0.4px 0.3px 0 rgb(20 40 120 / 0.25);
+  opacity: 0.92;
+  mix-blend-mode: multiply;
 }
 
-.signature path {
-  fill: none;
-  stroke: #1f3d8f;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.9;
-}
-
-.signLine span {
+.signLabel {
   min-width: 13rem;
   padding-top: 0.4rem;
   border-top: 1px solid #23221f;
@@ -1052,16 +1075,23 @@
 
 .noteSheet {
   width: min(100%, 36rem);
+  /* a ruled index card: faint blue lines, a red one under the title, under the typing */
+  --rule: 1.65rem;
+  background:
+    linear-gradient(180deg, transparent 4.6rem, rgb(214 70 70 / 0.55) 4.6rem, rgb(214 70 70 / 0.55) calc(4.6rem + 1.5px), transparent calc(4.6rem + 1.5px)) center 0 / calc(100% - 3rem) 100% no-repeat,
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - 1px), rgb(90 130 200 / 0.3) calc(var(--rule) - 1px) var(--rule)) center calc(4.6rem + 0.35rem) / calc(100% - 3rem) calc(100% - 5.6rem) no-repeat,
+    url('/textures/card-paper.webp') center / 100% 100% no-repeat;
   padding: clamp(1.6rem, 5vw, 2.6rem);
   border-radius: 2px;
   rotate: 0.8deg;
 }
 
 .noteText {
-  margin: var(--space-4) 0 0;
+  margin: 1.35rem 0 0;
   font-family: var(--typewriter);
   font-size: 1rem;
-  line-height: 1.65;
+  /* typed on the card's lines */
+  line-height: var(--rule);
   color: #23221f;
   text-shadow: 0 0 0.5px rgb(35 34 31 / 0.6);
 }
@@ -1119,7 +1149,7 @@
 }
 
 .fileTitleNo {
-  font-family: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  font-family: var(--font-typewriter), 'Courier New', Courier, ui-monospace, monospace;
   font-size: clamp(1.6rem, 4.5vw, 3rem);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1131,7 +1161,7 @@
   padding: 0.3em 0.75em;
   border: 3px solid currentColor;
   border-radius: 6px;
-  font-family: 'Courier Prime', 'Courier New', Courier, ui-monospace, monospace;
+  font-family: var(--font-typewriter), 'Courier New', Courier, ui-monospace, monospace;
   font-size: clamp(0.9rem, 2vw, 1.2rem);
   font-weight: 700;
   letter-spacing: 0.12em;

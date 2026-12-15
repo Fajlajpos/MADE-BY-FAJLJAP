@@ -9,6 +9,7 @@ import { content } from '@/content/server'
 import { typo } from '@/lib/typo/czech'
 import shared from '@/features/home/home.module.css'
 import styles from './page.module.css'
+import { PaperClip } from './PaperClip'
 
 type Photo = { src: string; alt: string; caption: string }
 type Item = { k: string; v: string }
@@ -98,16 +99,7 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
             {/* my statement as a real typed record: a sheet of paper, clipped, a coffee ring on
                 it, questions and answers typed out, my signature at the bottom */}
             <div className={styles.sheet}>
-              <svg className={styles.paperClip} viewBox="0 0 30 90" aria-hidden="true">
-                <path d="M9 30 V10 a6 6 0 0 1 12 0 V70 a9 9 0 0 1 -18 0 V22" fill="none" stroke="url(#protocolClip)" strokeWidth="3" strokeLinecap="round" />
-                <defs>
-                  <linearGradient id="protocolClip" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#8b8e96" />
-                    <stop offset="0.5" stopColor="#f4f5f8" />
-                    <stop offset="1" stopColor="#6c6f77" />
-                  </linearGradient>
-                </defs>
-              </svg>
+              <PaperClip />
               <span className={styles.coffee} aria-hidden="true" />
 
               <header className={styles.sheetHead}>
@@ -131,10 +123,10 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
               </ol>
 
               <footer className={styles.signLine}>
-                <svg className={styles.signature} viewBox="0 0 220 70" aria-hidden="true">
-                  <path d="M6 48 C 20 10, 34 10, 30 46 S 44 60, 52 30 C 56 18, 62 52, 70 40 C 78 28, 84 46, 92 36 C 100 26, 104 50, 116 34 C 124 24, 132 46, 146 30 C 156 20, 160 40, 172 36 C 186 32, 196 30, 214 20" />
-                </svg>
-                <span>{rec.signature}</span>
+                <span className={styles.signature} aria-hidden="true">
+                  FAJLAJP
+                </span>
+                <span className={styles.signLabel}>{rec.signature}</span>
               </footer>
             </div>
 
@@ -149,6 +141,7 @@ export default async function TrackPage({ params }: PageProps<'/[lang]/o-mne/[sl
           {/* the investigator's note: a smaller sheet, stamped */}
           <aside className={styles.verdict} aria-labelledby="spis-poznamka">
             <div className={styles.noteSheet}>
+              <PaperClip className={styles.clipRight} />
               <span className={styles.verdictStamp} aria-hidden="true">
                 {rec.verdictStamp}
               </span>
