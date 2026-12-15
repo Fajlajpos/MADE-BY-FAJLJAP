@@ -5,6 +5,9 @@ import { typo } from '@/lib/typo/czech'
 import { ArchTitle } from './ArchTitle'
 import { HeroBubble } from './HeroBubble'
 import { HeroStage } from './HeroStage'
+import { HeroAtmos } from './HeroAtmos'
+import { HeroParallax } from './HeroParallax'
+import atmos from './HeroAtmos.module.css'
 import shared from './home.module.css'
 import styles from './Hero.module.css'
 
@@ -46,6 +49,8 @@ export async function Hero() {
   const sofa = getSlot('home.sofa')
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
+      <HeroAtmos />
+      <HeroParallax />
       <HeroStage />
 
       <div className={styles.inner}>
@@ -65,6 +70,13 @@ export async function Hero() {
             <span className="visually-hidden">{hero.arch.join(' ')} – {ui.hero.label}</span>
             <ArchTitle />
           </h1>
+
+          {/* the mist runs between the title and me: over the foot of the letters, behind the
+              cloud; and the light behind the cloud that lifts it out of the dark */}
+          <span className={atmos.weave} aria-hidden="true">
+            <i />
+          </span>
+          <span className={atmos.backlight} aria-hidden="true" />
 
           <div className={styles.photo} data-cloud-slot="">
             {/* faint in the hero (the flying copy brings it up in full as you scroll) */}
@@ -106,6 +118,8 @@ export async function Hero() {
           <span className={styles.scrollCue} aria-hidden="true" />
         </div>
       </div>
+
+      <HeroAtmos front />
     </section>
   )
 }

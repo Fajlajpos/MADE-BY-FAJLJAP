@@ -655,3 +655,8 @@
     height: 2rem;
   }
 }
+
+/* the cloud in front of the mist that runs between it and the title */
+.photo {
+  z-index: 2;
+}
