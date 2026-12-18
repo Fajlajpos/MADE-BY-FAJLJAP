@@ -12,8 +12,7 @@
    Every section from 02 on stands in the same dark room, lit from above: a wide soft light over
    the heading, and a cone falling from it. It runs past the
    section's top and bottom and fades out there, so neighbouring sections melt into each other
-   with no hard edge. The colour is the section's own (--sec-rgb, the same as the page's mood
-   light there), with a cool white core. */
+   with no hard edge. The colour is the same cool white everywhere (--sec-rgb). */
 
 .studio {
   --cool: 225 230 255;
@@ -31,8 +30,8 @@
     /* the softbox above the heading */
     radial-gradient(min(60%, 56rem) 26rem at max(30%, calc(50% - 22rem)) 26rem, rgb(var(--cool) / 0.08), rgb(var(--cool) / 0) 72%),
     /* the room's own colour, deep and low-key */
-    radial-gradient(min(70%, 70rem) 46rem at 62% 38rem, rgb(var(--sec-rgb) / 0.13), rgb(var(--sec-rgb) / 0) 72%),
-    radial-gradient(min(40%, 40rem) 30rem at 12% 80%, rgb(var(--sec-rgb) / 0.06), rgb(var(--sec-rgb) / 0) 70%);
+    radial-gradient(min(70%, 70rem) 46rem at 62% 38rem, rgb(var(--sec-rgb) / 0.07), rgb(var(--sec-rgb) / 0) 72%),
+    radial-gradient(min(40%, 40rem) 30rem at 12% 80%, rgb(var(--sec-rgb) / 0.035), rgb(var(--sec-rgb) / 0) 70%);
 }
 
 /* the light itself: a wide cone from above, blurred so it has no edges */
@@ -69,24 +68,9 @@
   }
 }
 
-/* the colour of each section's light (the same moods as the page's base tone) */
+/* one light down the whole page: the hero's cool white */
 .section {
-  --sec-rgb: 255 106 43;
-}
-
-.section:global(#co-delam),
-.section:global(#jak-to-probiha) {
-  --sec-rgb: 70 110 255;
-}
-
-.section:global(#prace),
-.section:global(#cenik),
-.section:global(#sleduj-me) {
-  --sec-rgb: 140 90 255;
-}
-
-.section:global(#o-mne) {
-  --sec-rgb: 255 80 40;
+  --sec-rgb: 225 230 255;
 }
 
 /* a section opens with a small chip: its number in an orange dot, then its name */

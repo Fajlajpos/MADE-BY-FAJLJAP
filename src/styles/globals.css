@@ -304,8 +304,10 @@ body::after {
   z-index: -1;
   pointer-events: none;
   opacity: 0.35;
-  background-image: radial-gradient(circle, rgb(220 214 255 / 0.22) 0.7px, transparent 1.2px);
-  background-size: 14px 14px;
+  /* one hard pixel per dot (a gradient dot has a soft, blurry edge); a 16px step lands on whole
+     pixels at 125 / 150 / 175 % display scaling too */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='8' y='8' width='1' height='1' fill='%23e6e8f5' fill-opacity='0.6' shape-rendering='crispEdges'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
   -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 100%);
   mask-image: radial-gradient(70% 60% at 50% 45%, #000 0%, transparent 100%);
 }
@@ -327,7 +329,7 @@ body::after {
   -webkit-mask-image: none;
   mask-image: none;
   z-index: -2;
-  opacity: 0.55;
+  opacity: 0.32;
 }
 
 /* Depth: a vignette fixed to the screen, over the dots but under the content. Clear in the
@@ -369,9 +371,9 @@ body::before {
 
   /* finer and quieter on a phone: smaller dots, closer together */
   body::after {
-    background-image: radial-gradient(circle, rgb(220 214 255 / 0.2) 0.45px, transparent 0.8px);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect x='4' y='4' width='0.7' height='0.7' fill='%23e6e8f5' fill-opacity='0.5' shape-rendering='crispEdges'/%3E%3C/svg%3E");
     background-size: 8px 8px;
-    opacity: 0.45;
+    opacity: 0.28;
   }
 }
 

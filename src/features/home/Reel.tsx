@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '@/lib/dom'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
 import { Slot3D } from '@/three/site/Slot3D'
+import { SkyClouds } from './SkyClouds'
 import shared from './home.module.css'
 import styles from './Reel.module.css'
 import { useChromeRim } from './ArchTitle'
@@ -128,6 +129,7 @@ export function Reel() {
 
   return (
     <section id="video" className={shared.section} aria-labelledby="video-title">
+      <SkyClouds place="video" />
       <header className={styles.head}>
         <p className={`${shared.label} ${styles.label}`} data-reveal="">
           <b>{reel.index}</b> {reel.label}

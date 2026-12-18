@@ -4,6 +4,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { content } from '@/content/server'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
+import { SkyClouds } from './SkyClouds'
 import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './About.module.css'
@@ -36,6 +37,7 @@ export async function About() {
   return (
     <section id="o-mne" className={`${shared.section} ${styles.section}`} aria-labelledby="o-mne-title">
       <Studio />
+      <SkyClouds place="about" />
       <header className={styles.head}>
         <p className={shared.label} data-reveal="">
           <b>{about.index}</b> {about.label}

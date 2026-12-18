@@ -4,6 +4,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { content } from '@/content/server'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
+import { SkyClouds } from './SkyClouds'
 import { Studio } from './Studio'
 import { SocialTilt } from './SocialTilt'
 import shared from './home.module.css'
@@ -112,6 +113,7 @@ export async function Social() {
   return (
     <section id="sleduj-me" className={`${shared.section} ${styles.section}`} aria-labelledby="sleduj-title">
       <Studio />
+      <SkyClouds place="social" />
       <header className={styles.head}>
         <p className={styles.label} data-reveal="">
           @{s.handle} · {s.label}

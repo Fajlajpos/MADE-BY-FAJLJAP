@@ -5,6 +5,7 @@ import type { Service } from '@/content/home'
 import { Words } from '@/components/fx/Words'
 import { typo } from '@/lib/typo/czech'
 import { ServiceMock, type ServiceMockKind } from './ServiceMock'
+import { SkyClouds } from './SkyClouds'
 import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Services.module.css'
@@ -35,6 +36,7 @@ export async function Services() {
   return (
     <section id="co-delam" className={shared.section} aria-labelledby="co-delam-title">
       <Studio />
+      <SkyClouds place="services" />
       <header className={styles.head} data-cloud-perch="services">
         <p className={shared.label} data-reveal="">
           <b>{services.index}</b> {services.label}

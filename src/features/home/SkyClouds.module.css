@@ -1,0 +1,266 @@
+/* Clouds down the page (SkyClouds.tsx). Each one: --x place, --w size (both in vw, the layer is as
+   wide as the screen), --y from the section's top, --light (further = darker), --rise how much
+   faster than the page it comes up. Under text the light stays at 0.3 or less, so it reads. */
+
+.sky {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  z-index: -1;
+  width: 100vw;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+}
+
+.cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(var(--light));
+  transform-origin: 50% 100%;
+  scale: var(--flip, 1) var(--tall, 1);
+}
+
+/* video: the hero's clouds running over the edge */
+.sky[data-place='video'] .cloud:nth-child(1) {
+  --x: -13vw;
+  --y: -27rem;
+  --w: 32vw;
+  --light: 0.55;
+  --rise: 4vh;
+}
+
+.sky[data-place='video'] .cloud:nth-child(2) {
+  --x: 73vw;
+  --y: -13rem;
+  --w: 40vw;
+  --light: 0.42;
+  --rise: 14vh;
+}
+
+/* under the clouds now: one at the side, a far one */
+.sky[data-place='services'] .cloud:nth-child(1) {
+  --x: 74vw;
+  --y: 2rem;
+  --w: 36vw;
+  --light: 0.3;
+  --rise: 14vh;
+}
+
+.sky[data-place='services'] .cloud:nth-child(2) {
+  --x: 55vw;
+  --y: 4rem;
+  --w: 14vw;
+  --light: 0.16;
+  --flip: -1;
+  --rise: 5vh;
+}
+
+/* process: looking out from behind the monitor */
+.sky[data-place='process'] .cloud:nth-child(1) {
+  --x: -12vw;
+  --y: 42%;
+  --w: 38vw;
+  --light: 0.3;
+  --flip: -1;
+  --rise: 12vh;
+}
+
+.sky[data-place='process'] .cloud:nth-child(2) {
+  --x: 78vw;
+  --y: 3rem;
+  --w: 22vw;
+  --light: 0.2;
+  --rise: 6vh;
+}
+
+.sky[data-place='work'] .cloud {
+  --x: 72vw;
+  --y: 1rem;
+  --w: 38vw;
+  --light: 0.28;
+  --flip: -1;
+  --rise: 14vh;
+}
+
+/* about and prices: nearly plain black, the wallet and the banknotes are enough */
+.sky[data-place='about'] .cloud {
+  --x: 80vw;
+  --y: 2rem;
+  --w: 18vw;
+  --light: 0.16;
+  --rise: 5vh;
+}
+
+.sky[data-place='prices'] .cloud {
+  --x: 77vw;
+  --y: 3rem;
+  --w: 20vw;
+  --light: 0.16;
+  --flip: -1;
+  --rise: 5vh;
+}
+
+/* sleduj mě: the posts fly out of two clouds behind the phone */
+.sky[data-place='social'] .cloud:nth-child(1) {
+  --x: 8vw;
+  --y: 34%;
+  --w: 46vw;
+  --light: 0.3;
+  --rise: 8vh;
+}
+
+.sky[data-place='social'] .cloud:nth-child(2) {
+  --x: 48vw;
+  --y: 38%;
+  --w: 44vw;
+  --light: 0.26;
+  --flip: -1;
+  --rise: 12vh;
+}
+
+/* the landing: a floor of clouds in the gap between the contact and the footer. Flattened and
+   uneven, the bright pair at the edges, so it reads as one bank and not a row of the same cloud */
+.sky[data-place='landing'] .cloud {
+  top: auto;
+  --rise: 4vh;
+}
+
+.sky[data-place='landing'] .cloud:nth-child(1) {
+  --x: 12vw;
+  --w: 36vw;
+  --light: 0.3;
+  --tall: 0.72;
+  --flip: -1;
+  bottom: -9rem;
+}
+
+.sky[data-place='landing'] .cloud:nth-child(2) {
+  --x: 40vw;
+  --w: 27vw;
+  --light: 0.24;
+  --tall: 0.62;
+  bottom: -8rem;
+}
+
+.sky[data-place='landing'] .cloud:nth-child(3) {
+  --x: 57vw;
+  --w: 34vw;
+  --light: 0.34;
+  --tall: 0.7;
+  bottom: -9.5rem;
+}
+
+.sky[data-place='landing'] .cloud:nth-child(4) {
+  --x: -7vw;
+  --w: 29vw;
+  --light: 0.62;
+  --tall: 0.85;
+  bottom: -8rem;
+}
+
+.sky[data-place='landing'] .cloud:nth-child(5) {
+  --x: 75vw;
+  --w: 31vw;
+  --light: 0.56;
+  --tall: 0.82;
+  bottom: -8.5rem;
+}
+
+/* comes up from a little lower than its place, never higher (it would cover the section above) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cloud {
+      animation: rise linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 var(--rise);
+  }
+}
+
+/* phone: fewer, larger for the narrow screen, further out to the side of the text */
+@media (max-width: 759px) {
+  .sky[data-place='video'] .cloud:nth-child(1) {
+    --x: -30vw;
+    --y: -7rem;
+    --w: 72vw;
+    --light: 0.42;
+  }
+
+  .sky[data-place='video'] .cloud:nth-child(2) {
+    --x: 58vw;
+    --y: -5rem;
+    --w: 72vw;
+    --light: 0.36;
+  }
+
+  .sky[data-place='services'] .cloud:nth-child(1),
+  .sky[data-place='work'] .cloud {
+    --x: 58vw;
+    --y: 0rem;
+    --w: 70vw;
+    --light: 0.24;
+  }
+
+  .sky[data-place='process'] .cloud:nth-child(1) {
+    --x: -34vw;
+    --w: 80vw;
+  }
+
+  .sky[data-place='services'] .cloud:nth-child(2),
+  .sky[data-place='process'] .cloud:nth-child(2),
+  .sky[data-place='about'] .cloud,
+  .sky[data-place='prices'] .cloud {
+    display: none;
+  }
+
+  .sky[data-place='social'] .cloud:nth-child(1) {
+    --x: -30vw;
+    --w: 95vw;
+  }
+
+  .sky[data-place='social'] .cloud:nth-child(2) {
+    --x: 38vw;
+    --w: 95vw;
+  }
+
+  .sky[data-place='landing'] .cloud:nth-child(1) {
+    --x: 4vw;
+    --w: 80vw;
+    bottom: -6.5rem;
+  }
+
+  .sky[data-place='landing'] .cloud:nth-child(2) {
+    display: none;
+  }
+
+  .sky[data-place='landing'] .cloud:nth-child(3) {
+    --x: 40vw;
+    --w: 78vw;
+    bottom: -6.5rem;
+  }
+
+  .sky[data-place='landing'] .cloud:nth-child(4) {
+    --x: -22vw;
+    --w: 60vw;
+    bottom: -6.5rem;
+  }
+
+  .sky[data-place='landing'] .cloud:nth-child(5) {
+    --x: 64vw;
+    --w: 58vw;
+    bottom: -6.5rem;
+  }
+}

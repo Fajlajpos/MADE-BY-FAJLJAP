@@ -441,11 +441,6 @@
   }
 }
 
-/* the camera reaches past the right edge: the section clips it, no sideways scroll */
-:global(#video) {
-  overflow-x: clip;
-}
-
 /* ── the film from YouTube in the camcorder's screen ── */
 .ytPoster {
   position: absolute;

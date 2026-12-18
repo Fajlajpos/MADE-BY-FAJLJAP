@@ -6,6 +6,7 @@ import { typo } from '@/lib/typo/czech'
 import { BarcodeLabel } from './BarcodeLabel'
 import { ContactStage } from './ContactStage'
 import { CopyEmail } from './CopyEmail'
+import { SkyClouds } from './SkyClouds'
 import { Studio } from './Studio'
 import shared from './home.module.css'
 import styles from './Contact.module.css'
@@ -20,6 +21,7 @@ export async function Contact() {
   return (
     <section id="kontakt" className={`${shared.section} ${styles.section}`} aria-labelledby="kontakt-title">
       <Studio />
+      <SkyClouds place="landing" />
       <p className={shared.label} data-reveal="">
         <b>{contact.index}</b> {contact.label}
       </p>
