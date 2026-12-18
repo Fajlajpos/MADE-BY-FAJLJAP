@@ -52,6 +52,7 @@ export async function Hero() {
       <HeroAtmos />
       <HeroParallax />
       <HeroStage />
+      <HeroAtmos front />
 
       <div className={styles.inner}>
         <div className={styles.top}>
@@ -71,11 +72,7 @@ export async function Hero() {
             <ArchTitle />
           </h1>
 
-          {/* the mist runs between the title and me: over the foot of the letters, behind the
-              cloud; and the light behind the cloud that lifts it out of the dark */}
-          <span className={atmos.weave} aria-hidden="true">
-            <i />
-          </span>
+          {/* the light behind me, lifting the cloud out of the dark */}
           <span className={atmos.backlight} aria-hidden="true" />
 
           <div className={styles.photo} data-cloud-slot="">
@@ -118,8 +115,6 @@ export async function Hero() {
           <span className={styles.scrollCue} aria-hidden="true" />
         </div>
       </div>
-
-      <HeroAtmos front />
     </section>
   )
 }

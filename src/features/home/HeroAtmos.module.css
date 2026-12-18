@@ -1,4 +1,4 @@
-/* The hero's layered air (HeroAtmos.tsx): night, far mist, near mist, a veil in front. */
+/* The hero's background (HeroAtmos.tsx): real clouds at three distances round a dark middle. */
 
 .atmos {
   position: absolute;
@@ -6,268 +6,133 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  /* melts into the page at the bottom, no hard edge through the near clouds */
+  -webkit-mask: linear-gradient(180deg, #000 82%, transparent 100%);
+  mask: linear-gradient(180deg, #000 82%, transparent 100%);
 }
 
-/* far back: the night, one soft cool light from above, the floor of the room falling into dark */
+/* one quiet cool light behind the title and me */
 .sky {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(70% 55% at 50% 0%, rgb(225 230 255 / 0.1), rgb(225 230 255 / 0) 70%),
-    radial-gradient(50% 40% at 50% 60%, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0) 70%),
-    linear-gradient(180deg, rgb(255 255 255 / 0) 55%, rgb(0 0 0 / 0.55) 100%);
+  background: radial-gradient(60% 55% at 50% 42%, rgb(200 210 255 / 0.12), rgb(200 210 255 / 0) 100%);
 }
 
-/* ── a bank of mist ─────────────────────────────────────────────
-   The mist is a tile of soft noise (SVG), seamless sideways; the <i> is a strip a tile wider than
-   the screen that slides one tile along and starts again, so it drifts forever. The layer around
-   it moves on scroll; the strip drifts — two different properties, no fight. */
+/* ── a cloud ─────────────────────────────────────────────────────
+   --x/--y place, --w size, --light how much light reaches it (further = darker), --move how far
+   it shifts with the pointer, --part how far it goes aside on scroll, --t its floating. */
 
-.layer {
-  --tile: 1400px;
+.cloud {
   position: absolute;
-  inset-inline: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.layer i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% + var(--tile));
-  background-repeat: repeat-x;
-  background-position: 0 50%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .layer i {
-    animation: drift var(--speed, 120s) linear infinite;
-  }
-}
-
-@keyframes drift {
-  to {
-    transform: translateX(calc(-1 * var(--tile)));
-  }
-}
-
-/* far: wide, faint, slow, in the upper middle behind the title */
-.far {
-  transform: translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -6px), 0);
-  --tile: 1600px;
-  --speed: 220s;
-  top: 8%;
-  height: 64%;
-  opacity: 0.75;
-  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 25%, #000 70%, transparent 100%);
-  mask: linear-gradient(180deg, transparent 0%, #000 25%, #000 70%, transparent 100%);
-}
-
-.far i {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='700'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.0055' numOctaves='5' seed='3' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -1.55' result='a'/%3E%3CfeDiffuseLighting in='n' surfaceScale='5' diffuseConstant='1.1' lighting-color='%239aa0b8' result='l'%3E%3CfeDistantLight azimuth='270' elevation='50'/%3E%3C/feDiffuseLighting%3E%3CfeComposite in='l' in2='a' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size: 1600px 100%;
-}
-
-/* middle: denser banks lower down, around the cloud, drifting the other way */
-.mid {
-  transform: translate3d(calc(var(--mx, 0) * -22px), calc(var(--my, 0) * -12px), 0);
-  --tile: 1200px;
-  --speed: 140s;
-  top: 38%;
-  height: 55%;
-  opacity: 0.85;
-  -webkit-mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
-  mask: linear-gradient(180deg, transparent 0%, #000 35%, #000 70%, transparent 100%);
-}
-
-.mid i {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='520'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.0075' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -1.62' result='a'/%3E%3CfeDiffuseLighting in='n' surfaceScale='7' diffuseConstant='1.1' lighting-color='%23c9cde0' result='l'%3E%3CfeDistantLight azimuth='270' elevation='45'/%3E%3C/feDiffuseLighting%3E%3CfeComposite in='l' in2='a' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size: 1200px 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mid i {
-    animation-direction: reverse;
-  }
-}
-
-/* in front: a thin veil low down, over the bottom of the cloud and the buttons' surroundings */
-.front {
-  transform: translate3d(calc(var(--mx, 0) * -48px), calc(var(--my, 0) * -20px), 0);
-  --tile: 1000px;
-  --speed: 80s;
-  bottom: 0;
-  z-index: 2;
-  height: 34%;
-  opacity: 0.6;
-  -webkit-mask:
-    linear-gradient(180deg, transparent 0%, #000 55%, #000 80%, transparent 100%),
-    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.35) 38%, rgb(0 0 0 / 0.35) 62%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask:
-    linear-gradient(180deg, transparent 0%, #000 55%, #000 80%, transparent 100%),
-    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.35) 38%, rgb(0 0 0 / 0.35) 62%, #000 100%);
-  mask-composite: intersect;
-}
-
-.front i {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0038 0.011' numOctaves='4' seed='27' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1.5' result='a'/%3E%3CfeDiffuseLighting in='n' surfaceScale='8' diffuseConstant='1.1' lighting-color='%23e6e9f5' result='l'%3E%3CfeDistantLight azimuth='270' elevation='42'/%3E%3C/feDiffuseLighting%3E%3CfeComposite in='l' in2='a' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size: 1000px 100%;
-}
-
-/* ── the dark heart ──────────────────────────────────────────────
-   Over the mist, under the chrome and the content: a deep ellipse of dark behind the title and
-   the cloud that fades out softly into the lit mist round it, so they stand out of a tunnel. */
-
-.core {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 34% 40% at 50% 50%,
-    rgb(0 0 0 / 0.92) 0%,
-    rgb(0 0 0 / 0.78) 38%,
-    rgb(0 0 0 / 0.4) 68%,
-    rgb(0 0 0 / 0) 100%
-  );
-}
-
-/* the light caught on the edge of the dark: a soft ring, brighter above (where the light comes
-   from), as if the mist were lit from behind */
-.halo {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 44% 50% at 50% 50%,
-    rgb(225 230 255 / 0) 62%,
-    rgb(225 230 255 / 0.07) 74%,
-    rgb(225 230 255 / 0.025) 86%,
-    rgb(225 230 255 / 0) 100%
-  );
-  -webkit-mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.45) 70%, rgb(0 0 0 / 0.2) 100%);
-  mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.45) 70%, rgb(0 0 0 / 0.2) 100%);
-}
-
-/* light falling through the mist: a few wide, soft, slanted beams from above, swaying slowly */
-.rays {
-  position: absolute;
-  inset: -10% 0 20%;
-  -webkit-mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
-  mask: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 100%);
-}
-
-.rays i {
-  position: absolute;
-  top: 0;
   left: var(--x);
+  top: var(--y);
   width: var(--w);
-  height: 100%;
-  background: linear-gradient(90deg, rgb(235 240 255 / 0), rgb(235 240 255 / var(--a)) 50%, rgb(235 240 255 / 0));
-  filter: blur(18px);
-  transform: skewX(var(--k));
-  transform-origin: 50% 0;
+  transform: translate3d(calc(var(--mx, 0) * var(--move)), calc(var(--my, 0) * var(--move) * 0.5), 0);
 }
 
-.rays i:nth-child(1) {
-  --x: 22%;
-  --w: 9%;
-  --k: -16deg;
-  --a: 0.05;
+.cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(var(--light));
+  scale: var(--flip, 1) 1;
 }
 
-.rays i:nth-child(2) {
-  --x: 46%;
-  --w: 5%;
-  --k: -12deg;
-  --a: 0.04;
+.cloud[data-c='far-l'] {
+  --x: 10%;
+  --y: 15%;
+  --w: 20%;
+  --light: 0.22;
+  --move: -6px;
+  --part: -3vw;
+  --t: 17s;
 }
 
-.rays i:nth-child(3) {
-  --x: 64%;
-  --w: 12%;
-  --k: -18deg;
-  --a: 0.035;
+.cloud[data-c='far-r'] {
+  --x: 72%;
+  --y: 11%;
+  --w: 17%;
+  --light: 0.19;
+  --flip: -1;
+  --move: -6px;
+  --part: 3vw;
+  --t: 20s;
+}
+
+.cloud[data-c='mid-l'] {
+  --x: -11%;
+  --y: 29%;
+  --w: 39%;
+  --light: 0.42;
+  --flip: -1;
+  --move: -16px;
+  --part: -10vw;
+  --t: 14s;
+}
+
+.cloud[data-c='mid-r'] {
+  --x: 74%;
+  --y: 31%;
+  --w: 37%;
+  --light: 0.39;
+  --move: -16px;
+  --part: 10vw;
+  --t: 16s;
+}
+
+.cloud[data-c='near-l'] {
+  --x: min(-9%, calc(8% - 18rem));
+  --y: 57.5%;
+  --w: 54%;
+  --light: 0.88;
+  --move: -48px;
+  --part: -30vw;
+  --t: 11s;
+}
+
+.cloud[data-c='near-r'] {
+  --x: max(64%, calc(50% + 14rem));
+  --y: 57.5%;
+  --w: 54%;
+  --light: 0.82;
+  --move: -48px;
+  --part: 30vw;
+  --t: 12s;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rays i {
-    animation: sway 14s ease-in-out infinite alternate;
-  }
-
-  .rays i:nth-child(2) {
-    animation-duration: 19s;
-    animation-delay: -6s;
-  }
-
-  .rays i:nth-child(3) {
-    animation-duration: 23s;
-    animation-delay: -11s;
+  .cloud img {
+    animation: float var(--t) ease-in-out infinite alternate;
   }
 }
 
-@keyframes sway {
+@keyframes float {
   from {
-    opacity: 0.5;
-    translate: -2% 0;
+    translate: -1.5% 1%;
   }
   to {
-    opacity: 1;
-    translate: 3% 0;
+    translate: 1.5% -1.5%;
   }
 }
 
-/* the dots in the dark: the page's grid (same size and place, so it lines up with the dots
-   below the hero), brighter and a little bigger in the middle, gone toward the edges */
-.dots {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgb(230 232 255 / 0.55) 0.8px, transparent 1.4px);
-  background-size: 14px 14px;
-  background-position: 0 0;
-  -webkit-mask: radial-gradient(ellipse 42% 46% at 50% 50%, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
-  mask: radial-gradient(ellipse 42% 46% at 50% 50%, #000 0%, rgb(0 0 0 / 0.55) 45%, transparent 100%);
-  opacity: 0.8;
-}
-
-/* ── between the title and me (inside the hero's stage) ─────── */
-
-/* a band of mist across the foot of the title: over the letters, under the cloud */
-.weave {
-  position: absolute;
-  top: 18%;
-  left: -20%;
-  right: -20%;
-  z-index: 1;
-  height: 34%;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0.75;
-  transform: translate3d(calc(var(--mx, 0) * -30px), calc(var(--my, 0) * -10px), 0);
-  -webkit-mask: radial-gradient(50% 50% at 50% 50%, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
-  mask: radial-gradient(50% 50% at 50% 50%, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
-}
-
-.weave i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(100% + 1100px);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='300'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0036 0.014' numOctaves='4' seed='41' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 0 0 0 -1.35' result='a'/%3E%3CfeDiffuseLighting in='n' surfaceScale='6' diffuseConstant='1.1' lighting-color='%23d4d8ea' result='l'%3E%3CfeDistantLight azimuth='270' elevation='48'/%3E%3C/feDiffuseLighting%3E%3CfeComposite in='l' in2='a' operator='in'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
-  background-size: 1100px 100%;
-  background-repeat: repeat-x;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .weave i {
-    animation: weaveDrift 100s linear infinite;
+/* on scroll the clouds part to the sides, the near ones most (where the browser can do it) */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cloud {
+      animation: part linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
   }
 }
 
-@keyframes weaveDrift {
+@keyframes part {
   to {
-    transform: translateX(-1100px);
+    translate: var(--part) 0;
   }
 }
 
-/* the light behind me: a soft cool glow on the mist just behind the cloud */
+/* the light behind me (inside the hero's stage): lifts my cloud off the dark */
 .backlight {
   position: absolute;
   left: 50%;
@@ -277,106 +142,38 @@
   aspect-ratio: 1.6;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(230 235 255 / 0.16), rgb(230 235 255 / 0.05) 55%, rgb(230 235 255 / 0) 100%);
-  filter: blur(10px);
+  background: radial-gradient(closest-side, rgb(230 235 255 / 0.14), rgb(230 235 255 / 0.04) 55%, rgb(230 235 255 / 0) 100%);
   pointer-events: none;
 }
 
-/* ── the camera flying through as you scroll away (where the browser can tie it to scroll) ── */
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .sky,
-    .far,
-    .mid,
-    .core,
-    .halo,
-    .rays,
-    .front {
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-
-    .sky {
-      animation-name: lagFar;
-    }
-
-    .far {
-      animation-name: lagFar;
-    }
-
-    .mid {
-      animation-name: lagMid;
-    }
-
-    .front {
-      animation-name: rush;
-    }
-
-    .core,
-    .halo {
-      animation-name: open;
-    }
-
-    .rays {
-      animation-name: lagFar;
-    }
-  }
-}
-
-/* the far ones barely move with the page (they lag behind), the near one rushes past and grows */
-@keyframes lagFar {
-  to {
-    translate: 0 45vh;
-  }
-}
-
-@keyframes lagMid {
-  to {
-    translate: 0 22vh;
-    scale: 1.08;
-  }
-}
-
-/* the tunnel opens toward the camera */
-@keyframes open {
-  to {
-    scale: 1.5;
-    opacity: 0.6;
-  }
-}
-
-@keyframes rush {
-  to {
-    translate: 0 -12vh;
-    scale: 1.35;
-    opacity: 0;
-  }
-}
-
-/* phone: the same layers, a little stronger (the screen is small, the mist reads less) */
+/* phone: the near pair would lie under the text, so only the far and middle ones, peeking in
+   from the sides */
 @media (max-width: 759px) {
-  .far {
-    top: 4%;
-    opacity: 0.7;
+  .cloud[data-c^='near'] {
+    display: none;
   }
 
-  .mid {
-    top: 42%;
-    opacity: 0.85;
+  .cloud[data-c='far-l'] {
+    --x: -14%;
+    --y: 9%;
+    --w: 50%;
   }
 
-  .front {
-    height: 26%;
+  .cloud[data-c='far-r'] {
+    --x: 68%;
+    --y: 12%;
+    --w: 45%;
   }
 
-  .core {
-    background: radial-gradient(ellipse 60% 34% at 50% 50%, rgb(0 0 0 / 0.9) 0%, rgb(0 0 0 / 0.7) 40%, rgb(0 0 0 / 0.35) 70%, rgb(0 0 0 / 0) 100%);
+  .cloud[data-c='mid-l'] {
+    --x: -42%;
+    --y: 40%;
+    --w: 75%;
   }
 
-  .halo {
-    background: radial-gradient(ellipse 74% 42% at 50% 50%, rgb(225 230 255 / 0) 62%, rgb(225 230 255 / 0.07) 76%, rgb(225 230 255 / 0) 100%);
+  .cloud[data-c='mid-r'] {
+    --x: 68%;
+    --y: 34%;
+    --w: 70%;
   }
 }

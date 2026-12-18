@@ -1,40 +1,32 @@
+import Image from 'next/image'
 import styles from './HeroAtmos.module.css'
 
+/** The clouds, far to near. The place, size and light of each one are in the CSS ([data-c]). */
+const CLOUDS = [
+  { id: 'far-l', src: '/hero/cloud-a.webp', w: 1400, h: 1069, sizes: '(min-width: 760px) 20vw, 50vw' },
+  { id: 'far-r', src: '/hero/cloud-a.webp', w: 1400, h: 1069, sizes: '(min-width: 760px) 17vw, 45vw' },
+  { id: 'mid-l', src: '/hero/cloud-a.webp', w: 1400, h: 1069, sizes: '(min-width: 760px) 36vw, 75vw' },
+  { id: 'mid-r', src: '/hero/cloud-a.webp', w: 1400, h: 1069, sizes: '(min-width: 760px) 34vw, 70vw' },
+  { id: 'near-l', src: '/hero/cloud-c.webp', w: 900, h: 1067, sizes: '54vw' },
+  { id: 'near-r', src: '/hero/cloud-b.webp', w: 900, h: 1000, sizes: '54vw' },
+]
+
 /**
- * The hero's air, in layers at different distances: far back the night with one soft light from
- * above, then slow banks of mist far away, nearer ones in the middle, and (with `front`) a thin
- * veil of mist in front of everything, low down. Each bank drifts sideways at its own speed; as
- * you scroll away the far ones lag and the near one rushes past and grows, as if the camera flew
- * through. Monochrome, decoration only.
+ * The hero's background: clouds cut out of the same photo as the one I sit on, so they share its
+ * texture and light. Three distances (far ones small and dark, near ones big and lighter) on both
+ * sides, the middle left dark for the title and me. They float slowly, shift with the pointer and
+ * part on scroll, each by its distance. `front` renders only the near pair: it goes after the 3D
+ * objects, so those clouds stand in front of them (still under the text). Decoration only.
  */
 export function HeroAtmos({ front = false }: { front?: boolean }) {
-  if (front) {
-    return (
-      <div className={`${styles.layer} ${styles.front}`} aria-hidden="true">
-        <i />
-      </div>
-    )
-  }
   return (
     <div className={styles.atmos} aria-hidden="true">
-      <div className={styles.sky} />
-      <div className={`${styles.layer} ${styles.far}`}>
-        <i />
-      </div>
-      <div className={`${styles.layer} ${styles.mid}`}>
-        <i />
-      </div>
-      {/* light falling through the mist from above */}
-      <div className={styles.rays}>
-        <i />
-        <i />
-        <i />
-      </div>
-      {/* the dark heart behind the title and the cloud, and the light caught round its edge */}
-      <div className={styles.core} />
-      <div className={styles.halo} />
-      {/* the page's dots, brighter in the dark heart, like stars at the end of a tunnel */}
-      <div className={styles.dots} />
+      {!front && <div className={styles.sky} />}
+      {CLOUDS.filter((c) => c.id.startsWith('near') === front).map((c) => (
+        <div key={c.id} className={styles.cloud} data-c={c.id}>
+          <Image src={c.src} alt="" width={c.w} height={c.h} sizes={c.sizes} loading="eager" />
+        </div>
+      ))}
     </div>
   )
 }

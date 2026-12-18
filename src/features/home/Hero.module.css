@@ -656,7 +656,16 @@
   }
 }
 
-/* the cloud in front of the mist that runs between it and the title */
+/* me in front of the title and the light behind me */
 .photo {
   z-index: 2;
+}
+
+/* the notes stand over the side clouds: lighter, with a soft shadow, so they stay readable */
+.notes span {
+  color: var(--fg);
+}
+
+.notes li {
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.8);
 }
