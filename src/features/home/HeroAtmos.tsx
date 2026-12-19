@@ -3,10 +3,10 @@ import styles from './HeroAtmos.module.css'
 
 /** The clouds, far to near. The place, size and light of each one are in the CSS ([data-c]). */
 const CLOUDS = [
-  { id: 'far-l', src: '/hero/cloud-a2.webp', w: 1400, h: 920, sizes: '(min-width: 760px) 20vw, 50vw' },
-  { id: 'far-r', src: '/hero/cloud-a2.webp', w: 1400, h: 920, sizes: '(min-width: 760px) 17vw, 45vw' },
-  { id: 'mid-l', src: '/hero/cloud-a2.webp', w: 1400, h: 920, sizes: '(min-width: 760px) 36vw, 75vw' },
-  { id: 'mid-r', src: '/hero/cloud-a2.webp', w: 1400, h: 920, sizes: '(min-width: 760px) 34vw, 70vw' },
+  { id: 'far-l', src: '/hero/sky-10.webp', w: 1100, h: 521, sizes: '(min-width: 760px) 20vw, 50vw' },
+  { id: 'far-r', src: '/hero/sky-12.webp', w: 1100, h: 535, sizes: '(min-width: 760px) 17vw, 45vw' },
+  { id: 'mid-l', src: '/hero/sky-14.webp', w: 1100, h: 742, sizes: '(min-width: 760px) 36vw, 75vw' },
+  { id: 'mid-r', src: '/hero/sky-11.webp', w: 1100, h: 663, sizes: '(min-width: 760px) 34vw, 70vw' },
   { id: 'near-l', src: '/hero/cloud-c.webp', w: 900, h: 1067, sizes: '54vw' },
   { id: 'near-r', src: '/hero/cloud-b.webp', w: 900, h: 1000, sizes: '54vw' },
 ]

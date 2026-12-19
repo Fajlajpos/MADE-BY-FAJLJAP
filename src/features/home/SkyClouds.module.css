@@ -131,8 +131,6 @@
   --x: 12vw;
   --w: 36vw;
   --light: 0.42;
-  --tall: 0.84;
-  --flip: -1;
   bottom: -9rem;
 }
 
@@ -140,7 +138,6 @@
   --x: 40vw;
   --w: 27vw;
   --light: 0.36;
-  --tall: 0.72;
   bottom: -8rem;
 }
 
@@ -148,7 +145,6 @@
   --x: 57vw;
   --w: 34vw;
   --light: 0.48;
-  --tall: 0.81;
   bottom: -9.5rem;
 }
 
@@ -156,7 +152,6 @@
   --x: -9vw;
   --w: 29vw;
   --light: 0.9;
-  --tall: 0.85;
   bottom: -8rem;
 }
 
@@ -164,7 +159,6 @@
   --x: 77vw;
   --w: 31vw;
   --light: 0.85;
-  --tall: 0.82;
   bottom: -8.5rem;
 }
 

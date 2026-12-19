@@ -1,43 +1,35 @@
 import Image from 'next/image'
 import styles from './SkyClouds.module.css'
 
-const SHAPE = {
-  a: { src: '/hero/cloud-a2.webp', w: 1400, h: 920 },
-  b: { src: '/hero/cloud-b2.webp', w: 900, h: 1028 },
-  c: { src: '/hero/cloud-c2.webp', w: 900, h: 1098 },
-} as const
-
-/** Which clouds stand where; their place, size and light are in the CSS (by place and order). */
+/** Which clouds stand where: [picture, its height at 1100 px wide]. No picture is used twice on
+ *  the page; their place, size and light are in the CSS (by place and order). */
 const PLACES = {
-  video: ['c', 'a'],
-  services: ['a', 'a'],
-  process: ['a', 'a'],
-  work: ['a'],
-  about: ['a'],
-  prices: ['a'],
-  social: ['a', 'a'],
-  landing: ['a', 'a', 'a', 'c', 'b'],
+  video: [['19', 655], ['20', 565]],
+  services: [['15', 546], ['13', 217]],
+  process: [['07', 632], ['08', 436]],
+  work: [['02', 801]],
+  about: [['03', 281]],
+  prices: [['09', 954]],
+  social: [['05', 615], ['04', 879]],
+  landing: [['01', 500], ['06', 571], ['16', 625], ['17', 615], ['18', 686]],
 } as const
 
 /**
  * The page is one flight down from the hero's clouds: bright at the top, then a
  * lone cloud here and there, each section's dimmer, dimmest at about and prices; two hang behind
  * the phone in "Sleduj mě", and at the end a floor of clouds lights up as you come down to it,
- * above the footer. Each cloud is lit evenly, down to its underside. The same clouds as in the hero
- * (cut from the photo I sit in). Always behind the content, in the gaps between sections; they
+ * above the footer. Each cloud is lit evenly, down to its underside. Every cloud has its own shape,
+ * all built from the cloud in the photo I sit in. Always behind the content, in the gaps between sections; they
  * rise a little faster than the page as you scroll. Decoration only.
  */
 export function SkyClouds({ place }: { place: keyof typeof PLACES }) {
   return (
     <div className={styles.sky} data-place={place} aria-hidden="true">
-      {PLACES[place].map((shape, i) => {
-        const s = SHAPE[shape]
-        return (
-          <div key={i} className={styles.cloud}>
-            <Image src={s.src} alt="" width={s.w} height={s.h} sizes="(min-width: 760px) 40vw, 85vw" />
-          </div>
-        )
-      })}
+      {PLACES[place].map(([n, h]) => (
+        <div key={n} className={styles.cloud}>
+          <Image src={`/hero/sky-${n}.webp`} alt="" width={1100} height={h} sizes="(min-width: 760px) 40vw, 85vw" />
+        </div>
+      ))}
     </div>
   )
 }
