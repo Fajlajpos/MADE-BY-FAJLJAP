@@ -487,7 +487,7 @@ export function CloudBuddy() {
         </span>
         {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
         <img
-          src="/photos/cloud-me-v8-1400.webp"
+          src="/photos/cloud-me-v9-1600.webp"
           alt=""
           style={{ display: 'block', width: '100%', height: 'auto', animation: 'cloudFloat 5s ease-in-out infinite', filter: 'var(--cloud-glow)' }}
         />

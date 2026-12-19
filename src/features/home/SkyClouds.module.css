@@ -39,22 +39,13 @@
   --rise: 8vh;
 }
 
-/* under the clouds now: one at the side, a far one */
+/* under the clouds now: one at the side */
 .sky[data-place='services'] .cloud:nth-child(1) {
   --x: 74vw;
   --y: 2rem;
   --w: 36vw;
   --light: 0.5;
   --rise: 14vh;
-}
-
-.sky[data-place='services'] .cloud:nth-child(2) {
-  --x: 55vw;
-  --y: 4rem;
-  --w: 14vw;
-  --light: 0.26;
-  --flip: -1;
-  --rise: 5vh;
 }
 
 /* process: looking out from behind the monitor */
@@ -224,7 +215,6 @@
     --w: 80vw;
   }
 
-  .sky[data-place='services'] .cloud:nth-child(2),
   .sky[data-place='process'] .cloud:nth-child(2),
   .sky[data-place='about'] .cloud,
   .sky[data-place='prices'] .cloud {

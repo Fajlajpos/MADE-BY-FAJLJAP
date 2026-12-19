@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // 92 is for the hero photo only, so it stays crisp
+  images: { qualities: [75, 92] },
   experimental: {
     agentUpgrade: 'security',
   },

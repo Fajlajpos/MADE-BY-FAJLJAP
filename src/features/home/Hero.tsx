@@ -81,7 +81,7 @@ export async function Hero() {
               <span className="cloud-light" />
             </span>
             {sofa.src ? (
-              <Image src={sofa.src} alt={sofa.alt} fill priority sizes="(min-width: 1024px) 50vw, 90vw" className={styles.photoImg} />
+              <Image src={sofa.src} alt={sofa.alt} fill priority quality={92} sizes="(min-width: 1024px) 50vw, 90vw" className={styles.photoImg} />
             ) : (
               <div className={styles.photoStandIn} role="img" aria-label={sofa.alt}>
                 <span>{ui.hero.photoSoon}</span>

@@ -5,7 +5,7 @@ import styles from './SkyClouds.module.css'
  *  the page; their place, size and light are in the CSS (by place and order). */
 const PLACES = {
   video: [['19', 655], ['20', 565]],
-  services: [['15', 546], ['13', 217]],
+  services: [['15', 546]],
   process: [['07', 632], ['08', 436]],
   work: [['02', 801]],
   about: [['03', 281]],
