@@ -33,7 +33,7 @@ export default function SiteCanvas({ tier }: { tier: Exclude<Tier, 'none'> }) {
       aria-hidden="true"
       frameloop={live ? 'always' : 'never'}
       // phones have 2–3× screens: at 1 the chrome looked pixelated there
-      dpr={tier === 'high' ? [1, 2] : [1, 1.5]}
+      dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping }}
       // no CSS filter here: a drop-shadow on a full-screen canvas that redraws every frame made
       // the browser blur the whole screen twice a frame — the main cause of the page stuttering

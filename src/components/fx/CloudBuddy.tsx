@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react'
  * Any page but the home page: no flight, it just sits small in the bottom-right corner, out of
  * the way, glowing softly (no light thrown on the page, no shadow). Returns the cleanup.
  */
-function park(el: HTMLElement, light: HTMLElement | null, spill: HTMLElement | null, shadow: HTMLElement | null) {
+function park(el: HTMLElement, light: HTMLElement | null, shadow: HTMLElement | null) {
   const place = () => {
     const vw = window.innerWidth
     const vh = window.innerHeight
@@ -23,7 +23,6 @@ function park(el: HTMLElement, light: HTMLElement | null, spill: HTMLElement | n
     light.style.opacity = '0.55'
     light.style.transform = ''
   }
-  if (spill) spill.style.opacity = '0'
   if (shadow) shadow.style.opacity = '0'
   const tilt = el.firstElementChild as HTMLElement | null
   if (tilt) tilt.style.rotate = '0deg'
@@ -50,9 +49,6 @@ type Stop = { y: number; x: number; top: number; w: number; page?: boolean; o?: 
  */
 /** how strong its light is while it still sits in the hero (it comes up in full as you scroll) */
 const HERO_LEVEL = 0.15
-
-/** the light it throws onto the page around it is painted at this size, then moved and scaled */
-const SPILL = 1000
 
 /** its shadow, painted at this size and scaled the same way */
 const SHADOW_W = 400
@@ -90,7 +86,6 @@ export function CloudBuddy() {
   const ref = useRef<HTMLDivElement>(null)
   const tilt = useRef<HTMLDivElement>(null)
   const light = useRef<HTMLSpanElement>(null)
-  const spill = useRef<HTMLDivElement>(null)
   const shadow = useRef<HTMLDivElement>(null)
 
   // it lives in the site's layout, which stays when you move to another page: start over on
@@ -99,11 +94,10 @@ export function CloudBuddy() {
 
   useEffect(() => {
     const el = ref.current
-    const spillEl = spill.current
     const shadowEl = shadow.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const slot = document.querySelector<HTMLElement>('[data-cloud-slot]')
-    if (!slot) return park(el, light.current, spill.current, shadow.current)
+    if (!slot) return park(el, light.current, shadow.current)
     document.documentElement.dataset.cloudFlying = ''
 
     let stops: Stop[] = []
@@ -393,15 +387,6 @@ export function CloudBuddy() {
       put(light.current, 'opacity', I.toFixed(3))
       put(light.current, 'transform', `scale(${grow.toFixed(3)})`)
 
-      // its light falling on the page round it, the same
-      const s = Math.max(0.001, (w * 1.6 * grow) / (SPILL / 2))
-      put(
-        spill.current,
-        'transform',
-        `translate3d(${(cx - SPILL / 2).toFixed(1)}px, ${(cy - SPILL / 2).toFixed(1)}px, 0) scale(${s.toFixed(4)})`,
-      )
-      put(spill.current, 'opacity', (o * I).toFixed(3))
-
       // its shadow on what it sits on: close and dark when seated, gone while it flies
       shade = lerp(shade, seated ? 1 - clamp(speed / 6) : 0, 0.1)
       put(
@@ -456,23 +441,12 @@ export function CloudBuddy() {
       delete document.documentElement.dataset.cloudFlying
       // hand the next page a clean slate
       el.style.opacity = '0'
-      if (spillEl) spillEl.style.opacity = '0'
       if (shadowEl) shadowEl.style.opacity = '0'
     }
   }, [pathname])
 
   return (
     <>
-    {/* its light falling on the page: whatever is near the cloud (cards, chrome, type) brightens
-        and pulses with it; the black stays black (blend: overlay), just under the cloud itself */}
-    <div
-      ref={spill}
-      aria-hidden="true"
-      className="cloud-spill"
-      style={{ width: SPILL, height: SPILL, opacity: 0 }}
-    >
-      <span />
-    </div>
     {/* its soft shadow on whatever it sits on */}
     <div ref={shadow} aria-hidden="true" className="cloud-shadow" style={{ width: SHADOW_W, height: SHADOW_H, opacity: 0 }} />
     <div
@@ -485,12 +459,12 @@ export function CloudBuddy() {
         <span ref={light} className="cloud-light-level" style={{ ['--level' as string]: HERO_LEVEL }}>
           <span className="cloud-light" />
         </span>
-        {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
-        <img
-          src="/photos/cloud-me-v9-1600.webp"
-          alt=""
-          style={{ display: 'block', width: '100%', height: 'auto', animation: 'cloudFloat 5s ease-in-out infinite', filter: 'var(--cloud-glow)' }}
-        />
+        {/* the photo over its glow, which is a picture too (cloud-glow.webp): blurring it live cost
+            three filters every frame */}
+        <div className="cloud-body">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the hero photo, flying */}
+          <img src="/photos/cloud-me-v9-1600.webp" alt="" style={{ display: 'block', width: '100%', height: 'auto' }} />
+        </div>
       </div>
     </div>
     </>

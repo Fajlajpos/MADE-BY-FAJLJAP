@@ -43,16 +43,30 @@ export function Reveal() {
       }
     }
 
+    // whole sections hold their animations while they are well off screen (globals.css)
+    const sleep = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) entry.target.toggleAttribute('data-asleep', !entry.isIntersecting)
+      },
+      { rootMargin: '400px 0px' },
+    )
+    const collectSections = () => {
+      for (const el of document.querySelectorAll('main > section, body footer')) sleep.observe(el)
+    }
+
     collect()
     collectGlow()
+    collectSections()
     const mo = new MutationObserver(() => {
       collect()
       collectGlow()
+      collectSections()
     })
     mo.observe(document.body, { childList: true, subtree: true })
     return () => {
       io.disconnect()
       glow.disconnect()
+      sleep.disconnect()
       mo.disconnect()
     }
   }, [])

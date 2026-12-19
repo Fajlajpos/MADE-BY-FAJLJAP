@@ -20,7 +20,7 @@ const CLOUDS = [
  */
 export function HeroAtmos({ front = false }: { front?: boolean }) {
   return (
-    <div className={styles.atmos} data-front={front || undefined} aria-hidden="true">
+    <div className={styles.atmos} data-atmos="" data-front={front || undefined} aria-hidden="true">
       {!front && <div className={styles.sky} />}
       {CLOUDS.filter((c) => c.id.startsWith('near') === front).map((c) => (
         <div key={c.id} className={styles.cloud} data-c={c.id}>

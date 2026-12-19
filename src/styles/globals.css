@@ -390,61 +390,26 @@ body::before {
 /* The light me on the cloud gives off (hero + the flying copy): set inside the photo's box, far
    wider than it, behind it. A close core + a wide haze (--cloud-bloom), a fine grain only where
    the light is (so the long fall-off never bands into rings), and a slow breath. */
-/* The cloud's light falling on the page (CloudBuddy moves, scales and fades it): just under the
-   cloud, over everything else. Blend overlay: what is lit brightens (cards, chrome, type), the
-   black stays black — so things near the cloud look lit by it, not fogged. Pulses with the glow
-   (the same 6s breath and 3.7s core pulse as .cloud-light). */
-.cloud-spill {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 29;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-  will-change: transform, opacity;
+/* Me on the cloud, flying (CloudBuddy): floats as one piece with its glow, painted once into
+   cloud-glow.webp with 96px of room around a 512px wide photo. */
+.cloud-body {
+  position: relative;
+  animation: cloudFloat 5s ease-in-out infinite;
 }
 
-.cloud-spill > span,
-.cloud-spill > span::after {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-
-.cloud-spill > span {
-  background: radial-gradient(
-    closest-side,
-    rgb(255 255 255 / 0.5) 0%,
-    rgb(255 255 255 / 0.4) 25%,
-    rgb(255 255 255 / 0.24) 45%,
-    rgb(255 255 255 / 0.11) 65%,
-    rgb(255 255 255 / 0.035) 85%,
-    transparent 100%
-  );
-  animation: cloudSpillBreathe 6s ease-in-out infinite;
-}
-
-/* the quicker core pulse, closer in: what sits right by the cloud flickers the most */
-.cloud-spill > span::after {
+.cloud-body::before {
   content: '';
-  background: radial-gradient(closest-side, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.12) 40%, transparent 70%);
-  animation: cloudPulse 3.7s ease-in-out infinite;
+  position: absolute;
+  inset: -23.66% -18.75%;
+  z-index: -1;
+  background: url('/hero/cloud-glow.webp') center / 100% 100% no-repeat;
 }
 
-@keyframes cloudSpillBreathe {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cloud-spill {
-    display: none;
-  }
+/* sections off screen hold still (Reveal.tsx marks them) */
+[data-asleep] *,
+[data-asleep] *::before,
+[data-asleep] *::after {
+  animation-play-state: paused !important;
 }
 
 /* Its soft contact shadow on whatever it sits on (CloudBuddy places, scales and fades it):
